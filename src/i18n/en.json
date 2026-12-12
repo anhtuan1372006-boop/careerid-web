@@ -1,0 +1,191 @@
+{
+  "brand": {
+    "slogan": "Turn the page to opportunity.",
+    "copyright": "© 2026 CareerID"
+  },
+  "nav": {
+    "home": "Home",
+    "templates": "CV Templates",
+    "guides": "Guides",
+    "blog": "Blog",
+    "login": "Sign in",
+    "createCv": "Create CV",
+    "myCvs": "My CVs",
+    "account": "Account",
+    "logout": "Sign out"
+  },
+  "footer": {
+    "terms": "Terms",
+    "privacy": "Privacy Policy",
+    "note": "Vietnamese CV builder — Turn the page to opportunity."
+  },
+  "home": {
+    "heroTitle": "Turn the page to opportunity.",
+    "heroTitleLine1": "Turn the page",
+    "heroTitleLine2": "to opportunity.",
+    "createCv": "Create CV",
+    "createCvFree": "Create free CV",
+    "templatesHeading": "CV Templates",
+    "viewAll": "View all"
+  },
+  "templates": {
+    "title": "CV Template Library",
+    "searchPlaceholder": "Search CV templates",
+    "filterAll": "All",
+    "filterStudent": "Student",
+    "filterPro": "Professional",
+    "filterCreative": "Creative",
+    "viewTemplate": "Preview",
+    "emptyTitle": "No matching templates found",
+    "emptyDesc": "Try another keyword or reset to All to browse every CareerID template.",
+    "resetFilter": "Show all templates",
+    "chooseColor": "Choose color palette",
+    "colorMint": "Mint green",
+    "colorLilac": "Lilac purple",
+    "colorCream": "Cream paper",
+    "useTemplate": "Use this template",
+    "similarStyle": "Similar style templates"
+  },
+  "wizard": {
+    "title": "Start your CV",
+    "step1": "Choose template",
+    "step2": "Fill details",
+    "step3": "Preview",
+    "targetRole": "Target role",
+    "targetRolePlaceholder": "e.g., Marketing Specialist",
+    "cvLanguage": "CV language",
+    "useTemplatePrefix": "Use template",
+    "startBlankTitle": "Start from a blank page",
+    "startBlankDesc": "Build your CV from scratch with a flexible layout.",
+    "continue": "Continue",
+    "changeTemplate": "Shuffle templates"
+  },
+  "editor": {
+    "pageTitle": "Edit CV",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "preview": "Preview",
+    "downloadCv": "Download CV",
+    "previewCv": "Preview CV",
+    "contentTab": "Content",
+    "previewTab": "Preview",
+    "sections": {
+      "personal": "Personal info",
+      "experience": "Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "projects": "Projects",
+      "template": "Template"
+    },
+    "otherTemplates": "Other CV templates",
+    "addExperience": "Add experience",
+    "addEducation": "Add education",
+    "addProject": "Add project",
+    "addCertificate": "Add certificate",
+    "addHobby": "Add hobby"
+  },
+  "preview": {
+    "title": "Preview & download CV",
+    "backToEdit": "Back to editor",
+    "fileFormat": "File format",
+    "paperSize": "Paper size",
+    "downloadPdf": "Download PDF",
+    "downloadPng": "Download PNG",
+    "exporting": "Exporting…",
+    "displayStyle": "Display style",
+    "styleJourney": "Journey",
+    "styleModern": "Modern",
+    "styleEditorial": "Editorial"
+  },
+  "myCvs": {
+    "title": "My CVs",
+    "createNew": "Create new CV",
+    "edit": "Edit",
+    "draft": "Draft",
+    "tryTemplates": "Templates you can try",
+    "emptyTitle": "You have no CVs yet",
+    "emptyDesc": "Pick a polished template and create a job-ready CV in minutes.",
+    "actions": {
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "downloadPdf": "Download PDF",
+      "markDraft": "Mark as draft",
+      "markDone": "Mark as completed",
+      "delete": "Delete"
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "registerSubtitle": "Start building a professional CV ready for new opportunities.",
+    "forgotTitle": "Forgot password?",
+    "forgotSubtitle": "Enter your email to receive a password reset link.",
+    "resetTitle": "Reset password",
+    "resetSubtitle": "Choose a new strong password for your CareerID account.",
+    "fullName": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter password",
+    "forgotLink": "Forgot password?",
+    "createAccountBtn": "Create account",
+    "sendLinkBtn": "Send reset link",
+    "updatePasswordBtn": "Update password",
+    "backToLogin": "Back to sign in",
+    "alreadyHaveAccount": "Already have an account?"
+  },
+  "account": {
+    "title": "Account",
+    "profileTab": "Personal profile",
+    "securityTab": "Security",
+    "profileDesc": "Manage your basic information on CareerID.",
+    "uiLanguage": "Interface language",
+    "saveChanges": "Save changes",
+    "recentCvs": "Recent CVs",
+    "recentCvsDesc": "Your most recently edited CV versions.",
+    "viewMyCvs": "View my CVs",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "deleteAccount": "Delete account"
+  },
+  "guides": {
+    "title": "CV Writing Guides",
+    "searchPlaceholder": "What guide are you looking for?",
+    "viewGuide": "Read guide",
+    "featuredTitle": "Featured guides",
+    "viewAll": "View all guides",
+    "tocTitle": "Contents",
+    "appliedTemplates": "Applied CV templates",
+    "appliedTemplatesDesc": "Browse professional CV templates and start creating right away.",
+    "useCvTemplate": "Use CV template"
+  },
+  "blog": {
+    "title": "CareerID Blog",
+    "subtitle": "Insights on CV writing, job hunting, and career growth.",
+    "all": "All",
+    "writeCv": "CV Writing",
+    "apply": "Job Hunting",
+    "career": "Career Stories",
+    "readPost": "Read article",
+    "backToBlog": "Blog",
+    "sampleCvs": "Example CVs",
+    "sampleCvsDesc": "Explore 2 ways to showcase projects on CVs across different roles.",
+    "viewTemplates": "Browse templates",
+    "relatedPosts": "Related articles",
+    "loadMore": "Load more articles"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "The page you are looking for might have been moved or no longer exists.",
+    "backHome": "Back to Home"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "save": "Save",
+    "close": "Close"
+  }
+}

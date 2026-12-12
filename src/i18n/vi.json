@@ -1,0 +1,191 @@
+{
+  "brand": {
+    "slogan": "Lật trang tới cơ hội.",
+    "copyright": "© 2026 CareerID"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "templates": "Mẫu CV",
+    "guides": "Hướng dẫn",
+    "blog": "Blog",
+    "login": "Đăng nhập",
+    "createCv": "Tạo CV",
+    "myCvs": "CV của tôi",
+    "account": "Tài khoản",
+    "logout": "Đăng xuất"
+  },
+  "footer": {
+    "terms": "Điều khoản",
+    "privacy": "Chính sách bảo mật",
+    "note": "Nền tảng tạo CV tiếng Việt chuyên nghiệp — Lật trang tới cơ hội."
+  },
+  "home": {
+    "heroTitle": "Lật trang tới cơ hội.",
+    "heroTitleLine1": "Lật trang",
+    "heroTitleLine2": "tới cơ hội.",
+    "createCv": "Tạo CV",
+    "createCvFree": "Tạo CV miễn phí",
+    "templatesHeading": "Mẫu CV",
+    "viewAll": "Xem tất cả"
+  },
+  "templates": {
+    "title": "Thư viện mẫu CV",
+    "searchPlaceholder": "Tìm mẫu CV",
+    "filterAll": "Tất cả",
+    "filterStudent": "Sinh viên",
+    "filterPro": "Chuyên nghiệp",
+    "filterCreative": "Sáng tạo",
+    "viewTemplate": "Xem mẫu",
+    "emptyTitle": "Chưa tìm thấy mẫu CV phù hợp",
+    "emptyDesc": "Thử từ khóa khác hoặc chọn nhóm 'Tất cả' để khám phá đủ bộ mẫu CareerID.",
+    "resetFilter": "Xem tất cả mẫu",
+    "chooseColor": "Chọn màu sắc",
+    "colorMint": "Xanh mint",
+    "colorLilac": "Tím lilac",
+    "colorCream": "Kem giấy",
+    "useTemplate": "Dùng mẫu này",
+    "similarStyle": "Mẫu cùng phong cách"
+  },
+  "wizard": {
+    "title": "Bắt đầu CV của bạn",
+    "step1": "Chọn mẫu",
+    "step2": "Điền thông tin",
+    "step3": "Xem trước",
+    "targetRole": "Vị trí ứng tuyển",
+    "targetRolePlaceholder": "Ví dụ: Chuyên viên marketing",
+    "cvLanguage": "Ngôn ngữ CV",
+    "useTemplatePrefix": "Dùng mẫu",
+    "startBlankTitle": "Bắt đầu từ trang trắng",
+    "startBlankDesc": "Tạo CV theo ý tưởng riêng của bạn với bố cục linh hoạt.",
+    "continue": "Tiếp tục",
+    "changeTemplate": "Đổi mẫu"
+  },
+  "editor": {
+    "pageTitle": "Chỉnh sửa CV",
+    "saved": "Đã lưu",
+    "saving": "Đang lưu…",
+    "preview": "Xem trước",
+    "downloadCv": "Tải CV",
+    "previewCv": "Xem trước CV",
+    "contentTab": "Nội dung",
+    "previewTab": "Xem trước",
+    "sections": {
+      "personal": "Thông tin cá nhân",
+      "experience": "Kinh nghiệm",
+      "education": "Học vấn",
+      "skills": "Kỹ năng",
+      "projects": "Dự án",
+      "template": "Mẫu CV"
+    },
+    "otherTemplates": "Mẫu CV khác",
+    "addExperience": "Thêm kinh nghiệm",
+    "addEducation": "Thêm học vấn",
+    "addProject": "Thêm dự án",
+    "addCertificate": "Thêm chứng chỉ",
+    "addHobby": "Thêm sở thích"
+  },
+  "preview": {
+    "title": "Xem trước và tải CV",
+    "backToEdit": "Quay lại chỉnh sửa",
+    "fileFormat": "Định dạng tệp",
+    "paperSize": "Khổ giấy",
+    "downloadPdf": "Tải PDF",
+    "downloadPng": "Tải PNG",
+    "exporting": "Đang tạo tệp…",
+    "displayStyle": "Kiểu hiển thị",
+    "styleJourney": "Hành trình",
+    "styleModern": "Hiện đại",
+    "styleEditorial": "Biên tập"
+  },
+  "myCvs": {
+    "title": "CV của tôi",
+    "createNew": "Tạo CV mới",
+    "edit": "Chỉnh sửa",
+    "draft": "Bản nháp",
+    "tryTemplates": "Mẫu bạn có thể thử",
+    "emptyTitle": "Bạn chưa có CV nào",
+    "emptyDesc": "Bắt đầu với một mẫu đẹp mắt để tạo hồ sơ ấn tượng chỉ trong vài phút.",
+    "actions": {
+      "rename": "Đổi tên",
+      "duplicate": "Nhân bản",
+      "downloadPdf": "Tải PDF",
+      "markDraft": "Đánh dấu bản nháp",
+      "markDone": "Đánh dấu hoàn tất",
+      "delete": "Xóa"
+    }
+  },
+  "auth": {
+    "loginTitle": "Đăng nhập",
+    "registerTitle": "Tạo tài khoản",
+    "registerSubtitle": "Bắt đầu xây dựng CV chuyên nghiệp, sẵn sàng cho những cơ hội mới.",
+    "forgotTitle": "Quên mật khẩu?",
+    "forgotSubtitle": "Nhập email để nhận liên kết đặt lại mật khẩu.",
+    "resetTitle": "Đặt lại mật khẩu",
+    "resetSubtitle": "Tạo mật khẩu mới an toàn cho tài khoản CareerID của bạn.",
+    "fullName": "Họ và tên",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "newPassword": "Mật khẩu mới",
+    "confirmPassword": "Nhập lại mật khẩu",
+    "emailPlaceholder": "Nhập email của bạn",
+    "passwordPlaceholder": "Nhập mật khẩu",
+    "forgotLink": "Quên mật khẩu?",
+    "createAccountBtn": "Tạo tài khoản",
+    "sendLinkBtn": "Gửi liên kết",
+    "updatePasswordBtn": "Cập nhật mật khẩu",
+    "backToLogin": "Quay lại đăng nhập",
+    "alreadyHaveAccount": "Bạn đã có tài khoản?"
+  },
+  "account": {
+    "title": "Tài khoản",
+    "profileTab": "Hồ sơ cá nhân",
+    "securityTab": "Bảo mật",
+    "profileDesc": "Quản lý thông tin cơ bản của bạn trên CareerID.",
+    "uiLanguage": "Ngôn ngữ giao diện",
+    "saveChanges": "Lưu thay đổi",
+    "recentCvs": "CV gần đây",
+    "recentCvsDesc": "Những phiên bản CV mới nhất bạn đã chỉnh sửa.",
+    "viewMyCvs": "Xem CV của tôi",
+    "changePassword": "Đổi mật khẩu",
+    "currentPassword": "Mật khẩu hiện tại",
+    "deleteAccount": "Xóa tài khoản"
+  },
+  "guides": {
+    "title": "Hướng dẫn viết CV",
+    "searchPlaceholder": "Bạn muốn tìm hướng dẫn gì?",
+    "viewGuide": "Xem hướng dẫn",
+    "featuredTitle": "Bài hướng dẫn nổi bật",
+    "viewAll": "Xem tất cả hướng dẫn",
+    "tocTitle": "Nội dung",
+    "appliedTemplates": "Mẫu CV áp dụng",
+    "appliedTemplatesDesc": "Tham khảo mẫu CV chuyên nghiệp và dùng ngay để tạo CV của bạn.",
+    "useCvTemplate": "Dùng mẫu CV"
+  },
+  "blog": {
+    "title": "Blog CareerID",
+    "subtitle": "Kinh nghiệm viết CV, ứng tuyển và phát triển nghề nghiệp.",
+    "all": "Tất cả",
+    "writeCv": "Viết CV",
+    "apply": "Ứng tuyển",
+    "career": "Chuyện nghề",
+    "readPost": "Đọc bài viết",
+    "backToBlog": "Blog",
+    "sampleCvs": "CV minh họa",
+    "sampleCvsDesc": "Tham khảo 2 cách trình bày dự án trong CV với vị trí khác nhau.",
+    "viewTemplates": "Xem mẫu CV",
+    "relatedPosts": "Bài viết liên quan",
+    "loadMore": "Xem thêm bài viết"
+  },
+  "notFound": {
+    "title": "Trang không tồn tại",
+    "desc": "Đường dẫn bạn đang tìm có thể đã thay đổi hoặc không còn khả dụng.",
+    "backHome": "Về Trang chủ"
+  },
+  "common": {
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "delete": "Xóa",
+    "save": "Lưu",
+    "close": "Đóng"
+  }
+}

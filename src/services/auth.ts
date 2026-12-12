@@ -50,13 +50,20 @@ class LocalAuthService implements AuthService {
   private seedingPromise: Promise<void> | null = null;
 
   async ensureSeeded(): Promise<void> {
+    const existingUsers = storageService.getItem<User[]>(USERS_KEY, []);
+    if (
+      storageService.getItem<boolean>(SEEDED_KEY, false) &&
+      existingUsers.some((u) => u.email.toLowerCase() === DEMO_ACCOUNT.email.toLowerCase())
+    ) {
+      return;
+    }
     if (this.seedingPromise) return this.seedingPromise;
     this.seedingPromise = (async () => {
-      const users = storageService.getItem<User[]>(USERS_KEY, []);
-      const hasDemo = users.some(
-        (u) => u.email.toLowerCase() === DEMO_ACCOUNT.email.toLowerCase(),
-      );
-      if (!storageService.getItem<boolean>(SEEDED_KEY, false) || !hasDemo) {
+      try {
+        const users = storageService.getItem<User[]>(USERS_KEY, []);
+        const hasDemo = users.some(
+          (u) => u.email.toLowerCase() === DEMO_ACCOUNT.email.toLowerCase(),
+        );
         if (!hasDemo) {
           const salt = generateSalt();
           const passwordHash = await hashPassword(DEMO_ACCOUNT.password, salt);
@@ -75,6 +82,8 @@ class LocalAuthService implements AuthService {
           storageService.setItem(USERS_KEY, users);
         }
         storageService.setItem(SEEDED_KEY, true);
+      } finally {
+        this.seedingPromise = null;
       }
     })();
     return this.seedingPromise;

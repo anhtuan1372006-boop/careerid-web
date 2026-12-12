@@ -7,7 +7,7 @@ import type { PublicUser } from '@/types/auth';
 
 export type NavKey = 'home' | 'templates' | 'guides' | 'blog' | 'none';
 
-export function resolveActiveNav(pathname: string): NavKey {
+function resolveActiveNav(pathname: string): NavKey {
   if (pathname === '/' || pathname === '') return 'home';
   if (
     pathname === '/cv-cua-toi' ||

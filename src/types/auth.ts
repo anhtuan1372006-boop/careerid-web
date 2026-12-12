@@ -1,5 +1,7 @@
 export type UiLanguage = 'vi' | 'en';
 
+export type AuthMode = 'cloud' | 'local';
+
 export interface User {
   id: string;
   fullName: string;
@@ -8,6 +10,7 @@ export interface User {
   passwordSalt: string;
   uiLanguage: UiLanguage;
   avatar?: string;
+  authMode?: AuthMode;
   createdAt: string;
   updatedAt: string;
 }

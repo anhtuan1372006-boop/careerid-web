@@ -83,7 +83,9 @@ export interface CvLabels {
   skills: string;
   projects: string;
   projectsLong: string;
+  activities: string;
   certificates: string;
+  awards: string;
   hobbies: string;
   present: string;
   rolePrefix: string;
@@ -98,7 +100,9 @@ export const CV_LABELS: Record<CvLanguage, CvLabels> = {
     skills: 'KỸ NĂNG',
     projects: 'DỰ ÁN NỔI BẬT',
     projectsLong: 'DỰ ÁN TIÊU BIỂU',
+    activities: 'HOẠT ĐỘNG & CLB',
     certificates: 'CHỨNG CHỈ',
+    awards: 'GIẢI THƯỞNG',
     hobbies: 'SỞ THÍCH',
     present: 'Hiện tại',
     rolePrefix: 'Vai trò:',
@@ -111,7 +115,9 @@ export const CV_LABELS: Record<CvLanguage, CvLabels> = {
     skills: 'SKILLS',
     projects: 'FEATURED PROJECT',
     projectsLong: 'FEATURED PROJECTS',
+    activities: 'ACTIVITIES & LEADERSHIP',
     certificates: 'CERTIFICATES',
+    awards: 'AWARDS & HONORS',
     hobbies: 'HOBBIES',
     present: 'Present',
     rolePrefix: 'Role:',

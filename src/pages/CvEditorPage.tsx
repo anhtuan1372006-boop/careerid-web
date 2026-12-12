@@ -18,10 +18,12 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import {
+  AlertCircle,
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  Award,
   Briefcase,
   Check,
   ChevronDown,
@@ -35,6 +37,7 @@ import {
   Layers,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
   Upload,
   User,
@@ -50,17 +53,25 @@ import { AvatarCropModal } from '@/components/ui/AvatarCropModal';
 import { BookIcon } from '@/components/ui/BookIcon';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { PageMeta } from '@/components/ui/PageMeta';
+import { buildPublicRouteUrl } from '@/config/env';
 import { HOME_CARDS_DATA } from '@/content/sample-cvs';
 import { COLOR_THEMES, TEMPLATES_META } from '@/cv-templates/themes';
 import { generateId } from '@/lib/vietnamese';
+import {
+  checkCvQuality,
+  suggestBulletRewrite,
+  suggestSummaryRewrite,
+  type AiRewriteSuggestion,
+} from '@/services/aiAssistant';
 import { exportCvElement } from '@/services/export';
 import { storageService } from '@/services/storage';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
+import { usePortfolioStore } from '@/store/usePortfolioStore';
 import type { ColorTheme, CV, CvData, CvLanguage, TemplateId } from '@/types/cv';
 import { NotFoundPage } from './NotFoundPage';
 
-type EditorSection = 'personal' | 'experience' | 'education' | 'skills' | 'projects' | 'template';
+type EditorSection = 'personal' | 'experience' | 'education' | 'skills' | 'projects' | 'extras' | 'template';
 
 const YEAR_OPTIONS = [
   '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2014', '2013', '2012',
@@ -129,6 +140,12 @@ export const CvEditorPage: React.FC = () => {
   const [newSkill, setNewSkill] = useState('');
   const [cropSrc, setCropSrc] = useState<string | null>(null);
   const [cropTarget, setCropTarget] = useState<'avatar' | 'gallery0' | 'gallery1'>('avatar');
+  const consents = usePortfolioStore((s) => s.consents);
+  const updateConsents = usePortfolioStore((s) => s.updateConsents);
+  const [aiSuggestion, setAiSuggestion] = useState<{
+    target: 'summary' | { expId: string; bulletIdx: number };
+    suggestion: AiRewriteSuggestion;
+  } | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -349,8 +366,72 @@ export const CvEditorPage: React.FC = () => {
     { key: 'education', label: t('editor.sections.education'), icon: <GraduationCap className="h-5 w-5" /> },
     { key: 'skills', label: t('editor.sections.skills'), icon: <Layers className="h-5 w-5" /> },
     { key: 'projects', label: t('editor.sections.projects'), icon: <FolderKanban className="h-5 w-5" /> },
+    { key: 'extras', label: 'Hoạt động & Khác', icon: <Award className="h-5 w-5" /> },
     { key: 'template', label: t('editor.sections.template'), icon: <LayoutGrid className="h-5 w-5" /> },
   ];
+
+  const qualityWarnings = checkCvQuality({
+    fullName: cv.data.personal.fullName,
+    email: cv.data.personal.email,
+    phone: cv.data.personal.phone,
+    jobTitle: cv.data.personal.jobTitle,
+    summary: cv.data.personal.summary,
+    experienceCount: cv.data.experiences.length,
+    bullets: cv.data.experiences.flatMap((e) => e.bullets),
+    skillCount: cv.data.skills.length,
+  });
+
+  const handleRequestAiBullet = (expId: string, bulletIdx: number, raw: string, role: string) => {
+    if (!consents.aiAssist && user) {
+      toast.info('Đang bật tính năng AI gợi ý (theo Luật AI 134/2025 — bạn có thể tắt bất cứ lúc nào trong Tài khoản).');
+      void updateConsents({ aiAssist: true });
+    }
+    setAiSuggestion({
+      target: { expId, bulletIdx },
+      suggestion: suggestBulletRewrite(raw, role),
+    });
+  };
+
+  const handleRequestAiSummary = () => {
+    if (!consents.aiAssist && user) {
+      void updateConsents({ aiAssist: true });
+    }
+    setAiSuggestion({
+      target: 'summary',
+      suggestion: suggestSummaryRewrite(
+        cv.data.personal.summary,
+        cv.data.personal.jobTitle,
+        cv.data.skills.map((s) => s.name),
+      ),
+    });
+  };
+
+  const applyAiSuggestion = () => {
+    if (!aiSuggestion) return;
+    if (aiSuggestion.target === 'summary') {
+      updateData((d) => ({
+        ...d,
+        personal: { ...d.personal, summary: aiSuggestion.suggestion.suggested },
+      }));
+    } else {
+      const { expId, bulletIdx } = aiSuggestion.target;
+      updateData((d) => ({
+        ...d,
+        experiences: d.experiences.map((x) =>
+          x.id === expId
+            ? {
+                ...x,
+                bullets: x.bullets.map((line, idx) =>
+                  idx === bulletIdx ? aiSuggestion.suggestion.suggested : line,
+                ),
+              }
+            : x,
+        ),
+      }));
+    }
+    setAiSuggestion(null);
+    toast.success('Đã áp dụng câu diễn đạt bạn duyệt!');
+  };
 
   // Shared section form body renderer (used on Desktop center card AND Mobile accordions)
   const renderSectionFields = (section: EditorSection, isMobile = false) => {
@@ -643,6 +724,17 @@ export const CvEditorPage: React.FC = () => {
                                         placeholder="Nhập kết quả hoặc thành tựu (Enter để thêm dòng)..."
                                         className={`w-full resize-none bg-transparent leading-[1.38] text-ink outline-none placeholder:text-ink-placeholder ${isMobile ? 'text-[13px]' : 'text-[15px]'}`}
                                       />
+                                      <button
+                                        type="button"
+                                        title="AI gợi ý viết lại câu theo cấu trúc Hành động + Kết quả"
+                                        onClick={() =>
+                                          handleRequestAiBullet(exp.id, bIdx, b, exp.position)
+                                        }
+                                        className="mt-0.5 shrink-0 rounded-lg border border-lilac-divider bg-[#F5EEFD] px-2 py-1 text-[11px] font-bold text-lilac-deep hover:bg-lilac-pill transition-colors inline-flex items-center gap-1"
+                                      >
+                                        <Sparkles className="h-3 w-3" />
+                                        <span className="hidden sm:inline">AI gợi ý</span>
+                                      </button>
                                     </div>
                                   ))}
                                 </div>
@@ -1326,6 +1418,280 @@ export const CvEditorPage: React.FC = () => {
       );
     }
 
+    if (section === 'extras') {
+      const activities = cv.data.activities || [];
+      const awards = cv.data.awards || [];
+      return (
+        <div className="space-y-6">
+          {/* Hoạt động & CLB */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[16.5px] font-extrabold text-ink">Hoạt động & CLB</h3>
+              <button
+                type="button"
+                onClick={() =>
+                  updateData((d) => ({
+                    ...d,
+                    activities: [
+                      ...(d.activities || []),
+                      { id: generateId('act'), title: '', organization: '', period: '', description: '' },
+                    ],
+                  }))
+                }
+                className="btn-outline-orange h-[36px] px-3 text-[13.5px]"
+              >
+                <Plus className="h-3.5 w-3.5" /> Thêm hoạt động
+              </button>
+            </div>
+            {activities.length === 0 && (
+              <p className="text-[13.5px] text-ink-muted">
+                Chưa có hoạt động ngoại khóa, công tác Đoàn – Hội hoặc tình nguyện.
+              </p>
+            )}
+            {activities.map((act) => (
+              <div key={act.id} className="rounded-[14px] border border-paper-border bg-paper-input p-3.5 space-y-2.5">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={act.title}
+                    onChange={(e) =>
+                      updateData((d) => ({
+                        ...d,
+                        activities: (d.activities || []).map((x) =>
+                          x.id === act.id ? { ...x, title: e.target.value } : x,
+                        ),
+                      }))
+                    }
+                    placeholder="Tên hoạt động / Vai trò (VD: Bí thư Liên chi đoàn)"
+                    className="career-input h-[40px] text-[14.5px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateData((d) => ({
+                        ...d,
+                        activities: (d.activities || []).filter((x) => x.id !== act.id),
+                      }))
+                    }
+                    className="rounded-lg p-2 text-ink-muted hover:text-feedback-badText"
+                    aria-label="Xóa hoạt động"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <input
+                    type="text"
+                    value={act.organization || ''}
+                    onChange={(e) =>
+                      updateData((d) => ({
+                        ...d,
+                        activities: (d.activities || []).map((x) =>
+                          x.id === act.id ? { ...x, organization: e.target.value } : x,
+                        ),
+                      }))
+                    }
+                    placeholder="Đơn vị / CLB"
+                    className="career-input h-[38px] text-[13.5px]"
+                  />
+                  <input
+                    type="text"
+                    value={act.period || ''}
+                    onChange={(e) =>
+                      updateData((d) => ({
+                        ...d,
+                        activities: (d.activities || []).map((x) =>
+                          x.id === act.id ? { ...x, period: e.target.value } : x,
+                        ),
+                      }))
+                    }
+                    placeholder="Thời gian (VD: 2023–2025)"
+                    className="career-input h-[38px] text-[13.5px]"
+                  />
+                </div>
+                <textarea
+                  rows={2}
+                  value={act.description || ''}
+                  onChange={(e) =>
+                    updateData((d) => ({
+                      ...d,
+                      activities: (d.activities || []).map((x) =>
+                        x.id === act.id ? { ...x, description: e.target.value } : x,
+                      ),
+                    }))
+                  }
+                  placeholder="Mô tả công việc và kết quả đạt được..."
+                  className="career-input text-[13.5px]"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Chứng chỉ */}
+          <div className="space-y-3 border-t border-paper-border pt-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[16.5px] font-extrabold text-ink">Chứng chỉ & Giấy khen</h3>
+              <button
+                type="button"
+                onClick={() =>
+                  updateData((d) => ({
+                    ...d,
+                    certificates: [
+                      ...d.certificates,
+                      { id: generateId('cert'), name: '', issuer: '', year: '2026' },
+                    ],
+                  }))
+                }
+                className="btn-outline-orange h-[36px] px-3 text-[13.5px]"
+              >
+                <Plus className="h-3.5 w-3.5" /> Thêm chứng chỉ
+              </button>
+            </div>
+            {cv.data.certificates.map((cert) => (
+              <div key={cert.id} className="grid grid-cols-[1fr_1fr_76px_auto] gap-2 items-center">
+                <input
+                  type="text"
+                  value={cert.name}
+                  onChange={(e) =>
+                    updateData((d) => ({
+                      ...d,
+                      certificates: d.certificates.map((x) =>
+                        x.id === cert.id ? { ...x, name: e.target.value } : x,
+                      ),
+                    }))
+                  }
+                  placeholder="Tên chứng chỉ / Giấy khen"
+                  className="career-input h-[40px] text-[13.5px]"
+                />
+                <input
+                  type="text"
+                  value={cert.issuer}
+                  onChange={(e) =>
+                    updateData((d) => ({
+                      ...d,
+                      certificates: d.certificates.map((x) =>
+                        x.id === cert.id ? { ...x, issuer: e.target.value } : x,
+                      ),
+                    }))
+                  }
+                  placeholder="Đơn vị cấp"
+                  className="career-input h-[40px] text-[13.5px]"
+                />
+                <input
+                  type="text"
+                  value={cert.year}
+                  onChange={(e) =>
+                    updateData((d) => ({
+                      ...d,
+                      certificates: d.certificates.map((x) =>
+                        x.id === cert.id ? { ...x, year: e.target.value } : x,
+                      ),
+                    }))
+                  }
+                  placeholder="Năm"
+                  className="career-input h-[40px] text-[13.5px]"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateData((d) => ({
+                      ...d,
+                      certificates: d.certificates.filter((x) => x.id !== cert.id),
+                    }))
+                  }
+                  className="rounded-lg p-2 text-ink-muted hover:text-feedback-badText"
+                  aria-label="Xóa chứng chỉ"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* Giải thưởng */}
+          <div className="space-y-3 border-t border-paper-border pt-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[16.5px] font-extrabold text-ink">Giải thưởng & Thành tích</h3>
+              <button
+                type="button"
+                onClick={() =>
+                  updateData((d) => ({
+                    ...d,
+                    awards: [
+                      ...(d.awards || []),
+                      { id: generateId('aw'), title: '', issuer: '', year: '2026', description: '' },
+                    ],
+                  }))
+                }
+                className="btn-outline-orange h-[36px] px-3 text-[13.5px]"
+              >
+                <Plus className="h-3.5 w-3.5" /> Thêm giải thưởng
+              </button>
+            </div>
+            {awards.map((aw) => (
+              <div key={aw.id} className="grid grid-cols-[1fr_1fr_76px_auto] gap-2 items-center">
+                <input
+                  type="text"
+                  value={aw.title}
+                  onChange={(e) =>
+                    updateData((d) => ({
+                      ...d,
+                      awards: (d.awards || []).map((x) =>
+                        x.id === aw.id ? { ...x, title: e.target.value } : x,
+                      ),
+                    }))
+                  }
+                  placeholder="Tên giải thưởng"
+                  className="career-input h-[40px] text-[13.5px]"
+                />
+                <input
+                  type="text"
+                  value={aw.issuer || ''}
+                  onChange={(e) =>
+                    updateData((d) => ({
+                      ...d,
+                      awards: (d.awards || []).map((x) =>
+                        x.id === aw.id ? { ...x, issuer: e.target.value } : x,
+                      ),
+                    }))
+                  }
+                  placeholder="Đơn vị trao"
+                  className="career-input h-[40px] text-[13.5px]"
+                />
+                <input
+                  type="text"
+                  value={aw.year || ''}
+                  onChange={(e) =>
+                    updateData((d) => ({
+                      ...d,
+                      awards: (d.awards || []).map((x) =>
+                        x.id === aw.id ? { ...x, year: e.target.value } : x,
+                      ),
+                    }))
+                  }
+                  placeholder="Năm"
+                  className="career-input h-[40px] text-[13.5px]"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateData((d) => ({
+                      ...d,
+                      awards: (d.awards || []).filter((x) => x.id !== aw.id),
+                    }))
+                  }
+                  className="rounded-lg p-2 text-ink-muted hover:text-feedback-badText"
+                  aria-label="Xóa giải thưởng"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
     // section === 'template'
     return (
       <div className="space-y-5">
@@ -1423,11 +1789,17 @@ export const CvEditorPage: React.FC = () => {
       title: 'Dự án',
       subtitle: 'Trình bày dự án tiêu biểu kèm vai trò và kết quả cụ thể.',
     },
+    extras: {
+      title: 'Hoạt động, Chứng chỉ & Giải thưởng',
+      subtitle: 'Bổ sung công tác Đoàn – Hội, chứng chỉ chuyên môn và thành tích nổi bật.',
+    },
     template: {
       title: 'Mẫu CV',
       subtitle: 'Chuyển đổi mẫu thiết kế, bảng màu và ngôn ngữ CV bất cứ lúc nào.',
     },
   };
+
+  const resolvedQrUrl = cv.showQr ? cv.qrUrl || buildPublicRouteUrl('/ho-so-mau') : undefined;
 
   return (
     <>
@@ -1445,6 +1817,9 @@ export const CvEditorPage: React.FC = () => {
             displayStyle={cv.displayStyle}
             language={cv.language}
             data={cv.data}
+            qrUrl={resolvedQrUrl}
+            qrLabel={cv.qrLabel}
+            showTrustBadges={Boolean(cv.showTrustBadges)}
           />
         </div>
       </div>
@@ -1558,6 +1933,57 @@ export const CvEditorPage: React.FC = () => {
                 </p>
 
                 <div className="mt-3.5">{renderSectionFields(activeSection, false)}</div>
+
+                {activeSection === 'personal' && (
+                  <div className="mt-4 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={handleRequestAiSummary}
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-lilac-divider bg-[#F5EEFD] px-3.5 py-2 text-[13.5px] font-bold text-lilac-deep hover:bg-lilac-pill"
+                    >
+                      <Sparkles className="h-4 w-4" />
+                      AI gợi ý viết lại đoạn Giới thiệu
+                    </button>
+                  </div>
+                )}
+
+                {aiSuggestion && (
+                  <div className="mt-4 rounded-[16px] border-2 border-lilac-divider bg-[#F6EEFE] p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-lilac-deep px-3 py-0.5 text-[11.5px] font-bold text-white">
+                        <Sparkles className="h-3 w-3" /> {aiSuggestion.suggestion.aiLabel}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setAiSuggestion(null)}
+                        className="text-ink-muted hover:text-ink"
+                        aria-label="Đóng gợi ý AI"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                    <p className="rounded-[10px] bg-white p-3 text-[14.5px] font-medium text-ink border border-lilac-divider/60">
+                      {aiSuggestion.suggestion.suggested}
+                    </p>
+                    <p className="text-[12.5px] text-lilac-deep">{aiSuggestion.suggestion.note}</p>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={applyAiSuggestion}
+                        className="btn-primary h-[36px] px-4 text-[13.5px]"
+                      >
+                        Dùng gợi ý này
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAiSuggestion(null)}
+                        className="btn-outline-ink h-[36px] px-3.5 text-[13.5px] bg-white"
+                      >
+                        Giữ bản gốc
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Other CV Templates Strip matching PC/05 */}
@@ -1602,18 +2028,37 @@ export const CvEditorPage: React.FC = () => {
             </div>
 
             {/* Column 3: Live A4 Preview inside Mint Rounded Frame */}
-            <div className="min-w-0 rounded-[24px] bg-mint-frameSoft p-4 shadow-inner border border-mint-line/25">
-              <div className="overflow-hidden rounded-[10px] bg-white shadow-cv">
-                <ScaledCvFrame
-                  templateId={cv.templateId}
-                  colorTheme={cv.colorTheme}
-                  displayStyle={cv.displayStyle}
-                  language={cv.language}
-                  data={cv.data}
-                  variant="standard"
-                  baseWidth={794}
-                  baseHeight={1095}
-                />
+            <div className="min-w-0 space-y-3">
+              {qualityWarnings.length > 0 && (
+                <div className="rounded-[16px] border border-[#E5C185] bg-[#FFF9ED] px-4 py-3 text-[13px] text-[#7A4A00] space-y-1">
+                  <div className="flex items-center gap-1.5 font-extrabold">
+                    <AlertCircle className="h-4 w-4 text-[#B26A00]" />
+                    <span>Gợi ý cải thiện trước khi xuất PDF ({qualityWarnings.length})</span>
+                  </div>
+                  <ul className="list-disc pl-5 space-y-0.5">
+                    {qualityWarnings.slice(0, 3).map((w, i) => (
+                      <li key={i}>{w.message}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="rounded-[24px] bg-mint-frameSoft p-4 shadow-inner border border-mint-line/25">
+                <div className="overflow-hidden rounded-[10px] bg-white shadow-cv">
+                  <ScaledCvFrame
+                    templateId={cv.templateId}
+                    colorTheme={cv.colorTheme}
+                    displayStyle={cv.displayStyle}
+                    language={cv.language}
+                    data={cv.data}
+                    variant="standard"
+                    qrUrl={resolvedQrUrl}
+                    qrLabel={cv.qrLabel}
+                    showTrustBadges={Boolean(cv.showTrustBadges)}
+                    baseWidth={794}
+                    baseHeight={1095}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -1748,7 +2193,7 @@ export const CvEditorPage: React.FC = () => {
 
               {/* Other sections quick collapsible pills */}
               <div className="space-y-2">
-                {(['personal', 'education', 'skills', 'projects'] as EditorSection[]).map((sec) => {
+                {(['personal', 'education', 'skills', 'projects', 'extras'] as EditorSection[]).map((sec) => {
                   const isOpen = mobileOpenAccordion === sec;
                   return (
                     <div

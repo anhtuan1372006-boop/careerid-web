@@ -68,7 +68,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Inter Variable"', '"Inter"', 'Arial', 'sans-serif'],
         script: ['"Dancing Script"', 'cursive'],
         serif: ['"Lora"', 'Georgia', 'serif'],
       },

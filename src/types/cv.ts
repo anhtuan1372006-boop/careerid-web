@@ -15,6 +15,13 @@ export type CvLanguage = 'vi' | 'en';
 
 export type CvStatus = 'draft' | 'done';
 
+export type ApplicationStatus = 'none' | 'sent' | 'interview' | 'offer' | 'rejected';
+
+/**
+ * 0 = Tự khai, 1 = Có minh chứng, 2 = Đã xác nhận, 3 = Đối tác cấp
+ */
+export type TrustLevel = 0 | 1 | 2 | 3;
+
 export interface PersonalInfo {
   fullName: string;
   jobTitle: string;
@@ -34,6 +41,10 @@ export interface ExperienceItem {
   endYear: string | null;
   current: boolean;
   bullets: string[];
+  trustLevel?: TrustLevel;
+  verifierSummary?: string;
+  sourceEntryId?: string;
+  sourceRevision?: number;
 }
 
 export interface EducationItem {
@@ -60,6 +71,18 @@ export interface ProjectItem {
   role?: string;
   result?: string;
   year?: string;
+  trustLevel?: TrustLevel;
+  sourceEntryId?: string;
+}
+
+export interface ActivityItem {
+  id: string;
+  title: string;
+  organization?: string;
+  period?: string;
+  description?: string;
+  trustLevel?: TrustLevel;
+  sourceEntryId?: string;
 }
 
 export interface CertificateItem {
@@ -67,6 +90,16 @@ export interface CertificateItem {
   name: string;
   issuer: string;
   year: string;
+  trustLevel?: TrustLevel;
+}
+
+export interface AwardItem {
+  id: string;
+  title: string;
+  issuer?: string;
+  year?: string;
+  description?: string;
+  trustLevel?: TrustLevel;
 }
 
 export interface HobbyItem {
@@ -81,7 +114,9 @@ export interface CvData {
   education: EducationItem[];
   skills: SkillItem[];
   projects: ProjectItem[];
+  activities?: ActivityItem[];
   certificates: CertificateItem[];
+  awards?: AwardItem[];
   hobbies: HobbyItem[];
   gallery: [string?, string?];
   highlightBullet?: string;
@@ -96,7 +131,15 @@ export interface CV {
   displayStyle: DisplayStyle;
   language: CvLanguage;
   status: CvStatus;
+  applicationStatus?: ApplicationStatus;
   targetRole: string;
+  targetCompany?: string;
+  jobDescription?: string;
+  matchScore?: number | null;
+  showQr?: boolean;
+  qrUrl?: string;
+  qrLabel?: string;
+  showTrustBadges?: boolean;
   createdAt: string;
   updatedAt: string;
   data: CvData;

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronDown, ChevronRight, FileText, RefreshCw, Search } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ChevronDown, ChevronRight, FileText, RefreshCw, Search, Sparkles, Upload } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
 import { BottomMapStripProp, RibbonSlogan } from '@/components/decorations/Decorations';
@@ -124,6 +124,24 @@ export const StartCvPage: React.FC = () => {
             {/* Left Setup Card */}
             <div className="relative">
               <div className="career-card relative z-10 p-6 sm:p-9">
+                {/* 3-Path Shortcut Bar (Spec PC-04) */}
+                <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <Link
+                    to="/theo-vi-tri"
+                    className="flex items-center gap-2.5 rounded-[12px] border border-mint-line bg-[#EFFBF6] px-3.5 py-2.5 text-[14px] font-bold text-ink-forest hover:bg-mint-active transition-colors"
+                  >
+                    <Sparkles className="h-4 w-4 text-brand-orange shrink-0" />
+                    <span>Tổng hợp từ Hồ sơ số theo JD</span>
+                  </Link>
+                  <Link
+                    to="/nhap-cv"
+                    className="flex items-center gap-2.5 rounded-[12px] border border-lilac-divider bg-[#F5EEFD] px-3.5 py-2.5 text-[14px] font-bold text-lilac-deep hover:bg-lilac-pill transition-colors"
+                  >
+                    <Upload className="h-4 w-4 shrink-0" />
+                    <span>Nhập từ CV có sẵn (PDF/DOCX)</span>
+                  </Link>
+                </div>
+
                 {/* Target Role Autocomplete */}
                 <div className="relative">
                   <label

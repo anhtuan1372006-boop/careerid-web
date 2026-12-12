@@ -10,8 +10,10 @@ function copyIndexTo404Plugin() {
       const distDir = path.resolve(__dirname, 'dist');
       const indexFile = path.join(distDir, 'index.html');
       const notFoundFile = path.join(distDir, '404.html');
+      const noJekyllFile = path.join(distDir, '.nojekyll');
       if (fs.existsSync(indexFile)) {
         fs.copyFileSync(indexFile, notFoundFile);
+        fs.writeFileSync(noJekyllFile, '');
       }
     },
   };

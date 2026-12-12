@@ -4,21 +4,21 @@
 
 @layer base {
   html {
-    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-    color: #2f3b39;
-    background-color: #fbf3ec;
+    font-family: 'Inter Variable', 'Inter', Arial, sans-serif;
+    color: #062e24;
+    background-color: #fdf6ee;
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #fbf3ec;
+    background-color: #fdf6ee;
     background-image: radial-gradient(rgba(120, 90, 60, 0.03) 1px, transparent 0);
     background-size: 20px 20px;
   }
 
   *:focus-visible {
-    outline: 2.5px solid #f55f0b;
+    outline: 2.5px solid #ec550f;
     outline-offset: 2px;
   }
 }
@@ -113,5 +113,36 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Crisp selectable-text A4 Print-to-PDF support */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.careerid-printing-cv #root {
+    display: none !important;
+  }
+
+  #careerid-print-surface {
+    display: block !important;
+    position: static !important;
+    width: 794px !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
   }
 }

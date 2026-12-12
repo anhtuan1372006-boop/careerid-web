@@ -1,8 +1,16 @@
 import React from 'react';
-import { Globe, Mail, MapPin } from 'lucide-react';
+import { Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { ASSETS } from '@/assets';
 import type { ColorTheme, CvData, CvLanguage } from '@/types/cv';
-import { CV_LABELS } from './themes';
+import {
+  cleanBullets,
+  CvAvatar,
+  CvExtraSections,
+  CvQrFooter,
+  CvTrustPill,
+  hasText,
+} from './CvHelpers';
+import { COLOR_THEMES, CV_LABELS } from './themes';
 
 export type SangTaoVariant = 'standard' | 'home-card' | 'detail-similar';
 
@@ -11,6 +19,9 @@ interface Props {
   colorTheme: ColorTheme;
   language: CvLanguage;
   variant?: SangTaoVariant;
+  qrUrl?: string;
+  qrLabel?: string;
+  showTrustBadges?: boolean;
 }
 
 export const SangTaoTemplate: React.FC<Props> = ({
@@ -18,9 +29,13 @@ export const SangTaoTemplate: React.FC<Props> = ({
   colorTheme,
   language,
   variant = 'standard',
+  qrUrl,
+  qrLabel,
+  showTrustBadges = false,
 }) => {
+  const theme = COLOR_THEMES[colorTheme] || COLOR_THEMES.mint;
   const labels = CV_LABELS[language];
-  const { personal, experiences, education, skills, gallery } = data;
+  const { personal, experiences, education, skills, projects, activities, certificates, awards, hobbies, gallery } = data;
 
   // Home card 3 ("Ấn tượng" — lilac swoop, purple heading, PC/01)
   if (variant === 'home-card') {
@@ -263,144 +278,241 @@ export const SangTaoTemplate: React.FC<Props> = ({
         <path d="M580,0 L794,0 L794,115 C730,80 680,30 580,0 Z" fill={greenSoft} opacity="0.9" />
       </svg>
 
-      <div className="relative z-10 px-10 pt-9">
+      <div className="relative z-10 px-10 pt-9 pb-8">
         {/* Header */}
         <div className="flex items-start gap-6">
-          {personal.avatar && (
-            <img
-              src={personal.avatar}
-              alt={personal.fullName}
-              className="h-[195px] w-[178px] shrink-0 rounded-[22px] object-cover shadow-md"
-            />
-          )}
+          <CvAvatar
+            src={personal.avatar}
+            name={personal.fullName || 'CV'}
+            sizeClass="h-[168px] w-[154px]"
+            roundedClass="rounded-[22px]"
+            accentBg={greenSoft}
+            accentText={greenPrimary}
+            ringColor={lineColor}
+          />
           <div className="min-w-0 flex-1 pt-2">
-            <div className="text-[40px] font-extrabold leading-tight tracking-tight" style={{ color: greenPrimary }}>
-              {personal.fullName}
+            <div className="text-[38px] font-extrabold leading-tight tracking-tight" style={{ color: greenPrimary }}>
+              {personal.fullName || (language === 'en' ? 'YOUR NAME' : 'HỌ VÀ TÊN')}
             </div>
-            <p className="mt-1 text-[23px] font-bold text-[#EB530D]">{personal.jobTitle}</p>
-            <div className="mt-5 space-y-1.5 text-[15.5px] text-[#2F3B39]">
-              {personal.email && (
+            {hasText(personal.jobTitle) && (
+              <p className="mt-1 text-[22px] font-bold text-[#EB530D]">{personal.jobTitle}</p>
+            )}
+            <div className="mt-4 space-y-1.5 text-[15px] text-[#2F3B39]">
+              {hasText(personal.email) && (
                 <div className="flex items-center gap-2">
                   <Mail className="h-4 w-4 text-[#0E2121]" />
                   <span>{personal.email}</span>
                 </div>
               )}
-              {personal.website && (
+              {hasText(personal.phone) && (
+                <div className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 text-[#0E2121]" />
+                  <span>{personal.phone}</span>
+                </div>
+              )}
+              {hasText(personal.website) && (
                 <div className="flex items-center gap-2">
                   <Globe className="h-4 w-4 text-[#0E2121]" />
                   <span>{personal.website}</span>
                 </div>
               )}
-              {personal.location && (
+              {hasText(personal.location) && (
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-[#0E2121]" />
                   <span>{personal.location}</span>
                 </div>
               )}
             </div>
-          </div>
-        </div>
-
-        {/* Experience + tilted oranges photo */}
-        <div className="mt-8">
-          <div className="flex items-center gap-3.5">
-            <h2 className="text-[23px] font-extrabold tracking-wide text-[#0E2121]">
-              {labels.experience}
-            </h2>
-            <div className="h-[2px] flex-1" style={{ backgroundColor: lineColor }} />
-          </div>
-
-          <div className="mt-4 flex items-start gap-5">
-            <div className="flex-1 space-y-5">
-              {experiences.map((exp) => (
-                <div key={exp.id} className="ml-2 border-l-2 pl-4" style={{ borderColor: lineColor }}>
-                  <div className="relative text-[19.5px] font-bold text-[#0E2121]">
-                    <span
-                      className="absolute -left-[22px] top-[7px] h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: greenPrimary }}
-                    />
-                    {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
-                  </div>
-                  <div className="text-[16px] font-medium text-[#3C4A48]">{exp.position}</div>
-                  <ul className="mt-2 space-y-1.5 text-[15.5px] leading-[1.45] text-[#2F3B39]">
-                    {exp.bullets.map((b, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span
-                          className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: greenPrimary }}
-                        />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {gallery[0] && (
-              <img
-                src={gallery[0]}
-                alt=""
-                className="h-[195px] w-[158px] shrink-0 rounded-[10px] border-4 border-white object-cover shadow-md rotate-[3deg]"
-              />
+            {hasText(personal.summary) && (
+              <p className="mt-3 text-[14.5px] leading-relaxed text-[#2F3B39]">{personal.summary}</p>
             )}
           </div>
         </div>
 
+        {/* Experience + optional gallery photo */}
+        {experiences.some((e) => hasText(e.company) || hasText(e.position) || cleanBullets(e.bullets).length > 0) && (
+          <div className="mt-7">
+            <div className="flex items-center gap-3.5">
+              <h2 className="text-[22px] font-extrabold tracking-wide text-[#0E2121]">
+                {labels.experience}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: lineColor }} />
+            </div>
+
+            <div className="mt-4 flex items-start gap-5">
+              <div className="flex-1 space-y-5">
+                {experiences
+                  .filter((e) => hasText(e.company) || hasText(e.position) || cleanBullets(e.bullets).length > 0)
+                  .map((exp) => {
+                    const period = [exp.startYear, exp.current ? labels.present : exp.endYear]
+                      .filter(Boolean)
+                      .join('–');
+                    const bullets = cleanBullets(exp.bullets);
+                    return (
+                      <div key={exp.id} className="ml-2 border-l-2 pl-4" style={{ borderColor: lineColor }}>
+                        <div className="relative text-[19px] font-bold text-[#0E2121]">
+                          <span
+                            className="absolute -left-[22px] top-[7px] h-2.5 w-2.5 rounded-full"
+                            style={{ backgroundColor: greenPrimary }}
+                          />
+                          {[exp.company || exp.position, period].filter(Boolean).join(' · ')}
+                          <CvTrustPill level={exp.trustLevel} show={showTrustBadges} language={language} />
+                        </div>
+                        {hasText(exp.company) && hasText(exp.position) && (
+                          <div className="text-[15.5px] font-medium text-[#3C4A48]">{exp.position}</div>
+                        )}
+                        {bullets.length > 0 && (
+                          <ul className="mt-2 space-y-1.5 text-[15px] leading-[1.45] text-[#2F3B39]">
+                            {bullets.map((b, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <span
+                                  className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full"
+                                  style={{ backgroundColor: greenPrimary }}
+                                />
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })}
+              </div>
+
+              {gallery[0] && (
+                <img
+                  src={gallery[0]}
+                  alt=""
+                  className="h-[195px] w-[158px] shrink-0 rounded-[10px] border-4 border-white object-cover shadow-md rotate-[3deg]"
+                />
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Skills */}
-        <div className="mt-7">
-          <div className="flex items-center gap-3.5">
-            <h2 className="text-[23px] font-extrabold tracking-wide text-[#0E2121]">
-              {labels.skills}
-            </h2>
-            <div className="h-[2px] flex-1" style={{ backgroundColor: lineColor }} />
+        {skills.some((s) => hasText(s.name)) && (
+          <div className="mt-7">
+            <div className="flex items-center gap-3.5">
+              <h2 className="text-[22px] font-extrabold tracking-wide text-[#0E2121]">
+                {labels.skills}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: lineColor }} />
+            </div>
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              {skills
+                .filter((s) => hasText(s.name))
+                .map((sk) => (
+                  <span
+                    key={sk.id}
+                    className="rounded-full px-4 py-1.5 text-[15px] font-medium"
+                    style={{ backgroundColor: greenSoft, color: greenPrimary }}
+                  >
+                    {sk.name}
+                  </span>
+                ))}
+            </div>
           </div>
-          <div className="mt-3.5 flex flex-wrap gap-2.5">
-            {skills.map((sk) => (
-              <span
-                key={sk.id}
-                className="rounded-full px-4 py-1.5 text-[15px] font-medium"
-                style={{ backgroundColor: greenSoft, color: greenPrimary }}
-              >
-                {sk.name}
-              </span>
-            ))}
-          </div>
-        </div>
+        )}
 
         {/* Education */}
-        <div className="mt-7">
-          <div className="flex items-center gap-3.5">
-            <h2 className="text-[23px] font-extrabold tracking-wide text-[#0E2121]">
-              {labels.education}
-            </h2>
-            <div className="h-[2px] flex-1" style={{ backgroundColor: lineColor }} />
+        {education.some((ed) => hasText(ed.degree) || hasText(ed.school)) && (
+          <div className="mt-7">
+            <div className="flex items-center gap-3.5">
+              <h2 className="text-[22px] font-extrabold tracking-wide text-[#0E2121]">
+                {labels.education}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: lineColor }} />
+            </div>
+            <div className="mt-3.5 space-y-2.5">
+              {education
+                .filter((ed) => hasText(ed.degree) || hasText(ed.school))
+                .map((ed) => (
+                  <div key={ed.id} className="ml-2 pl-4">
+                    <div className="relative text-[18.5px] font-bold text-[#0E2121]">
+                      <span
+                        className="absolute -left-4 top-[7px] h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: greenPrimary }}
+                      />
+                      {ed.degree}
+                    </div>
+                    {(hasText(ed.school) || hasText(ed.startYear) || hasText(ed.endYear)) && (
+                      <div className="mt-0.5 text-[15.5px] text-[#2F3B39]">
+                        {[ed.school, [ed.startYear, ed.endYear].filter(Boolean).join('–')]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
           </div>
-          <div className="mt-3.5 space-y-2.5">
-            {education.map((ed) => (
-              <div key={ed.id} className="ml-2 pl-4">
-                <div className="relative text-[19px] font-bold text-[#0E2121]">
-                  <span
-                    className="absolute -left-4 top-[7px] h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: greenPrimary }}
-                  />
-                  {ed.degree}
-                </div>
-                <div className="mt-0.5 text-[16px] text-[#2F3B39]">
-                  {ed.school} · {ed.startYear}–{ed.endYear}
-                </div>
-              </div>
-            ))}
+        )}
+
+        {projects.some((p) => hasText(p.name) || hasText(p.description)) && (
+          <div className="mt-7">
+            <div className="flex items-center gap-3.5">
+              <h2 className="text-[22px] font-extrabold tracking-wide text-[#0E2121]">
+                {labels.projects}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: lineColor }} />
+            </div>
+            <div className="mt-3.5 grid grid-cols-2 gap-4">
+              {projects
+                .filter((p) => hasText(p.name) || hasText(p.description))
+                .map((p) => (
+                  <div
+                    key={p.id}
+                    className="rounded-[12px] border p-3.5"
+                    style={{ backgroundColor: greenSoft, borderColor: lineColor }}
+                  >
+                    <div className="text-[16px] font-bold text-[#0E2121]">
+                      {p.name}
+                      <CvTrustPill level={p.trustLevel} show={showTrustBadges} language={language} />
+                    </div>
+                    {hasText(p.description) && (
+                      <p className="mt-1 text-[14px] text-[#2F3B39]">{p.description}</p>
+                    )}
+                  </div>
+                ))}
+            </div>
           </div>
-        </div>
+        )}
+
+        <CvExtraSections
+          activities={activities}
+          certificates={certificates}
+          awards={awards}
+          hobbies={hobbies}
+          language={language}
+          theme={{
+            ...theme,
+            heading: greenPrimary,
+            line: lineColor,
+            dot: greenPrimary,
+            chipBg: greenSoft,
+            chipBorder: lineColor,
+            chipText: greenPrimary,
+          }}
+          showTrustBadges={showTrustBadges}
+        />
+
+        <CvQrFooter
+          url={qrUrl}
+          label={qrLabel}
+          language={language}
+          accentColor={greenPrimary}
+          borderColor={lineColor}
+          bgColor={greenSoft}
+        />
       </div>
 
-      {/* Bottom full-width nature rice terraces */}
-      <img
-        src={gallery[1] || ASSETS.auxTerraces}
-        alt=""
-        className="mt-6 h-[135px] w-full object-cover"
-      />
+      {/* Bottom full-width gallery image only if present */}
+      {gallery[1] ? (
+        <img src={gallery[1]} alt="" className="mt-4 h-[135px] w-full object-cover" />
+      ) : (
+        <div className="h-3 w-full" style={{ backgroundColor: greenSoft }} />
+      )}
     </div>
   );
 };

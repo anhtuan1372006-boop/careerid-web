@@ -1,7 +1,15 @@
 import React from 'react';
-import { Globe, Mail, MapPin } from 'lucide-react';
+import { Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { ASSETS } from '@/assets';
 import type { ColorTheme, CvData, CvLanguage } from '@/types/cv';
+import {
+  cleanBullets,
+  CvAvatar,
+  CvExtraSections,
+  CvQrFooter,
+  CvTrustPill,
+  hasText,
+} from './CvHelpers';
 import { COLOR_THEMES, CV_LABELS } from './themes';
 
 export type ToiGianVariant = 'standard' | 'home-card' | 'detail-similar' | 'monochrome-minimal';
@@ -11,6 +19,9 @@ interface Props {
   colorTheme: ColorTheme;
   language: CvLanguage;
   variant?: ToiGianVariant;
+  qrUrl?: string;
+  qrLabel?: string;
+  showTrustBadges?: boolean;
 }
 
 export const ToiGianTemplate: React.FC<Props> = ({
@@ -18,10 +29,13 @@ export const ToiGianTemplate: React.FC<Props> = ({
   colorTheme,
   language,
   variant = 'standard',
+  qrUrl,
+  qrLabel,
+  showTrustBadges = false,
 }) => {
   const theme = COLOR_THEMES[colorTheme] || COLOR_THEMES.lilac;
   const labels = CV_LABELS[language];
-  const { personal, experiences, education, skills, gallery } = data;
+  const { personal, experiences, education, skills, projects, activities, certificates, awards, hobbies, gallery } = data;
 
   // Monochrome minimal (PC/07 card 4 & PC/11 card 2)
   if (variant === 'monochrome-minimal') {
@@ -360,37 +374,47 @@ export const ToiGianTemplate: React.FC<Props> = ({
       <div className="relative z-10">
         {/* Header */}
         <div className="flex items-start gap-6 pt-2">
-          {personal.avatar && (
-            <img
-              src={personal.avatar}
-              alt={personal.fullName}
-              className="h-[188px] w-[162px] shrink-0 rounded-[20px] object-cover shadow-md ring-4 ring-white"
-            />
-          )}
+          <CvAvatar
+            src={personal.avatar}
+            name={personal.fullName || 'CV'}
+            sizeClass="h-[158px] w-[142px]"
+            roundedClass="rounded-[20px]"
+            accentBg={pillBg}
+            accentText={accentPurple}
+            ringColor={topWave}
+          />
           <div className="min-w-0 flex-1 pt-2">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="text-[40px] font-extrabold leading-[1.08] tracking-tight text-[#0E2121]">
-                  {personal.fullName}
+                <div className="text-[38px] font-extrabold leading-[1.08] tracking-tight text-[#0E2121]">
+                  {personal.fullName || (language === 'en' ? 'YOUR NAME' : 'HỌ VÀ TÊN')}
                 </div>
-                <p className="mt-2 text-[22px] font-bold" style={{ color: accentPurple }}>
-                  {personal.jobTitle}
-                </p>
+                {hasText(personal.jobTitle) && (
+                  <p className="mt-2 text-[21px] font-bold" style={{ color: accentPurple }}>
+                    {personal.jobTitle}
+                  </p>
+                )}
               </div>
               <div className="space-y-1.5 text-[14.5px] text-[#2F3B39]">
-                {personal.email && (
+                {hasText(personal.email) && (
                   <div className="flex items-center gap-2">
                     <Mail className="h-4 w-4 shrink-0" />
                     <span>{personal.email}</span>
                   </div>
                 )}
-                {personal.website && (
+                {hasText(personal.phone) && (
+                  <div className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 shrink-0" />
+                    <span>{personal.phone}</span>
+                  </div>
+                )}
+                {hasText(personal.website) && (
                   <div className="flex items-center gap-2">
                     <Globe className="h-4 w-4 shrink-0" />
                     <span>{personal.website}</span>
                   </div>
                 )}
-                {personal.location && (
+                {hasText(personal.location) && (
                   <div className="flex items-center gap-2">
                     <MapPin className="h-4 w-4 shrink-0" />
                     <span>{personal.location}</span>
@@ -398,101 +422,190 @@ export const ToiGianTemplate: React.FC<Props> = ({
                 )}
               </div>
             </div>
+            {hasText(personal.summary) && (
+              <p className="mt-3 text-[14.5px] leading-relaxed text-[#2F3B39]">{personal.summary}</p>
+            )}
           </div>
         </div>
 
         {/* Experience */}
-        <div className="mt-8">
-          <div className="flex items-center gap-3.5">
-            <h2 className="text-[23px] font-extrabold tracking-wide" style={{ color: accentPurple }}>
-              {labels.experience}
-            </h2>
-            <div className="h-[2px] flex-1" style={{ backgroundColor: accentLine }} />
-          </div>
-          <div className="mt-4 space-y-5">
-            {experiences.map((exp) => (
-              <div key={exp.id} className="ml-2.5 border-l-2 pl-5" style={{ borderColor: accentLine }}>
-                <div className="relative text-[20px] font-bold text-[#0E2121]">
-                  <span
-                    className="absolute -left-[26px] top-[7px] h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: accentPurple }}
-                  />
-                  {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
-                </div>
-                <div className="text-[16.5px] font-medium text-[#3C4A48]">{exp.position}</div>
-                <ul className="mt-2 space-y-1.5 text-[16px] leading-[1.45] text-[#2F3B39]">
-                  {exp.bullets.map((b, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: accentPurple }}
-                      />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Skills */}
-        <div className="mt-8">
-          <div className="flex items-center gap-3.5">
-            <h2 className="text-[23px] font-extrabold tracking-wide" style={{ color: accentPurple }}>
-              {labels.skills}
-            </h2>
-            <div className="h-[2px] flex-1" style={{ backgroundColor: accentLine }} />
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {skills.map((sk) => (
-              <span
-                key={sk.id}
-                className="rounded-full border px-4 py-1.5 text-[15.5px] font-medium"
-                style={{
-                  backgroundColor: pillBg,
-                  borderColor: accentLine,
-                  color: accentPurple,
-                }}
-              >
-                {sk.name}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Education + wireframe notebook */}
-        <div className="mt-8 grid grid-cols-[1.1fr_0.9fr] items-end gap-5">
-          <div>
-            <div className="flex items-center gap-3">
-              <h2 className="text-[23px] font-extrabold tracking-wide" style={{ color: accentPurple }}>
-                {labels.education}
+        {experiences.some((e) => hasText(e.company) || hasText(e.position) || cleanBullets(e.bullets).length > 0) && (
+          <div className="mt-7">
+            <div className="flex items-center gap-3.5">
+              <h2 className="text-[22px] font-extrabold tracking-wide" style={{ color: accentPurple }}>
+                {labels.experience}
               </h2>
               <div className="h-[2px] flex-1" style={{ backgroundColor: accentLine }} />
             </div>
-            <div className="mt-4 space-y-3">
-              {education.map((ed) => (
-                <div key={ed.id} className="ml-2.5 pl-4">
-                  <div className="relative text-[19px] font-bold text-[#0E2121]">
-                    <span
-                      className="absolute -left-4 top-[7px] h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: accentPurple }}
-                    />
-                    {ed.degree}
-                  </div>
-                  <div className="mt-1 text-[16px] text-[#2F3B39]">
-                    {ed.school} · {ed.startYear}–{ed.endYear}
-                  </div>
-                </div>
-              ))}
+            <div className="mt-4 space-y-5">
+              {experiences
+                .filter((e) => hasText(e.company) || hasText(e.position) || cleanBullets(e.bullets).length > 0)
+                .map((exp) => {
+                  const period = [exp.startYear, exp.current ? labels.present : exp.endYear]
+                    .filter(Boolean)
+                    .join('–');
+                  const bullets = cleanBullets(exp.bullets);
+                  return (
+                    <div key={exp.id} className="ml-2.5 border-l-2 pl-5" style={{ borderColor: accentLine }}>
+                      <div className="relative text-[19px] font-bold text-[#0E2121]">
+                        <span
+                          className="absolute -left-[26px] top-[7px] h-2.5 w-2.5 rounded-full"
+                          style={{ backgroundColor: accentPurple }}
+                        />
+                        {[exp.company || exp.position, period].filter(Boolean).join(' · ')}
+                        <CvTrustPill level={exp.trustLevel} show={showTrustBadges} language={language} />
+                      </div>
+                      {hasText(exp.company) && hasText(exp.position) && (
+                        <div className="text-[16px] font-medium text-[#3C4A48]">{exp.position}</div>
+                      )}
+                      {bullets.length > 0 && (
+                        <ul className="mt-2 space-y-1.5 text-[15.5px] leading-[1.45] text-[#2F3B39]">
+                          {bullets.map((b, i) => (
+                            <li key={i} className="flex items-start gap-2.5">
+                              <span
+                                className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: accentPurple }}
+                              />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
             </div>
           </div>
-          <img
-            src={gallery[0] || ASSETS.auxWireframe}
-            alt=""
-            className="h-[190px] w-full rounded-[14px] object-cover shadow-md"
-          />
-        </div>
+        )}
+
+        {/* Skills */}
+        {skills.some((s) => hasText(s.name)) && (
+          <div className="mt-7">
+            <div className="flex items-center gap-3.5">
+              <h2 className="text-[22px] font-extrabold tracking-wide" style={{ color: accentPurple }}>
+                {labels.skills}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: accentLine }} />
+            </div>
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              {skills
+                .filter((s) => hasText(s.name))
+                .map((sk) => (
+                  <span
+                    key={sk.id}
+                    className="rounded-full border px-4 py-1.5 text-[15px] font-medium"
+                    style={{
+                      backgroundColor: pillBg,
+                      borderColor: accentLine,
+                      color: accentPurple,
+                    }}
+                  >
+                    {sk.name}
+                  </span>
+                ))}
+            </div>
+          </div>
+        )}
+
+        {/* Education + optional gallery */}
+        {education.some((ed) => hasText(ed.degree) || hasText(ed.school)) && (
+          <div className={`mt-7 grid items-end gap-5 ${gallery[0] ? 'grid-cols-[1.1fr_0.9fr]' : 'grid-cols-1'}`}>
+            <div>
+              <div className="flex items-center gap-3">
+                <h2 className="text-[22px] font-extrabold tracking-wide" style={{ color: accentPurple }}>
+                  {labels.education}
+                </h2>
+                <div className="h-[2px] flex-1" style={{ backgroundColor: accentLine }} />
+              </div>
+              <div className="mt-3.5 space-y-3">
+                {education
+                  .filter((ed) => hasText(ed.degree) || hasText(ed.school))
+                  .map((ed) => (
+                    <div key={ed.id} className="ml-2.5 pl-4">
+                      <div className="relative text-[18.5px] font-bold text-[#0E2121]">
+                        <span
+                          className="absolute -left-4 top-[7px] h-2.5 w-2.5 rounded-full"
+                          style={{ backgroundColor: accentPurple }}
+                        />
+                        {ed.degree}
+                      </div>
+                      {(hasText(ed.school) || hasText(ed.startYear) || hasText(ed.endYear)) && (
+                        <div className="mt-0.5 text-[15.5px] text-[#2F3B39]">
+                          {[ed.school, [ed.startYear, ed.endYear].filter(Boolean).join('–')]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+              </div>
+            </div>
+            {gallery[0] && (
+              <img
+                src={gallery[0]}
+                alt=""
+                className="h-[190px] w-full rounded-[14px] object-cover shadow-md"
+              />
+            )}
+          </div>
+        )}
+
+        {projects.some((p) => hasText(p.name) || hasText(p.description)) && (
+          <div className="mt-7">
+            <div className="flex items-center gap-3.5">
+              <h2 className="text-[22px] font-extrabold tracking-wide" style={{ color: accentPurple }}>
+                {labels.projects}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: accentLine }} />
+            </div>
+            <div className="mt-3.5 grid grid-cols-2 gap-4">
+              {projects
+                .filter((p) => hasText(p.name) || hasText(p.description))
+                .map((p) => (
+                  <div
+                    key={p.id}
+                    className="rounded-[12px] border p-3.5"
+                    style={{ backgroundColor: pillBg, borderColor: accentLine }}
+                  >
+                    <div className="text-[16px] font-bold text-[#0E2121]">
+                      {p.name}
+                      <CvTrustPill level={p.trustLevel} show={showTrustBadges} language={language} />
+                    </div>
+                    {hasText(p.description) && (
+                      <p className="mt-1 text-[14px] text-[#2F3B39]">{p.description}</p>
+                    )}
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
+
+        <CvExtraSections
+          activities={activities}
+          certificates={certificates}
+          awards={awards}
+          hobbies={hobbies}
+          language={language}
+          theme={{
+            ...theme,
+            heading: accentPurple,
+            line: accentLine,
+            dot: accentPurple,
+            chipBg: pillBg,
+            chipBorder: accentLine,
+            chipText: accentPurple,
+          }}
+          showTrustBadges={showTrustBadges}
+        />
+
+        <CvQrFooter
+          url={qrUrl}
+          label={qrLabel}
+          language={language}
+          accentColor={accentPurple}
+          borderColor={accentLine}
+          bgColor={pillBg}
+        />
       </div>
 
       {/* Bottom accent wave */}

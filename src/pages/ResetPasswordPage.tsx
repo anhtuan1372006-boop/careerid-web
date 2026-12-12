@@ -10,6 +10,7 @@ import { ASSETS } from '@/assets';
 import { RibbonSlogan } from '@/components/decorations/Decorations';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { authService } from '@/services/auth';
+import { supabaseService, translateSupabaseError } from '@/services/supabase';
 
 const resetSchema = z
   .object({
@@ -28,6 +29,7 @@ export const ResetPasswordPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token') || '';
+  const isCloudReset = searchParams.get('cloud') === '1' || searchParams.get('reset') === '1';
   const [showPass, setShowPass] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -41,11 +43,22 @@ export const ResetPasswordPage: React.FC = () => {
 
   const onSubmit = async (values: ResetValues) => {
     setErrorMsg(null);
-    if (!token) {
-      setErrorMsg('Thiếu mã xác thực đặt lại mật khẩu. Vui lòng yêu cầu lại liên kết.');
-      return;
-    }
     try {
+      if (isCloudReset || !token) {
+        const sb = supabaseService.getClient();
+        if (sb) {
+          const { error } = await sb.auth.updateUser({ password: values.password });
+          if (error) throw new Error(translateSupabaseError(error));
+          await sb.auth.signOut({ scope: 'local' });
+          toast.success('Đã cập nhật mật khẩu trực tuyến mới! Vui lòng đăng nhập lại.');
+          navigate('/dang-nhap', { replace: true });
+          return;
+        }
+      }
+      if (!token) {
+        setErrorMsg('Thiếu mã xác thực đặt lại mật khẩu. Vui lòng yêu cầu lại liên kết.');
+        return;
+      }
       await authService.resetPassword(token, values.password);
       toast.success('Đã cập nhật mật khẩu mới! Vui lòng đăng nhập.');
       navigate('/dang-nhap', { replace: true });

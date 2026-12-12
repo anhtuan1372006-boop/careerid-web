@@ -30,6 +30,7 @@ export interface CvService {
   remove(id: string): void;
   removeAllForOwner(ownerId: string): void;
   transferGuestCvsToUser(ownerId: string): number;
+  mergeCloudCvsForOwner(ownerId: string, cloudCvs: CV[]): void;
 }
 
 class LocalCvService implements CvService {
@@ -154,6 +155,24 @@ class LocalCvService implements CvService {
       storageService.setItem(CVS_KEY, next);
     }
     return count;
+  }
+
+  mergeCloudCvsForOwner(ownerId: string, cloudCvs: CV[]): void {
+    this.ensureSeeded();
+    const all = storageService.getItem<CV[]>(CVS_KEY, []);
+    const byId = new Map<string, CV>();
+    for (const c of all) byId.set(c.id, c);
+    for (const cloudCv of cloudCvs) {
+      if (!cloudCv || !cloudCv.id || !cloudCv.data) continue;
+      const existing = byId.get(cloudCv.id);
+      if (
+        !existing ||
+        new Date(cloudCv.updatedAt || 0).getTime() >= new Date(existing.updatedAt || 0).getTime()
+      ) {
+        byId.set(cloudCv.id, { ...cloudCv, ownerId });
+      }
+    }
+    storageService.setItem(CVS_KEY, Array.from(byId.values()));
   }
 }
 

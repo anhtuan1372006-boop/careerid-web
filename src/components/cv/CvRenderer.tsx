@@ -29,6 +29,9 @@ export interface CvRendererProps {
   language: CvLanguage;
   data: CvData;
   variant?: CvRenderVariant;
+  qrUrl?: string;
+  qrLabel?: string;
+  showTrustBadges?: boolean;
 }
 
 export const CvRenderer: React.FC<CvRendererProps> = ({
@@ -38,13 +41,32 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
   language,
   data,
   variant = 'standard',
+  qrUrl,
+  qrLabel,
+  showTrustBadges = false,
 }) => {
+  const shared = { qrUrl, qrLabel, showTrustBadges };
+
   // Display style overrides (used in Preview page PC/06)
   if (displayStyle === 'hien-dai') {
-    return <HienDaiStyleTemplate data={data} colorTheme={colorTheme} language={language} />;
+    return (
+      <HienDaiStyleTemplate
+        data={data}
+        colorTheme={colorTheme}
+        language={language}
+        {...shared}
+      />
+    );
   }
   if (displayStyle === 'bien-tap') {
-    return <BienTapStyleTemplate data={data} colorTheme={colorTheme} language={language} />;
+    return (
+      <BienTapStyleTemplate
+        data={data}
+        colorTheme={colorTheme}
+        language={language}
+        {...shared}
+      />
+    );
   }
 
   switch (templateId) {
@@ -61,6 +83,7 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
               ? variant
               : 'standard') as HanhTrinhVariant
           }
+          {...shared}
         />
       );
     case 'toi-gian':
@@ -74,6 +97,7 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
               ? variant
               : 'standard') as ToiGianVariant
           }
+          {...shared}
         />
       );
     case 'sang-tao':
@@ -87,6 +111,7 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
               ? variant
               : 'standard') as SangTaoVariant
           }
+          {...shared}
         />
       );
     case 'phan-tich':
@@ -100,6 +125,7 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
               ? variant
               : 'standard') as PhanTichVariant
           }
+          {...shared}
         />
       );
     case 'nghien-cuu':
@@ -109,6 +135,7 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
           colorTheme={colorTheme}
           language={language}
           wideBanner={variant === 'wide-banner'}
+          {...shared}
         />
       );
     case 'ky-thuat':
@@ -119,10 +146,18 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
           language={language}
           wideBanner={variant === 'wide-banner'}
           blogSample={variant === 'blog-sample'}
+          {...shared}
         />
       );
     case 'trang-trang':
     default:
-      return <TrangTrangTemplate data={data} colorTheme={colorTheme} language={language} />;
+      return (
+        <TrangTrangTemplate
+          data={data}
+          colorTheme={colorTheme}
+          language={language}
+          {...shared}
+        />
+      );
   }
 };

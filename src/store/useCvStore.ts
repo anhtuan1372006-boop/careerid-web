@@ -1,6 +1,14 @@
 import { create } from 'zustand';
 import { cvService, type CreateCvInput } from '@/services/cv';
+import { usePortfolioStore } from '@/store/usePortfolioStore';
 import type { CV } from '@/types/cv';
+
+function triggerCloudSyncIfApplicable() {
+  const portfolioState = usePortfolioStore.getState();
+  if (portfolioState.authMode === 'cloud' && portfolioState.ownerId) {
+    void portfolioState.syncNow();
+  }
+}
 
 interface CvStoreState {
   cvs: CV[];
@@ -26,6 +34,7 @@ export const useCvStore = create<CvStoreState>((set) => ({
     const created = cvService.create(input);
     const list = cvService.listForOwner(input.ownerId);
     set({ cvs: list });
+    triggerCloudSyncIfApplicable();
     return created;
   },
 
@@ -39,6 +48,7 @@ export const useCvStore = create<CvStoreState>((set) => ({
               .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
           : state.cvs,
       }));
+      triggerCloudSyncIfApplicable();
     }
     return updated;
   },
@@ -47,6 +57,7 @@ export const useCvStore = create<CvStoreState>((set) => ({
     const copy = cvService.duplicate(id);
     if (copy) {
       set({ cvs: cvService.listForOwner(ownerId) });
+      triggerCloudSyncIfApplicable();
     }
     return copy;
   },
@@ -54,5 +65,6 @@ export const useCvStore = create<CvStoreState>((set) => ({
   deleteCv: (id, ownerId) => {
     cvService.remove(id);
     set({ cvs: cvService.listForOwner(ownerId) });
+    triggerCloudSyncIfApplicable();
   },
 }));

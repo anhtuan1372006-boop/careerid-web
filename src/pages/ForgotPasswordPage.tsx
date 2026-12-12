@@ -10,7 +10,9 @@ import { ASSETS } from '@/assets';
 import { RibbonSlogan } from '@/components/decorations/Decorations';
 import { Modal } from '@/components/ui/Modal';
 import { PageMeta } from '@/components/ui/PageMeta';
+import { getAppBaseUrl } from '@/config/env';
 import { authService } from '@/services/auth';
+import { supabaseService, translateSupabaseError } from '@/services/supabase';
 
 const forgotSchema = z.object({
   email: z.string().trim().min(1, 'Vui lòng nhập email.').email('Email không đúng định dạng.'),
@@ -38,9 +40,21 @@ export const ForgotPasswordPage: React.FC = () => {
   const onSubmit = async (values: ForgotValues) => {
     setErrorMsg(null);
     try {
-      const res = await authService.requestPasswordReset(values.email);
-      toast.success('Đã gửi liên kết đặt lại mật khẩu!');
-      setDemoInbox(res);
+      // First attempt local account reset (demo inbox); if not found locally and Supabase is configured, send cloud reset email
+      try {
+        const res = await authService.requestPasswordReset(values.email);
+        toast.success('Đã tạo liên kết đặt lại mật khẩu cho tài khoản trên thiết bị!');
+        setDemoInbox(res);
+        return;
+      } catch {
+        const sb = supabaseService.getClient();
+        if (!sb) throw new Error('Không tìm thấy tài khoản với email này.');
+        const { error } = await sb.auth.resetPasswordForEmail(values.email.trim().toLowerCase(), {
+          redirectTo: `${getAppBaseUrl()}?reset=1`,
+        });
+        if (error) throw new Error(translateSupabaseError(error));
+        toast.success('Đã gửi email đặt lại mật khẩu trực tuyến! Hãy kiểm tra hộp thư của bạn.');
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Không thể gửi liên kết.';
       setErrorMsg(msg);

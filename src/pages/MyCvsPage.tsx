@@ -29,10 +29,12 @@ import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { Modal } from '@/components/ui/Modal';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { SIMILAR_CARDS_DATA } from '@/content/sample-cvs';
+import { resolveEntryTrustLevel } from '@/services/portfolioSeed';
 import { exportCvElement } from '@/services/export';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
-import type { CV } from '@/types/cv';
+import { usePortfolioStore } from '@/store/usePortfolioStore';
+import type { ApplicationStatus, CV } from '@/types/cv';
 
 function resolveCardVariant(cv: CV): CvRenderVariant {
   if (cv.templateId === 'hanh-trinh' && cv.colorTheme === 'lilac' && cv.status === 'draft') {
@@ -52,6 +54,42 @@ export const MyCvsPage: React.FC = () => {
   const updateCv = useCvStore((s) => s.updateCv);
   const duplicateCv = useCvStore((s) => s.duplicateCv);
   const deleteCv = useCvStore((s) => s.deleteCv);
+  const portfolioEntries = usePortfolioStore((s) => s.entries);
+
+  const hasSourceUpdate = (cv: CV): boolean =>
+    cv.data.experiences.some((exp) => {
+      if (!exp.sourceEntryId) return false;
+      const src = portfolioEntries.find((e) => e.id === exp.sourceEntryId);
+      return Boolean(src && exp.sourceRevision && src.at !== exp.sourceRevision);
+    });
+
+  const handleSyncFromPortfolio = (cv: CV) => {
+    const nextExps = cv.data.experiences.map((exp) => {
+      if (!exp.sourceEntryId) return exp;
+      const src = portfolioEntries.find((e) => e.id === exp.sourceEntryId);
+      if (!src) return exp;
+      const bullets = [
+        ...(src.work || '').split(/\r?\n/),
+        ...(src.result ? [src.result] : []),
+      ]
+        .map((s) => s.replace(/^[•\-–]\s*/, '').trim())
+        .filter(Boolean);
+      return {
+        ...exp,
+        company: src.org || src.title,
+        position: src.role || src.title,
+        startYear: src.start?.slice(0, 4) || exp.startYear,
+        endYear: src.ongoing ? null : src.end?.slice(0, 4) || exp.endYear,
+        current: src.ongoing,
+        bullets: bullets.length ? bullets : exp.bullets,
+        trustLevel: resolveEntryTrustLevel(src),
+        verifierSummary: src.verifierSummary,
+        sourceRevision: src.at,
+      };
+    });
+    updateCv(cv.id, { data: { ...cv.data, experiences: nextExps } });
+    toast.success('Đã cập nhật CV từ dữ liệu mới nhất trong Hồ sơ số!');
+  };
 
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [renameTarget, setRenameTarget] = useState<CV | null>(null);
@@ -251,6 +289,37 @@ export const MyCvsPage: React.FC = () => {
                         <h2 className="mt-3 truncate px-1 text-[18px] font-bold text-ink">
                           {cv.title}
                         </h2>
+
+                        {/* Application Tracking & Portfolio Sync (Spec Section 4.7 Step 8) */}
+                        <div className="mt-2 px-1 space-y-1.5">
+                          <select
+                            aria-label="Trạng thái ứng tuyển"
+                            value={cv.applicationStatus || 'none'}
+                            onChange={(e) => {
+                              updateCv(cv.id, {
+                                applicationStatus: e.target.value as ApplicationStatus,
+                              });
+                              toast.success('Đã cập nhật trạng thái ứng tuyển');
+                            }}
+                            className="w-full rounded-[8px] border border-paper-border bg-paper-input px-2.5 py-1 text-[12.5px] font-semibold text-ink"
+                          >
+                            <option value="none">Chưa gửi ứng tuyển</option>
+                            <option value="sent">Đã gửi CV</option>
+                            <option value="interview">Đang phỏng vấn</option>
+                            <option value="offer">Nhận đề nghị (Offer)</option>
+                            <option value="rejected">Chưa phù hợp</option>
+                          </select>
+
+                          {hasSourceUpdate(cv) && (
+                            <button
+                              type="button"
+                              onClick={() => handleSyncFromPortfolio(cv)}
+                              className="w-full rounded-[8px] border border-mint-line bg-mint-active/80 px-2.5 py-1 text-[12px] font-bold text-ink-forest hover:bg-mint-active"
+                            >
+                              Có cập nhật mới từ Hồ sơ số · Áp dụng
+                            </button>
+                          )}
+                        </div>
 
                         <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
                           <div className="flex items-center gap-2">

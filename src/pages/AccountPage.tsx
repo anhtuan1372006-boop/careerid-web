@@ -4,6 +4,8 @@ import {
   Camera,
   ChevronDown,
   ChevronRight,
+  Database,
+  Download,
   Lock,
   LogOut,
   Trash2,
@@ -19,11 +21,13 @@ import { AvatarCropModal } from '@/components/ui/AvatarCropModal';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { NGA_HO_PREVIEW_DATA } from '@/content/sample-cvs';
+import { exportFullPortfolioZip } from '@/services/archive';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
+import { usePortfolioStore } from '@/store/usePortfolioStore';
 import type { UiLanguage } from '@/types/auth';
 
-type AccountTab = 'ho-so' | 'bao-mat';
+type AccountTab = 'ho-so' | 'bao-mat' | 'du-lieu';
 
 export const AccountPage: React.FC = () => {
   const { t } = useTranslation();
@@ -37,11 +41,20 @@ export const AccountPage: React.FC = () => {
 
   const cvs = useCvStore((s) => s.cvs);
   const refresh = useCvStore((s) => s.refresh);
+  const authMode = useAuthStore((s) => s.authMode);
+  const portfolioProfile = usePortfolioStore((s) => s.profile);
+  const portfolioEntries = usePortfolioStore((s) => s.entries);
+  const consents = usePortfolioStore((s) => s.consents);
+  const updatePortfolioProfile = usePortfolioStore((s) => s.updateProfile);
+  const updateConsents = usePortfolioStore((s) => s.updateConsents);
 
-  const activeTab: AccountTab = searchParams.get('tab') === 'bao-mat' ? 'bao-mat' : 'ho-so';
+  const tabParam = searchParams.get('tab');
+  const activeTab: AccountTab =
+    tabParam === 'bao-mat' ? 'bao-mat' : tabParam === 'du-lieu' ? 'du-lieu' : 'ho-so';
 
   const [fullName, setFullName] = useState(user?.fullName || '');
   const [email, setEmail] = useState(user?.email || '');
+  const [secondaryEmail, setSecondaryEmail] = useState(portfolioProfile?.secondaryEmail || '');
   const [uiLang, setUiLang] = useState<UiLanguage>(user?.uiLanguage || 'vi');
   const [savingProfile, setSavingProfile] = useState(false);
 
@@ -81,6 +94,10 @@ export const AccountPage: React.FC = () => {
         fullName: fullName.trim(),
         email: email.trim(),
         uiLanguage: uiLang,
+      });
+      await updatePortfolioProfile({
+        name: fullName.trim(),
+        secondaryEmail: secondaryEmail.trim(),
       });
       toast.success('Đã lưu thay đổi');
     } catch (err) {
@@ -213,6 +230,19 @@ export const AccountPage: React.FC = () => {
                 <Lock className="h-5 w-5" />
                 <span>{t('account.securityTab')}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setTab('du-lieu')}
+                className={`flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-[20px] transition-all text-left ${
+                  activeTab === 'du-lieu'
+                    ? 'border-[1.5px] border-brand-border bg-brand-peachSoft font-bold text-brand-orange shadow-sm'
+                    : 'font-medium text-ink hover:bg-paper-deep/70'
+                }`}
+              >
+                <Database className="h-5 w-5" />
+                <span>Quyền dữ liệu & ZIP</span>
+              </button>
             </aside>
 
             {/* Center Profile / Security Form Card */}
@@ -269,8 +299,23 @@ export const AccountPage: React.FC = () => {
                         id="acc-email"
                         type="email"
                         value={email}
+                        disabled={authMode === 'cloud'}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="career-input h-[54px] text-[19px]"
+                        className="career-input h-[54px] text-[19px] disabled:opacity-70"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="acc-secondary" className="mb-1.5 block text-[17px] font-bold text-ink">
+                        Email cá nhân dự phòng
+                      </label>
+                      <input
+                        id="acc-secondary"
+                        type="email"
+                        value={secondaryEmail}
+                        onChange={(e) => setSecondaryEmail(e.target.value)}
+                        placeholder="Tránh mất hồ sơ khi email .edu.vn hết hạn"
+                        className="career-input h-[48px] text-[16px]"
                       />
                     </div>
 
@@ -300,6 +345,116 @@ export const AccountPage: React.FC = () => {
                       {savingProfile ? 'Đang lưu…' : t('account.saveChanges')}
                     </button>
                   </form>
+                </div>
+              ) : activeTab === 'du-lieu' ? (
+                <div className="space-y-5">
+                  <div>
+                    <h2 className="text-[30px] sm:text-[34px] font-extrabold text-ink-deep">
+                      Quyền dữ liệu & Sao lưu
+                    </h2>
+                    <p className="mt-1 text-[15px] text-ink-body">
+                      Bạn làm chủ hoàn toàn dữ liệu cá nhân theo Luật 91/2025/QH15 và Luật AI 134/2025/QH15.
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 rounded-[16px] border border-paper-border bg-paper-input p-4">
+                    <label className="flex items-start justify-between gap-3 cursor-pointer">
+                      <div>
+                        <div className="font-bold text-[15px] text-ink">Cho phép AI gợi ý viết CV</div>
+                        <p className="text-[13px] text-ink-muted">
+                          AI chỉ gợi ý từ dữ liệu bạn đã nhập, không tự thêm thành tích và không gửi minh chứng gốc.
+                        </p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={consents.aiAssist}
+                        onChange={(e) => {
+                          void updateConsents({ aiAssist: e.target.checked });
+                          toast.success(
+                            e.target.checked ? 'Đã bật AI gợi ý' : 'Đã tắt hoàn toàn AI gợi ý',
+                          );
+                        }}
+                        className="mt-1 h-4 w-4 accent-brand-orange shrink-0"
+                      />
+                    </label>
+
+                    <label className="flex items-start justify-between gap-3 cursor-pointer border-t border-paper-border/70 pt-3">
+                      <div>
+                        <div className="font-bold text-[15px] text-ink">Nhắc cập nhật cuối học kỳ & mục nháp</div>
+                        <p className="text-[13px] text-ink-muted">
+                          Tối đa 3 thông báo/tuần, không gửi trong giờ yên tĩnh 22:00–07:00.
+                        </p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={Boolean(portfolioProfile?.reminders)}
+                        onChange={(e) => {
+                          void updatePortfolioProfile({ reminders: e.target.checked });
+                          toast.success('Đã cập nhật cài đặt nhắc nhở');
+                        }}
+                        className="mt-1 h-4 w-4 accent-brand-orange shrink-0"
+                      />
+                    </label>
+
+                    <label className="flex items-start justify-between gap-3 cursor-pointer border-t border-paper-border/70 pt-3">
+                      <div>
+                        <div className="font-bold text-[15px] text-ink">Cho phép tìm thấy trên Google</div>
+                        <p className="text-[13px] text-ink-muted">
+                          Mặc định tắt — trang hồ sơ chia sẻ chỉ mở với người có liên kết hoặc QR của bạn.
+                        </p>
+                      </div>
+                      <input
+                        type="checkbox"
+                        checked={consents.searchIndex}
+                        onChange={(e) => {
+                          void updateConsents({ searchIndex: e.target.checked });
+                          toast.success('Đã cập nhật tùy chọn lập chỉ mục');
+                        }}
+                        className="mt-1 h-4 w-4 accent-brand-orange shrink-0"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="rounded-[16px] border border-mint-line bg-[#EFFBF6] p-4 space-y-3">
+                    <div className="font-bold text-[15.5px] text-ink-forest">
+                      Xuất toàn bộ dữ liệu miễn phí (ZIP)
+                    </div>
+                    <p className="text-[13.5px] text-ink-body">
+                      Tải gói ZIP chứa tệp JSON chuẩn mở, toàn bộ {portfolioEntries.length} mục trải
+                      nghiệm, {cvs.length} bản CV và các tệp minh chứng kèm mã SHA-256.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!portfolioProfile) return;
+                        const file = exportFullPortfolioZip({
+                          profile: portfolioProfile,
+                          entries: portfolioEntries,
+                          cvs,
+                          consents,
+                        });
+                        toast.success(`Đã xuất gói sao lưu ${file}`);
+                      }}
+                      className="btn-primary h-[44px] w-full text-[15.5px]"
+                    >
+                      <Download className="h-4 w-4" />
+                      Tải toàn bộ hồ sơ (.ZIP)
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper-border pt-4">
+                    <Link to="/dieu-khoan" className="text-[14.5px] font-bold text-[#C2410C] underline">
+                      Xem Chính sách bảo mật & Pháp lý
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteModalOpen(true)}
+                      className="inline-flex h-[42px] items-center gap-2 rounded-[11px] border border-feedback-badText/40 bg-feedback-badBg px-4 text-[14.5px] font-semibold text-feedback-badText"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      Yêu cầu xóa tài khoản
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="space-y-6">

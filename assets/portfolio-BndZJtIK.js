@@ -1,0 +1,1 @@
+const h=["Dự án","Học tập","Nghiên cứu","CLB – Đoàn – Hội","Cuộc thi","Việc làm thêm","Thực tập","Tình nguyện","Chứng chỉ","Giải thưởng","Khóa học","Sản phẩm cá nhân","Ngoại ngữ","Khác"];export{h as E};

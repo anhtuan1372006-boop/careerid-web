@@ -1,0 +1,1113 @@
+import React from 'react';
+import {
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Camera,
+  Globe,
+  GraduationCap,
+  Languages,
+  Mail,
+  Map,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Sprout,
+  Users,
+  Award,
+} from 'lucide-react';
+import { ASSETS } from '@/assets';
+import type { ColorTheme, CvData, CvLanguage } from '@/types/cv';
+import { COLOR_THEMES, CV_LABELS } from './themes';
+
+export type HanhTrinhVariant =
+  | 'standard'
+  | 'preview-rich'
+  | 'home-book'
+  | 'home-card'
+  | 'draft-lilac'
+  | 'mobile-book'
+  | 'blog-sample';
+
+interface Props {
+  data: CvData;
+  colorTheme: ColorTheme;
+  language: CvLanguage;
+  variant?: HanhTrinhVariant;
+}
+
+function SkillIcon({ name }: { name?: string }) {
+  const cls = 'h-[13px] w-[13px] shrink-0 text-[#0F6E57]';
+  switch (name) {
+    case 'map-pin':
+      return <MapPin className={cls} />;
+    case 'book-open':
+      return <BookOpen className={cls} />;
+    case 'users':
+      return <Users className={cls} />;
+    case 'message':
+      return <MessageCircle className={cls} />;
+    case 'bar-chart':
+      return <BarChart3 className={cls} />;
+    case 'languages':
+      return <Languages className={cls} />;
+    default:
+      return null;
+  }
+}
+
+function HobbyIcon({ name }: { name: string }) {
+  const cls = 'h-[22px] w-[22px] text-[#0A640D]';
+  switch (name) {
+    case 'camera':
+      return <Camera className={cls} strokeWidth={1.7} />;
+    case 'map':
+      return <Map className={cls} strokeWidth={1.7} />;
+    case 'sprout':
+      return <Sprout className={cls} strokeWidth={1.7} />;
+    default:
+      return <Sprout className={cls} strokeWidth={1.7} />;
+  }
+}
+
+function renderBulletText(text: string, highlight?: string) {
+  if (!highlight || !text.includes(highlight)) return text;
+  const idx = text.indexOf(highlight);
+  return (
+    <>
+      {text.slice(0, idx)}
+      <span className="rounded bg-[#FFF176] px-1 font-semibold text-ink">{highlight}</span>
+      {text.slice(idx + highlight.length)}
+    </>
+  );
+}
+
+export const HanhTrinhTemplate: React.FC<Props> = ({
+  data,
+  colorTheme,
+  language,
+  variant = 'standard',
+}) => {
+  const theme = COLOR_THEMES[colorTheme] || COLOR_THEMES.mint;
+  const labels = CV_LABELS[language];
+  const { personal, experiences, education, skills, projects, certificates, hobbies, gallery } = data;
+
+  // 1. HOME CARD (PC/01 bottom card 1 — full left vertical photo!)
+  if (variant === 'home-card') {
+    return (
+      <div className="relative flex h-full w-full overflow-hidden bg-white text-[#1E2B2A] font-sans">
+        <div className="w-[34%] shrink-0 overflow-hidden bg-[#E7F5F0]">
+          <img
+            src={personal.avatar || ASSETS.ngaHoFullLeft}
+            alt={personal.fullName}
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+        <div className="relative flex-1 px-8 py-9">
+          <div className="text-[40px] font-extrabold leading-tight tracking-tight text-[#0E2121]">
+            {personal.fullName}
+          </div>
+          <div className="mt-1 text-[22px] font-semibold text-[#EB530D]">{personal.jobTitle}</div>
+          <div className="mt-4 space-y-1.5 text-[16px] text-[#2F3B39]">
+            {personal.email && (
+              <div className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#0E2121]" />
+                <span>{personal.email}</span>
+              </div>
+            )}
+            {personal.website && (
+              <div className="flex items-center gap-2">
+                <Globe className="h-4 w-4 text-[#0E2121]" />
+                <span>{personal.website}</span>
+              </div>
+            )}
+            {personal.location && (
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#0E2121]" />
+                <span>{personal.location}</span>
+              </div>
+            )}
+          </div>
+
+          <img
+            src={ASSETS.lineArtBuilding}
+            alt=""
+            className="pointer-events-none absolute right-2 top-[135px] w-[150px] opacity-80"
+          />
+
+          <div className="mt-8">
+            <div className="flex items-center gap-3">
+              <h3 className="text-[22px] font-extrabold tracking-wide text-[#08362A]">
+                {labels.experience}
+              </h3>
+              <div className="h-[2px] flex-1 bg-[#5FD3B8]" />
+            </div>
+            {experiences.slice(0, 1).map((exp) => (
+              <div key={exp.id} className="mt-3.5 pl-4 border-l-2 border-[#F4C4A8]">
+                <div className="relative text-[19px] font-bold text-[#0E2121]">
+                  <span className="absolute -left-[22px] top-[7px] h-2.5 w-2.5 rounded-full bg-[#EB530D]" />
+                  {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
+                </div>
+                <ul className="mt-2 space-y-2 text-[16px] leading-snug text-[#2F3B39]">
+                  {exp.bullets.slice(0, 3).map((b, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB530D]" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <div className="flex items-center gap-3">
+              <h3 className="text-[22px] font-extrabold tracking-wide text-[#08362A]">
+                {labels.education}
+              </h3>
+              <div className="h-[2px] flex-1 bg-[#5FD3B8]" />
+            </div>
+            {education.slice(0, 1).map((ed) => (
+              <div key={ed.id} className="mt-3 pl-4">
+                <div className="relative text-[19px] font-bold text-[#0E2121]">
+                  <span className="absolute -left-4 top-[7px] h-2.5 w-2.5 rounded-full bg-[#EB530D]" />
+                  {ed.degree}
+                </div>
+                <div className="mt-1 text-[16px] text-[#2F3B39]">
+                  {ed.school} · {ed.startYear}–{ed.endYear}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. HOME BOOK LEFT PAGE (PC/01)
+  if (variant === 'home-book') {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-[#FDFBF7] px-9 py-7 text-[#1E2B2A] font-sans">
+        <div className="flex items-start gap-5">
+          {personal.avatar && (
+            <div className="relative shrink-0">
+              <div className="absolute -inset-1.5 rounded-[22px] bg-[#A6F3E3]/70 -rotate-2" />
+              <img
+                src={personal.avatar}
+                alt={personal.fullName}
+                className="relative h-[155px] w-[142px] rounded-[18px] object-cover"
+              />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2 className="text-[36px] font-extrabold leading-none tracking-tight text-[#08362A]">
+                  {personal.fullName}
+                </h2>
+                <p className="mt-1.5 text-[18px] font-semibold text-[#EB530D]">
+                  {personal.jobTitle}
+                </p>
+              </div>
+              <div className="space-y-1 text-[13.5px] text-[#2F3B39]">
+                {personal.email && (
+                  <div className="flex items-center gap-1.5">
+                    <Mail className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{personal.email}</span>
+                  </div>
+                )}
+                {personal.website && (
+                  <div className="flex items-center gap-1.5">
+                    <Globe className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{personal.website}</span>
+                  </div>
+                )}
+                {personal.location && (
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{personal.location}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="my-2.5 h-[2px] w-28 bg-[#EB530D]/70" />
+            <p className="text-[14px] leading-[1.45] text-[#2F3B39]">{personal.summary}</p>
+          </div>
+        </div>
+
+        {/* Experience */}
+        <div className="mt-6">
+          <div className="flex items-center gap-3">
+            <h3 className="text-[20px] font-extrabold tracking-wide text-[#08362A]">
+              {labels.experience}
+            </h3>
+            <div className="h-[1.5px] flex-1 bg-[#5FD3B8]" />
+          </div>
+          {experiences.slice(0, 1).map((exp) => (
+            <div key={exp.id} className="mt-3 ml-2 border-l-2 border-[#EB530D]/35 pl-5">
+              <div className="relative text-[17px] font-bold text-[#0E2121]">
+                <span className="absolute -left-[26px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#EB530D]" />
+                {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
+              </div>
+              <div className="text-[14.5px] text-[#4E5A58]">{exp.position}</div>
+              <ul className="mt-2 space-y-1.5 text-[14px] leading-[1.42] text-[#2F3B39]">
+                {exp.bullets.map((b, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB530D]" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Education */}
+        <div className="mt-6">
+          <div className="flex items-center gap-3">
+            <h3 className="text-[20px] font-extrabold tracking-wide text-[#08362A]">EDUCATION</h3>
+            <div className="h-[1.5px] flex-1 bg-[#5FD3B8]" />
+          </div>
+          {education.slice(0, 1).map((ed) => (
+            <div key={ed.id} className="mt-3 ml-2 border-l-2 border-[#EB530D]/35 pl-5 max-w-[72%]">
+              <div className="relative text-[17px] font-bold text-[#0E2121]">
+                <span className="absolute -left-[26px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#EB530D]" />
+                {ed.degree}
+              </div>
+              <div className="text-[14.5px] text-[#2F3B39]">
+                {ed.school} · {ed.startYear}–{ed.endYear}
+              </div>
+              <ul className="mt-1.5 space-y-1 text-[13.5px] text-[#2F3B39]">
+                {ed.bullets.map((b, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB530D]" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <img
+          src={ASSETS.lineArtBuilding}
+          alt=""
+          className="pointer-events-none absolute bottom-3 right-4 w-[180px] opacity-85"
+        />
+      </div>
+    );
+  }
+
+  // 3. MOBILE BOOK CV (Dien-thoai/01)
+  if (variant === 'mobile-book') {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-[#FEFCF8] px-7 py-6 text-[#1E2B2A] font-sans">
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-[100px] w-[260px] rounded-bl-[120px] bg-[#C8F5DC]/70"
+          aria-hidden="true"
+        />
+        <div className="relative flex items-center gap-5">
+          {personal.avatar && (
+            <img
+              src={personal.avatar}
+              alt={personal.fullName}
+              className="h-[155px] w-[155px] shrink-0 rounded-[22px] object-cover shadow-sm ring-4 ring-[#C7FBEA]"
+            />
+          )}
+          <div className="min-w-0 flex-1">
+            <h2 className="text-[40px] font-extrabold leading-none text-[#065408]">
+              {personal.fullName}
+            </h2>
+            <p className="mt-1.5 text-[22px] font-bold leading-tight text-[#EB530D]">
+              {personal.jobTitle}
+            </p>
+            <div className="mt-2.5 space-y-1 text-[15px] text-[#2F3B39]">
+              {personal.email && (
+                <div className="flex items-center gap-2">
+                  <Mail className="h-4 w-4 text-ink" />
+                  <span>{personal.email}</span>
+                </div>
+              )}
+              {personal.website && (
+                <div className="flex items-center gap-2">
+                  <Globe className="h-4 w-4 text-ink" />
+                  <span>{personal.website}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-7 grid grid-cols-[1.15fr_0.85fr] gap-6">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#CBF5DC] px-4 py-1.5 text-[18px] font-bold text-[#08362A]">
+              <Briefcase className="h-4 w-4" />
+              <span>Kinh nghiệm làm việc</span>
+            </div>
+            {experiences.slice(0, 1).map((exp) => (
+              <div key={exp.id} className="mt-3.5 ml-2.5 border-l-2 border-[#7ED8A4] pl-4">
+                <div className="relative text-[17px] font-bold text-[#0E2121]">
+                  <span className="absolute -left-[22px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#1FA35B]" />
+                  {exp.company} · {exp.startYear} – {exp.current ? labels.present : exp.endYear}
+                </div>
+                <div className="text-[14.5px] text-[#4E5A58]">{exp.position}</div>
+                <ul className="mt-2 space-y-1.5 text-[14.5px] leading-snug text-[#2F3B39]">
+                  {exp.bullets.slice(0, 3).map((b, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1FA35B]" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#CBF5DC] px-4 py-1.5 text-[18px] font-bold text-[#08362A]">
+              <GraduationCap className="h-4 w-4" />
+              <span>Học vấn</span>
+            </div>
+            {education.slice(0, 1).map((ed) => (
+              <div key={ed.id} className="mt-3 ml-2.5 border-l-2 border-[#7ED8A4] pl-4">
+                <div className="relative text-[17px] font-bold text-[#0E2121]">
+                  <span className="absolute -left-[22px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#1FA35B]" />
+                  {ed.degree}
+                </div>
+                <div className="text-[14.5px] text-[#2F3B39]">{ed.school}</div>
+                <div className="text-[14px] text-[#55605E]">
+                  {ed.startYear} – {ed.endYear}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col justify-between">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#CBF5DC] px-4 py-1.5 text-[18px] font-bold text-[#08362A]">
+                <BarChart3 className="h-4 w-4 text-[#1FA35B]" />
+                <span>Kỹ năng</span>
+              </div>
+              <div className="mt-3 flex flex-col gap-2">
+                {skills.slice(0, 3).map((sk) => (
+                  <span
+                    key={sk.id}
+                    className="rounded-full border border-[#D4DFD8] bg-white px-4 py-1.5 text-[15px] font-medium text-[#0E2121]"
+                  >
+                    {sk.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <img
+              src={ASSETS.auxMobileNgaWriting}
+              alt=""
+              className="mt-4 h-[215px] w-full rounded-[16px] object-cover shadow-md"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 4. PREVIEW-RICH (PC/06 & PC/13 & PC/15 blog-sample)
+  if (variant === 'preview-rich' || variant === 'blog-sample') {
+    const isBlog = variant === 'blog-sample';
+    const accentGreen = colorTheme === 'lilac' ? '#351891' : colorTheme === 'cream' ? '#3A2818' : '#065408';
+    const topTint = colorTheme === 'lilac' ? '#DCCBF7' : colorTheme === 'cream' ? '#F8E3CC' : '#BFEBC0';
+
+    return (
+      <div
+        className="relative flex min-h-[1123px] w-[794px] flex-col justify-between overflow-hidden px-10 py-9 font-sans text-[#1E2B2A]"
+        style={{ backgroundColor: theme.paperBg }}
+      >
+        {/* Top-right soft botanical wave */}
+        <svg
+          viewBox="0 0 794 180"
+          className="pointer-events-none absolute inset-x-0 top-0 w-full"
+          aria-hidden="true"
+        >
+          <path d="M350,0 L794,0 L794,148 C680,140 570,58 350,0 Z" fill={topTint} opacity="0.58" />
+          <path d="M470,0 L794,0 L794,95 C690,82 590,34 470,0 Z" fill={theme.waveTop} opacity="0.45" />
+        </svg>
+
+        <div className="relative z-10">
+          {/* Header */}
+          <div className="flex items-center gap-7">
+            {personal.avatar && (
+              <div className="relative shrink-0">
+                <div
+                  className="absolute -inset-2 rounded-[26px] opacity-65"
+                  style={{ backgroundColor: theme.waveTop }}
+                />
+                <img
+                  src={personal.avatar}
+                  alt={personal.fullName}
+                  className="relative h-[185px] w-[185px] rounded-[22px] object-cover shadow-sm"
+                />
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <h1
+                className="text-[48px] font-extrabold leading-none tracking-tight"
+                style={{ color: accentGreen }}
+              >
+                {personal.fullName}
+              </h1>
+              <p className="mt-2 text-[25px] font-bold" style={{ color: theme.roleColor }}>
+                {personal.jobTitle}
+              </p>
+              <div className="mt-4 space-y-1.5 text-[16px] text-[#2F3B39]">
+                {personal.email && (
+                  <div className="flex items-center gap-2.5">
+                    <Mail className="h-[18px] w-[18px] text-[#0E2121]" />
+                    <span>{personal.email}</span>
+                  </div>
+                )}
+                {personal.website && (
+                  <div className="flex items-center gap-2.5">
+                    <Globe className="h-[18px] w-[18px] text-[#0E2121]" />
+                    <span>{personal.website}</span>
+                  </div>
+                )}
+                {personal.location && isBlog && (
+                  <div className="flex items-center gap-2.5">
+                    <MapPin className="h-[18px] w-[18px] text-[#0E2121]" />
+                    <span>{personal.location}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Main 2-column body */}
+          <div className="mt-9 grid grid-cols-[1.18fr_0.82fr] gap-8">
+            {/* Left column */}
+            <div>
+              <h2
+                className="border-b-2 pb-1.5 text-[21px] font-extrabold tracking-wide"
+                style={{ color: accentGreen, borderColor: theme.line }}
+              >
+                {isBlog ? labels.experience : labels.experienceLong}
+              </h2>
+              <div className="mt-4 space-y-5">
+                {experiences.map((exp) => (
+                  <div key={exp.id} className="ml-2 border-l-2 pl-4" style={{ borderColor: '#F3C7A8' }}>
+                    <div className="relative text-[18px] font-bold text-[#0E2121]">
+                      <span
+                        className="absolute -left-[22px] top-[6px] h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: theme.dot }}
+                      />
+                      {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
+                    </div>
+                    <div className="text-[15.5px] font-medium text-[#3C4A48]">{exp.position}</div>
+                    <ul className="mt-2.5 space-y-2 text-[15px] leading-[1.45] text-[#2F3B39]">
+                      {exp.bullets.map((b, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <span
+                            className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: theme.dot }}
+                          />
+                          <span>{renderBulletText(b, data.highlightBullet)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              {/* Education */}
+              <div className="relative mt-8">
+                <h2
+                  className="border-b-2 pb-1.5 text-[21px] font-extrabold tracking-wide"
+                  style={{ color: accentGreen, borderColor: theme.line }}
+                >
+                  {labels.education}
+                </h2>
+                <div className="mt-4 space-y-3">
+                  {education.map((ed) => (
+                    <div key={ed.id} className="ml-2 border-l-2 border-[#B3DFC5] pl-4">
+                      <div className="relative text-[17.5px] font-bold text-[#0E2121]">
+                        <span className="absolute -left-[22px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#0A640D]" />
+                        {ed.degree}
+                      </div>
+                      <div className="mt-1 text-[15px] text-[#2F3B39]">
+                        {ed.school} · {ed.startYear}–{ed.endYear}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <img
+                  src={ASSETS.lineArtBuilding}
+                  alt=""
+                  className="pointer-events-none absolute -bottom-10 right-0 w-[145px] opacity-85"
+                />
+              </div>
+
+              {/* Bottom 2 photos */}
+              {(gallery[0] || gallery[1]) && !isBlog && (
+                <div className="mt-12 grid grid-cols-2 gap-3">
+                  {gallery[0] && (
+                    <img
+                      src={gallery[0]}
+                      alt=""
+                      className="h-[190px] w-full rounded-[12px] object-cover shadow-md"
+                    />
+                  )}
+                  {gallery[1] && (
+                    <img
+                      src={gallery[1]}
+                      alt=""
+                      className="h-[190px] w-full rounded-[12px] object-cover shadow-md"
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Right column */}
+            <div className="space-y-6">
+              {/* Skills */}
+              <div>
+                <h2
+                  className="border-b-2 pb-1.5 text-[21px] font-extrabold tracking-wide"
+                  style={{ color: accentGreen, borderColor: theme.line }}
+                >
+                  {labels.skills}
+                </h2>
+                <div className="mt-3.5 flex flex-wrap gap-2">
+                  {skills.map((sk) => (
+                    <span
+                      key={sk.id}
+                      className="rounded-full border px-3 py-1 text-[13.5px] font-medium"
+                      style={{
+                        backgroundColor: '#F3F5F4',
+                        borderColor: '#DEE5E2',
+                        color: '#1E2B2A',
+                      }}
+                    >
+                      {sk.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Projects */}
+              {projects.length > 0 && (
+                <div>
+                  <h2
+                    className="border-b-2 pb-1.5 text-[21px] font-extrabold tracking-wide"
+                    style={{ color: accentGreen, borderColor: theme.line }}
+                  >
+                    {labels.projectsLong}
+                  </h2>
+                  <div className="mt-3.5 space-y-4">
+                    {projects.map((p) => (
+                      <div key={p.id} className="flex items-start gap-3">
+                        {p.image && (
+                          <img
+                            src={p.image}
+                            alt={p.name}
+                            className="h-[74px] w-[108px] shrink-0 rounded-[8px] object-cover shadow-sm"
+                          />
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[15.5px] font-bold text-[#0E2121]">{p.name}</div>
+                          {p.description && (
+                            <p className="mt-1 text-[13.5px] leading-snug text-[#2F3B39]">
+                              {p.description}
+                            </p>
+                          )}
+                          {p.role && (
+                            <p className="mt-1 text-[13px] leading-snug text-[#2F3B39]">
+                              <span className="font-semibold text-[#EB530D]">• {labels.rolePrefix}</span>{' '}
+                              {p.role}
+                            </p>
+                          )}
+                          {p.result && (
+                            <p className="mt-0.5 text-[13px] leading-snug text-[#2F3B39]">
+                              <span className="font-semibold text-[#EB530D]">• {labels.resultPrefix}</span>{' '}
+                              {p.result}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Certificates */}
+              {certificates.length > 0 && !isBlog && (
+                <div>
+                  <h2
+                    className="border-b-2 pb-1.5 text-[21px] font-extrabold tracking-wide"
+                    style={{ color: accentGreen, borderColor: theme.line }}
+                  >
+                    {labels.certificates}
+                  </h2>
+                  <div className="mt-3 space-y-2.5">
+                    {certificates.map((c) => (
+                      <div key={c.id} className="flex items-start gap-2.5">
+                        <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#08362A]" />
+                        <div>
+                          <div className="text-[15px] font-bold text-[#0E2121]">{c.name}</div>
+                          <div className="text-[13.5px] text-[#4E5A58]">
+                            {c.issuer} · {c.year}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Hobbies */}
+              {hobbies.length > 0 && !isBlog && (
+                <div>
+                  <h2
+                    className="border-b-2 pb-1.5 text-[21px] font-extrabold tracking-wide"
+                    style={{ color: accentGreen, borderColor: theme.line }}
+                  >
+                    {labels.hobbies}
+                  </h2>
+                  <div className="mt-3.5 grid grid-cols-3 gap-2 text-center">
+                    {hobbies.map((h) => (
+                      <div key={h.id} className="flex flex-col items-center gap-1.5">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF8F0]">
+                          <HobbyIcon name={h.icon} />
+                        </div>
+                        <span className="text-[13px] font-medium leading-tight text-[#2F3B39]">
+                          {h.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom mint/lilac wave footer */}
+        <svg
+          viewBox="0 0 794 46"
+          className="pointer-events-none absolute inset-x-0 bottom-0 w-full"
+          aria-hidden="true"
+        >
+          <path d="M0,26 C220,46 540,4 794,20 L794,46 L0,46 Z" fill={theme.waveBottom} opacity="0.7" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 5. DRAFT-LILAC (PC/07 card 3)
+  if (variant === 'draft-lilac') {
+    return (
+      <div className="relative flex min-h-[1123px] w-[794px] flex-col justify-between overflow-hidden bg-white px-11 py-10 font-sans text-[#1E2B2A]">
+        <svg
+          viewBox="0 0 794 125"
+          className="pointer-events-none absolute inset-x-0 top-0 w-full"
+          aria-hidden="true"
+        >
+          <path d="M0,0 L794,0 L794,75 C560,120 260,30 0,92 Z" fill="#E3D2FA" opacity="0.85" />
+        </svg>
+
+        <div className="relative z-10">
+          <div className="flex items-center gap-6">
+            {personal.avatar && (
+              <img
+                src={personal.avatar}
+                alt={personal.fullName}
+                className="h-[175px] w-[175px] shrink-0 rounded-full object-cover ring-4 ring-[#DCCBF7]"
+              />
+            )}
+            <div className="flex-1">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h1 className="text-[40px] font-extrabold leading-tight text-[#0E2121]">
+                    {personal.fullName}
+                  </h1>
+                  <p className="mt-1 text-[23px] font-semibold text-[#EB530D] leading-snug">
+                    {personal.jobTitle}
+                  </p>
+                </div>
+                <div className="space-y-2 text-[15px] text-[#2F3B39]">
+                  {personal.email && (
+                    <div className="flex items-center gap-2">
+                      <Mail className="h-4 w-4" />
+                      <span>{personal.email}</span>
+                    </div>
+                  )}
+                  {personal.website && (
+                    <div className="flex items-center gap-2">
+                      <Globe className="h-4 w-4" />
+                      <span>{personal.website}</span>
+                    </div>
+                  )}
+                  {personal.location && (
+                    <div className="flex items-center gap-2">
+                      <MapPin className="h-4 w-4" />
+                      <span>{personal.location}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Experience */}
+          <div className="mt-10">
+            <div className="flex items-center gap-4">
+              <h2 className="text-[24px] font-extrabold text-[#0E2121]">{labels.experience}</h2>
+              <div className="h-[2px] flex-1 bg-[#D8C5F5]" />
+            </div>
+            {experiences.map((exp) => (
+              <div key={exp.id} className="mt-4 ml-2 border-l-2 border-[#C8A8F1] pl-5">
+                <div className="relative text-[21px] font-bold text-[#0E2121]">
+                  <span className="absolute -left-[26px] top-[8px] h-2.5 w-2.5 rounded-full bg-[#4B2BA0]" />
+                  {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
+                </div>
+                <div className="text-[18px] text-[#4E5A58]">{exp.position}</div>
+                <ul className="mt-3 space-y-2 text-[17.5px] leading-snug text-[#2F3B39]">
+                  {exp.bullets.map((b, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#351891]" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Featured Project */}
+          {projects.length > 0 && (
+            <div className="mt-9">
+              <div className="flex items-center gap-4">
+                <h2 className="text-[24px] font-extrabold text-[#0E2121]">{labels.projectsLong}</h2>
+                <div className="h-[2px] flex-1 bg-[#D8C5F5]" />
+              </div>
+              {projects.slice(0, 1).map((p) => (
+                <div key={p.id} className="mt-4 flex items-center gap-5">
+                  {p.image && (
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="h-[148px] w-[260px] shrink-0 rounded-[14px] object-cover shadow-sm"
+                    />
+                  )}
+                  <div>
+                    <div className="text-[22px] font-bold text-[#0E2121]">{p.name}</div>
+                    <p className="mt-2 text-[17.5px] leading-relaxed text-[#2F3B39]">{p.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Education */}
+          <div className="mt-9">
+            <div className="flex items-center gap-4">
+              <h2 className="text-[24px] font-extrabold text-[#0E2121]">{labels.education}</h2>
+              <div className="h-[2px] flex-1 bg-[#D8C5F5]" />
+            </div>
+            {education.map((ed) => (
+              <div key={ed.id} className="mt-4 ml-2 border-l-2 border-[#C8A8F1] pl-5">
+                <div className="relative text-[20px] font-bold text-[#0E2121]">
+                  <span className="absolute -left-[26px] top-[7px] h-2.5 w-2.5 rounded-full bg-[#4B2BA0]" />
+                  {ed.degree}
+                </div>
+                <div className="mt-1 text-[17.5px] text-[#2F3B39]">
+                  {ed.school} · {ed.startYear}–{ed.endYear}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Skills */}
+          <div className="mt-8">
+            <div className="flex items-center gap-4">
+              <h2 className="text-[24px] font-extrabold text-[#0E2121]">{labels.skills}</h2>
+              <div className="h-[2px] flex-1 bg-[#D8C5F5]" />
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {skills.map((sk) => (
+                <span
+                  key={sk.id}
+                  className="rounded-full border border-[#D8C5F5] bg-[#F5EEFD] px-5 py-2 text-[17px] font-medium text-[#2A1862]"
+                >
+                  {sk.name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <svg
+          viewBox="0 0 794 75"
+          className="pointer-events-none absolute inset-x-0 bottom-0 w-full"
+          aria-hidden="true"
+        >
+          <path d="M0,45 C240,80 540,12 794,25 L794,75 L0,75 Z" fill="#DCCBF7" opacity="0.85" />
+        </svg>
+      </div>
+    );
+  }
+
+  // 6. STANDARD FULL A4 HANH TRINH (PC/02, PC/03, PC/05, PC/07 EN & VI)
+  return (
+    <div
+      className="relative flex min-h-[1123px] w-[794px] flex-col justify-between overflow-hidden px-11 py-9 font-sans text-[#1E2B2A]"
+      style={{ backgroundColor: theme.paperBg }}
+    >
+      {/* Top decorative wave */}
+      <svg
+        viewBox="0 0 794 96"
+        className="pointer-events-none absolute inset-x-0 top-0 w-full"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,0 L794,0 L794,70 C590,26 300,12 0,60 Z"
+          fill={theme.waveTop}
+          opacity="0.72"
+        />
+      </svg>
+
+      <div className="relative z-10">
+        {/* Header block */}
+        <div className="flex items-start gap-6 pt-2">
+          {personal.avatar && (
+            <div className="relative shrink-0">
+              <div
+                className="absolute -inset-2 rounded-[24px] opacity-65"
+                style={{ backgroundColor: theme.waveTop }}
+              />
+              <img
+                src={personal.avatar}
+                alt={personal.fullName}
+                className="relative h-[168px] w-[158px] rounded-[20px] object-cover shadow-sm"
+              />
+            </div>
+          )}
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h1
+                  className="text-[40px] font-extrabold leading-none tracking-tight"
+                  style={{ color: theme.nameColor }}
+                >
+                  {personal.fullName}
+                </h1>
+                <p className="mt-2 text-[21px] font-semibold" style={{ color: theme.roleColor }}>
+                  {personal.jobTitle}
+                </p>
+              </div>
+              <div className="space-y-1.5 text-[14.5px] text-[#2F3B39]">
+                {personal.email && (
+                  <div className="flex items-center gap-2">
+                    <Mail className="h-4 w-4 shrink-0 text-[#0E2121]" />
+                    <span>{personal.email}</span>
+                  </div>
+                )}
+                {personal.website && (
+                  <div className="flex items-center gap-2">
+                    <Globe className="h-4 w-4 shrink-0 text-[#0E2121]" />
+                    <span>{personal.website}</span>
+                  </div>
+                )}
+                {personal.location && (
+                  <div className="flex items-center gap-2">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#0E2121]" />
+                    <span>{personal.location}</span>
+                  </div>
+                )}
+                {personal.phone && (
+                  <div className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 shrink-0 text-[#0E2121]" />
+                    <span>{personal.phone}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {personal.summary && (
+              <>
+                <div className="my-3 h-[1.5px] w-full" style={{ backgroundColor: theme.line, opacity: 0.45 }} />
+                <p className="text-[15.5px] leading-[1.48] text-[#2F3B39]">{personal.summary}</p>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Experience */}
+        <div className="mt-7">
+          <div className="flex items-center gap-3.5">
+            <h2
+              className="text-[22px] font-extrabold tracking-wide"
+              style={{ color: theme.heading }}
+            >
+              {labels.experience}
+            </h2>
+            <div className="h-[2px] flex-1" style={{ backgroundColor: theme.line }} />
+          </div>
+          <div className="mt-3.5 space-y-5">
+            {experiences.map((exp) => (
+              <div
+                key={exp.id}
+                className="ml-2.5 border-l-2 pl-5"
+                style={{ borderColor: colorTheme === 'lilac' ? '#C8A8F1' : '#F3C7A8' }}
+              >
+                <div className="relative text-[19px] font-bold text-[#0E2121]">
+                  <span
+                    className="absolute -left-[26px] top-[7px] h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: theme.dot }}
+                  />
+                  {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
+                </div>
+                <div className="text-[16px] font-medium text-[#3C4A48]">{exp.position}</div>
+                <ul className="mt-2 space-y-1.5 text-[15.5px] leading-[1.45] text-[#2F3B39]">
+                  {exp.bullets.map((b, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span
+                        className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: theme.dot }}
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Education + mint building line art */}
+        <div className="relative mt-7">
+          <div className="flex items-center gap-3.5">
+            <h2
+              className="text-[22px] font-extrabold tracking-wide"
+              style={{ color: theme.heading }}
+            >
+              {labels.education}
+            </h2>
+            <div className="h-[2px] flex-1" style={{ backgroundColor: theme.line }} />
+          </div>
+          <div className="mt-3.5 space-y-3 max-w-[70%]">
+            {education.map((ed) => (
+              <div
+                key={ed.id}
+                className="ml-2.5 border-l-2 pl-5"
+                style={{ borderColor: colorTheme === 'lilac' ? '#C8A8F1' : '#F3C7A8' }}
+              >
+                <div className="relative text-[18.5px] font-bold text-[#0E2121]">
+                  <span
+                    className="absolute -left-[26px] top-[7px] h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: theme.dot }}
+                  />
+                  {ed.degree}
+                </div>
+                <div className="mt-0.5 text-[15.5px] text-[#2F3B39]">
+                  {ed.school} · {ed.startYear}–{ed.endYear}
+                </div>
+              </div>
+            ))}
+          </div>
+          <img
+            src={ASSETS.lineArtBuilding}
+            alt=""
+            className="pointer-events-none absolute -bottom-3 right-0 w-[195px] opacity-85"
+          />
+        </div>
+
+        {/* Skills + Featured Project 2-column row */}
+        <div className="mt-8 grid grid-cols-[1.06fr_0.94fr] gap-7">
+          {/* Skills */}
+          <div>
+            <div className="flex items-center gap-3">
+              <h2
+                className="text-[21px] font-extrabold tracking-wide"
+                style={{ color: theme.heading }}
+              >
+                {labels.skills}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: theme.line }} />
+            </div>
+            <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+              {skills.map((sk) => (
+                <div
+                  key={sk.id}
+                  className="flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium"
+                  style={{
+                    backgroundColor: theme.chipBg,
+                    borderColor: theme.chipBorder,
+                    color: theme.chipText,
+                  }}
+                >
+                  <SkillIcon name={sk.icon} />
+                  <span className="truncate">{sk.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Featured Project */}
+          <div>
+            <div className="flex items-center gap-3">
+              <h2
+                className="text-[21px] font-extrabold tracking-wide"
+                style={{ color: theme.heading }}
+              >
+                {labels.projects}
+              </h2>
+              <div className="h-[2px] flex-1" style={{ backgroundColor: theme.line }} />
+            </div>
+            {projects.slice(0, 1).map((p) => (
+              <div key={p.id} className="mt-3.5 flex items-start gap-3.5">
+                {p.image && (
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="h-[104px] w-[122px] shrink-0 rounded-[12px] object-cover shadow-sm"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="text-[16.5px] font-bold text-[#0E2121]">{p.name}</div>
+                  <p className="mt-1 text-[14px] leading-[1.42] text-[#2F3B39]">{p.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom 2 travel gallery photos */}
+        {(gallery[0] || gallery[1]) && (
+          <div className="mt-7 grid grid-cols-2 gap-4">
+            {gallery[0] && (
+              <img
+                src={gallery[0]}
+                alt=""
+                className="h-[188px] w-full rounded-[14px] object-cover shadow-sm"
+              />
+            )}
+            {gallery[1] && (
+              <img
+                src={gallery[1]}
+                alt=""
+                className="h-[188px] w-full rounded-[14px] object-cover shadow-sm"
+              />
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Bottom accent wave */}
+      <svg
+        viewBox="0 0 794 42"
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full"
+        aria-hidden="true"
+      >
+        <path d="M0,18 C250,42 540,4 794,22 L794,42 L0,42 Z" fill={theme.waveBottom} opacity="0.8" />
+      </svg>
+    </div>
+  );
+};

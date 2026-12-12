@@ -30,7 +30,8 @@ import { Modal } from '@/components/ui/Modal';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { SIMILAR_CARDS_DATA } from '@/content/sample-cvs';
 import { resolveEntryTrustLevel } from '@/services/portfolioSeed';
-import { exportCvElement } from '@/services/export';
+import { exportVectorCvPdf } from '@/services/vectorPdf';
+import { buildPublicRouteUrl } from '@/config/env';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
@@ -129,25 +130,31 @@ export const MyCvsPage: React.FC = () => {
     setOpenMenuId(null);
   };
 
-  const handleQuickPdf = (cv: CV) => {
+  const handleQuickPdf = async (cv: CV) => {
     setOpenMenuId(null);
     setExportingCv(cv);
-    window.setTimeout(async () => {
-      try {
-        if (exportRef.current) {
-          const name = await exportCvElement(exportRef.current, {
-            title: cv.title,
-            format: 'pdf',
-            paperSize: 'a4',
-          });
-          toast.success(`Đã tải xuống ${name}`);
-        }
-      } catch {
-        toast.error('Không thể xuất PDF. Vui lòng thử lại.');
-      } finally {
-        setExportingCv(null);
-      }
-    }, 120);
+    try {
+      const name = await exportVectorCvPdf({
+        title: cv.title,
+        templateId: cv.templateId,
+        colorTheme: cv.colorTheme,
+        displayStyle: cv.displayStyle,
+        language: cv.language,
+        fontPairing: cv.fontPairing,
+        density: cv.density,
+        showMonogram: cv.showMonogram,
+        paperSize: 'a4',
+        qrUrl: cv.showQr ? cv.qrUrl || buildPublicRouteUrl('/ho-so-mau') : undefined,
+        qrLabel: cv.qrLabel,
+        showTrustBadges: Boolean(cv.showTrustBadges),
+        data: cv.data,
+      });
+      toast.success(`Đã xuất PDF Vector sắc nét (${name})!`);
+    } catch {
+      toast.error('Không thể xuất PDF. Vui lòng thử lại.');
+    } finally {
+      setExportingCv(null);
+    }
   };
 
   const handleConfirmDelete = () => {

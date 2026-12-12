@@ -6,12 +6,12 @@ import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getDefaultDataForTemplate } from '@/content/sample-cvs';
-import { getTemplateMeta, TEMPLATES_META } from '@/cv-templates/themes';
+import { COLOR_THEMES, STUDIO_THEME_IDS } from '@/cv-templates/themes';
 import { generateId } from '@/lib/vietnamese';
 import { extractTextFromFile, parseRawCvText, type ParsedCvDraft } from '@/services/cvImport';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
-import type { CvData, TemplateId } from '@/types/cv';
+import type { ColorTheme, CvData, DisplayStyle } from '@/types/cv';
 
 const EMPTY_DRAFT: ParsedCvDraft = {
   fullName: '',
@@ -38,7 +38,8 @@ export const ImportCvPage: React.FC = () => {
   const [rawText, setRawText] = useState('');
   const [extracting, setExtracting] = useState(false);
   const [draft, setDraft] = useState<ParsedCvDraft>(EMPTY_DRAFT);
-  const [templateId, setTemplateId] = useState<TemplateId>('hanh-trinh');
+  const [displayStyle, setDisplayStyle] = useState<DisplayStyle>('doanh-nghiep');
+  const [colorTheme, setColorTheme] = useState<ColorTheme>('emerald');
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -157,19 +158,24 @@ export const ImportCvPage: React.FC = () => {
       gallery: [],
     };
 
-    const meta = getTemplateMeta(templateId);
     const created = createCv({
       ownerId: user?.id ?? null,
-      templateId,
-      colorTheme: meta.defaultTheme,
+      templateId: 'hanh-trinh',
+      colorTheme,
+      displayStyle,
       language: 'vi',
       targetRole: draft.jobTitle.trim(),
-      title: draft.jobTitle.trim() ? `CV ${draft.jobTitle.trim()}` : `CV ${draft.fullName.trim() || meta.name}`,
+      title: draft.jobTitle.trim() ? `CV ${draft.jobTitle.trim()}` : `CV ${draft.fullName.trim() || 'CareerID'}`,
       initialData: cvData,
     });
+    useCvStore.getState().updateCv(created.id, {
+      showQr: true,
+      showMonogram: true,
+      fontPairing: displayStyle === 'sang-tao' ? 'editorial' : displayStyle === 'quoc-te' ? 'classic' : 'modern',
+    });
 
-    toast.success('Đã dựng bản CV mới với giao diện chuẩn thiết kế CareerID!');
-    navigate(`/cv/${created.id}/chinh-sua`);
+    toast.success('Đã dựng bản CV đẳng cấp cao! Bạn có thể đổi màu, bấm AI nâng cấp hoặc tải PDF Vector ngay.');
+    navigate(`/cv/${created.id}/xem-truoc`);
   };
 
   return (
@@ -357,35 +363,67 @@ export const ImportCvPage: React.FC = () => {
 
               <div>
                 <span className="mb-2 block text-[14.5px] font-bold text-ink">
-                  Chọn mẫu thiết kế CareerID
+                  Chọn phong cách CV cao cấp & bảng màu
                 </span>
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                  {TEMPLATES_META.map((tpl) => (
+                <div className="grid grid-cols-3 gap-2.5">
+                  {(
+                    [
+                      { id: 'doanh-nghiep', name: 'Doanh nghiệp', sub: 'Thanh bên đậm sang trọng' },
+                      { id: 'sang-tao', name: 'Sáng tạo', sub: 'Tạp chí Portfolio' },
+                      { id: 'quoc-te', name: 'Quốc tế ATS', sub: 'Chuẩn Harvard · Tech' },
+                    ] as Array<{ id: DisplayStyle; name: string; sub: string }>
+                  ).map((st) => (
                     <button
-                      key={tpl.id}
+                      key={st.id}
                       type="button"
-                      onClick={() => setTemplateId(tpl.id)}
-                      className={`rounded-[10px] border p-1 transition-all ${
-                        templateId === tpl.id
+                      onClick={() => setDisplayStyle(st.id)}
+                      className={`rounded-[12px] border p-1.5 transition-all ${
+                        displayStyle === st.id
                           ? 'border-brand-orange bg-brand-peachSoft ring-2 ring-brand-orange/30'
                           : 'border-paper-border bg-white'
                       }`}
                     >
-                      <div className="overflow-hidden rounded-[6px]">
+                      <div className="overflow-hidden rounded-[7px] border border-black/5">
                         <ScaledCvFrame
-                          templateId={tpl.id}
-                          colorTheme={tpl.defaultTheme}
+                          templateId="hanh-trinh"
+                          colorTheme={colorTheme}
+                          displayStyle={st.id}
                           language="vi"
-                          data={getDefaultDataForTemplate(tpl.id)}
+                          data={getDefaultDataForTemplate('hanh-trinh')}
                           baseWidth={794}
                           baseHeight={1040}
                         />
                       </div>
-                      <span className="mt-1 block truncate text-center text-[11px] font-bold text-ink">
-                        {tpl.name}
+                      <span className="mt-1.5 block text-center text-[12px] font-extrabold text-ink">
+                        {st.name}
                       </span>
+                      <span className="block text-center text-[10.5px] text-ink-muted">{st.sub}</span>
                     </button>
                   ))}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {STUDIO_THEME_IDS.map((th) => {
+                    const pal = COLOR_THEMES[th];
+                    const active = colorTheme === th;
+                    return (
+                      <button
+                        key={th}
+                        type="button"
+                        onClick={() => setColorTheme(th)}
+                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-bold ${
+                          active
+                            ? 'border-brand-orange bg-brand-peachSoft text-[#C2410C]'
+                            : 'border-paper-border bg-white text-ink'
+                        }`}
+                      >
+                        <span className="flex h-4 w-4 overflow-hidden rounded-full border border-black/15">
+                          <span className="h-full w-1/2" style={{ backgroundColor: pal.sidebarBg }} />
+                          <span className="h-full w-1/2" style={{ backgroundColor: pal.secondary }} />
+                        </span>
+                        {pal.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

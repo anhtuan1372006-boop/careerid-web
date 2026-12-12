@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   analyzeJobDescription,
+  buildWholeCvPolishPlan,
   checkCvQuality,
+  evaluateCvStrength,
   suggestBulletRewrite,
   suggestSummaryRewrite,
 } from './aiAssistant';
@@ -148,5 +150,50 @@ Giấy khen tỉnh Đoàn
     expect(parsed.educationText).toContain('Thạc sĩ');
     expect(parsed.activitiesText).toContain('Công tác Đoàn');
     expect(parsed.certificatesText).toContain('Giấy khen tỉnh Đoàn');
+  });
+
+  it('evaluates CV strength and generates compliant 1-click AI polish plan without fabricating numbers', () => {
+    const sparseData = {
+      personal: {
+        fullName: 'NGÔ HÀ CHÂU LOAN',
+        jobTitle: 'Giảng viên CNTT · Lập trình viên',
+        email: 'ngohachauloan@gmail.com',
+        phone: '0946255364',
+        website: '',
+        location: '',
+        summary: 'Tôi là giáo viên',
+      },
+      experiences: [
+        {
+          id: 'e1',
+          company: 'Đại học Nghệ An',
+          position: 'Giảng viên',
+          startYear: '2012',
+          endYear: null,
+          current: true,
+          bullets: ['Đi dạy', 'Bí thư Liên chi đoàn', 'Cố vấn học tập'],
+        },
+      ],
+      education: [{ id: 'ed1', degree: 'Thạc sĩ', school: '', startYear: '', endYear: '', bullets: [] }],
+      skills: [{ id: 's1', name: 'Giảng dạy' }],
+      projects: [],
+      activities: [{ id: 'a1', title: 'Công tác Đoàn' }],
+      certificates: [{ id: 'c1', name: 'Giấy khen tỉnh Đoàn', issuer: '', year: '' }],
+      awards: [],
+      hobbies: [],
+      gallery: [] as [string?, string?],
+    };
+
+    const strength = evaluateCvStrength(sparseData, true);
+    expect(strength.score).toBeGreaterThan(30);
+    expect(strength.breakdown).toHaveLength(5);
+
+    const plan = buildWholeCvPolishPlan(sparseData);
+    expect(plan.items.length).toBeGreaterThanOrEqual(4);
+    for (const item of plan.items) {
+      expect(item.aiLabel).toContain('AI gợi ý');
+      expect(item.suggested).not.toMatch(/\d/);
+    }
+    expect(plan.suggestedSkills.length).toBeGreaterThan(0);
   });
 });

@@ -55,7 +55,17 @@ export const ScaledCvFrame: React.FC<ScaledCvFrameProps> = ({
     const h = innerRef.current.scrollHeight;
     const pages = Math.max(1, Math.ceil((h - 12) / baseHeight));
     onPagesChange(pages);
-  }, [onPagesChange, baseHeight, rendererProps.data, rendererProps.templateId, rendererProps.displayStyle, rendererProps.colorTheme]);
+  }, [
+    onPagesChange,
+    baseHeight,
+    rendererProps.data,
+    rendererProps.templateId,
+    rendererProps.displayStyle,
+    rendererProps.colorTheme,
+    rendererProps.fontPairing,
+    rendererProps.density,
+    rendererProps.showMonogram,
+  ]);
 
   const scale = measuredWidth / baseWidth;
   const scaledHeight = Math.round(baseHeight * scale);

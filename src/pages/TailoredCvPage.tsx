@@ -15,7 +15,7 @@ import { PortfolioShell } from '@/components/layout/PortfolioShell';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getDefaultDataForTemplate } from '@/content/sample-cvs';
 import { TrustBadge } from '@/cv-templates/CvHelpers';
-import { getTemplateMeta, TEMPLATES_META } from '@/cv-templates/themes';
+import { TEMPLATES_META } from '@/cv-templates/themes';
 import { generateId } from '@/lib/vietnamese';
 import { analyzeJobDescription, type RankedPortfolioEntry } from '@/services/aiAssistant';
 import { resolveEntryTrustLevel, splitNormalizedSkills } from '@/services/portfolioSeed';
@@ -220,11 +220,11 @@ export const TailoredCvPage: React.FC = () => {
       gallery: [],
     };
 
-    const meta = getTemplateMeta(selectedTemplate);
     const created = createCv({
       ownerId: user?.id ?? null,
       templateId: selectedTemplate,
-      colorTheme: meta.defaultTheme,
+      colorTheme: 'emerald',
+      displayStyle: 'doanh-nghiep',
       language: profile?.language === 'English' ? 'en' : 'vi',
       targetRole: targetRole.trim(),
       title: [targetRole.trim(), company.trim()].filter(Boolean).join(' · '),
@@ -237,10 +237,11 @@ export const TailoredCvPage: React.FC = () => {
       matchScore,
       showTrustBadges: true,
       showQr: true,
+      showMonogram: true,
     });
 
-    toast.success('Đã tổng hợp CV theo vị trí thành công! Bạn có thể tinh chỉnh và tải PDF.');
-    navigate(`/cv/${created.id}/chinh-sua`);
+    toast.success('Đã tổng hợp CV theo vị trí thành công! Bạn có thể tinh chỉnh và tải PDF Vector.');
+    navigate(`/cv/${created.id}/xem-truoc`);
   };
 
   return (

@@ -1,5 +1,13 @@
 import React from 'react';
-import type { ColorTheme, CvData, CvLanguage, DisplayStyle, TemplateId } from '@/types/cv';
+import type {
+  ColorTheme,
+  CvData,
+  CvLanguage,
+  DisplayStyle,
+  FontPairing,
+  LayoutDensity,
+  TemplateId,
+} from '@/types/cv';
 import { HanhTrinhTemplate, type HanhTrinhVariant } from '@/cv-templates/HanhTrinhTemplate';
 import { ToiGianTemplate, type ToiGianVariant } from '@/cv-templates/ToiGianTemplate';
 import { SangTaoTemplate, type SangTaoVariant } from '@/cv-templates/SangTaoTemplate';
@@ -7,7 +15,11 @@ import { PhanTichTemplate, type PhanTichVariant } from '@/cv-templates/PhanTichT
 import { NghienCuuTemplate } from '@/cv-templates/NghienCuuTemplate';
 import { KyThuatTemplate } from '@/cv-templates/KyThuatTemplate';
 import { TrangTrangTemplate } from '@/cv-templates/TrangTrangTemplate';
-import { BienTapStyleTemplate, HienDaiStyleTemplate } from '@/cv-templates/DisplayStyleRenderer';
+import {
+  EditorialPortfolioTemplate,
+  ExecutiveSidebarTemplate,
+  InternationalAtsTemplate,
+} from '@/cv-templates/FlagshipTemplates';
 
 export type CvRenderVariant =
   | 'standard'
@@ -32,6 +44,9 @@ export interface CvRendererProps {
   qrUrl?: string;
   qrLabel?: string;
   showTrustBadges?: boolean;
+  fontPairing?: FontPairing;
+  density?: LayoutDensity;
+  showMonogram?: boolean;
 }
 
 export const CvRenderer: React.FC<CvRendererProps> = ({
@@ -44,27 +59,49 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
   qrUrl,
   qrLabel,
   showTrustBadges = false,
+  fontPairing,
+  density = 'balanced',
+  showMonogram = true,
 }) => {
   const shared = { qrUrl, qrLabel, showTrustBadges };
+  const flagshipShared = {
+    ...shared,
+    fontPairing,
+    density,
+    showMonogram,
+  };
 
-  // Display style overrides (used in Preview page PC/06)
-  if (displayStyle === 'hien-dai') {
+  // 3 Flagship Luxury Commercial Styles (available directly in Preview Studio & Editor)
+  if (displayStyle === 'doanh-nghiep' || displayStyle === 'hien-dai') {
     return (
-      <HienDaiStyleTemplate
+      <ExecutiveSidebarTemplate
         data={data}
         colorTheme={colorTheme}
         language={language}
-        {...shared}
+        {...flagshipShared}
+        fontPairing={fontPairing || 'modern'}
       />
     );
   }
-  if (displayStyle === 'bien-tap') {
+  if (displayStyle === 'sang-tao' || displayStyle === 'bien-tap') {
     return (
-      <BienTapStyleTemplate
+      <EditorialPortfolioTemplate
         data={data}
         colorTheme={colorTheme}
         language={language}
-        {...shared}
+        {...flagshipShared}
+        fontPairing={fontPairing || 'editorial'}
+      />
+    );
+  }
+  if (displayStyle === 'quoc-te') {
+    return (
+      <InternationalAtsTemplate
+        data={data}
+        colorTheme={colorTheme}
+        language={language}
+        {...flagshipShared}
+        fontPairing={fontPairing || 'classic'}
       />
     );
   }

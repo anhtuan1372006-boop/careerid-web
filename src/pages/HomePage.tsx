@@ -527,6 +527,89 @@ export const HomePage: React.FC = () => {
 
       {/* ==================== SHARED CAREERID DIGITAL PORTFOLIO STORY (Spec PC-01) ==================== */}
       <div className="relative z-10 mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[56px] pc:px-[62px] mt-10 space-y-14">
+        {/* 3 Flagship Commercial CV Styles + Vector PDF Showcase */}
+        <section className="rounded-[28px] border border-mint-line/50 bg-gradient-to-br from-[#F4FCF9] via-white to-[#FDF6EE] p-6 sm:p-9 shadow-card-sm">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-forest px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-wider text-mint-active">
+                Mới · Studio Xuất PDF Vector sắc nét
+              </span>
+              <h2 className="mt-2.5 text-[28px] sm:text-[38px] font-extrabold tracking-tight text-ink-deep">
+                3 phong cách CV đẳng cấp — bôi đen chữ & bấm link ngay trong file PDF.
+              </h2>
+              <p className="mt-1.5 max-w-[780px] text-[15.5px] text-ink-body">
+                Tự căn chỉnh bố cục cân đối kể cả khi CV ngắn gọn, hỗ trợ 6 bảng màu thương mại, 3 cặp phông chữ Việt hóa chuẩn Inter/Lora, gắn mã QR Hồ sơ số và nút AI nâng cấp toàn bộ nội dung trong 1 bấm.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link to="/nhap-cv" className="btn-primary h-[46px] px-5 text-[15.5px]">
+                Biến CV cũ thành bản đẹp
+              </Link>
+              <Link to="/tao-cv" className="btn-outline-ink h-[46px] bg-white px-5 text-[15.5px]">
+                Mở Studio tạo CV
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {(
+              [
+                {
+                  style: 'doanh-nghiep' as const,
+                  theme: 'emerald' as ColorTheme,
+                  badge: 'Khuyên dùng · Doanh nghiệp',
+                  title: 'Executive Sidebar',
+                  desc: 'Thanh bên màu đậm sang trọng, huy hiệu Monogram 2 vòng, thanh kỹ năng trực quan và lưới học vấn nổi bật.',
+                },
+                {
+                  style: 'sang-tao' as const,
+                  theme: 'terracotta' as ColorTheme,
+                  badge: 'Tạp chí · Portfolio',
+                  title: 'Editorial Studio',
+                  desc: 'Header kiến trúc nổi bật, trích dẫn giới thiệu, thẻ kinh nghiệm & dự án bố cục 2 cột tạp chí giàu chiều sâu.',
+                },
+                {
+                  style: 'quoc-te' as const,
+                  theme: 'navy' as ColorTheme,
+                  badge: 'Chuẩn Quốc tế · ATS',
+                  title: 'Harvard · Big Tech',
+                  desc: 'Typography tinh tế với đường kẻ kép sang trọng, tỷ lệ đọc 100% ATS cho tập đoàn đa quốc gia & học thuật.',
+                },
+              ]
+            ).map((item) => (
+              <div
+                key={item.style}
+                className="flex flex-col rounded-[20px] border border-paper-border bg-white p-4 shadow-sm hover:shadow-card transition-shadow"
+              >
+                <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-sm">
+                  <ScaledCvFrame
+                    templateId="hanh-trinh"
+                    colorTheme={item.theme}
+                    displayStyle={item.style}
+                    language="vi"
+                    data={HOME_CARDS_DATA['hanh-trinh']}
+                    baseWidth={794}
+                    baseHeight={1040}
+                  />
+                </div>
+                <div className="mt-4 flex-1">
+                  <span className="inline-block rounded-full bg-mint-active/70 px-2.5 py-0.5 text-[11.5px] font-bold text-ink-forest">
+                    {item.badge}
+                  </span>
+                  <h3 className="mt-1.5 text-[20px] font-extrabold text-ink-deep">{item.title}</h3>
+                  <p className="mt-1 text-[13.5px] leading-relaxed text-ink-body">{item.desc}</p>
+                </div>
+                <Link
+                  to="/nhap-cv"
+                  className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#C2410C] hover:underline"
+                >
+                  Thử phong cách này ngay <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* 2 Pathways Section (Spec Section 3.2) */}
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4">

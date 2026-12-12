@@ -7,9 +7,27 @@ export type TemplateId =
   | 'ky-thuat'
   | 'trang-trang';
 
-export type ColorTheme = 'mint' | 'lilac' | 'cream';
+export type ColorTheme =
+  | 'emerald'
+  | 'navy'
+  | 'terracotta'
+  | 'plum'
+  | 'slate'
+  | 'mint'
+  | 'lilac'
+  | 'cream';
 
-export type DisplayStyle = 'hanh-trinh' | 'hien-dai' | 'bien-tap';
+export type DisplayStyle =
+  | 'doanh-nghiep'
+  | 'sang-tao'
+  | 'quoc-te'
+  | 'hanh-trinh'
+  | 'hien-dai'
+  | 'bien-tap';
+
+export type FontPairing = 'modern' | 'editorial' | 'classic';
+
+export type LayoutDensity = 'airy' | 'balanced' | 'compact';
 
 export type CvLanguage = 'vi' | 'en';
 
@@ -140,6 +158,9 @@ export interface CV {
   qrUrl?: string;
   qrLabel?: string;
   showTrustBadges?: boolean;
+  fontPairing?: FontPairing;
+  density?: LayoutDensity;
+  showMonogram?: boolean;
   createdAt: string;
   updatedAt: string;
   data: CvData;

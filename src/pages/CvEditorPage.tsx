@@ -55,7 +55,7 @@ import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { buildPublicRouteUrl } from '@/config/env';
 import { HOME_CARDS_DATA } from '@/content/sample-cvs';
-import { COLOR_THEMES, TEMPLATES_META } from '@/cv-templates/themes';
+import { COLOR_THEMES, STUDIO_THEME_IDS, TEMPLATES_META } from '@/cv-templates/themes';
 import { generateId } from '@/lib/vietnamese';
 import {
   checkCvQuality,
@@ -63,12 +63,12 @@ import {
   suggestSummaryRewrite,
   type AiRewriteSuggestion,
 } from '@/services/aiAssistant';
-import { exportCvElement } from '@/services/export';
 import { storageService } from '@/services/storage';
+import { exportVectorCvPdf } from '@/services/vectorPdf';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
-import type { ColorTheme, CV, CvData, CvLanguage, TemplateId } from '@/types/cv';
+import type { CV, CvData, CvLanguage, DisplayStyle, TemplateId } from '@/types/cv';
 import { NotFoundPage } from './NotFoundPage';
 
 type EditorSection = 'personal' | 'experience' | 'education' | 'skills' | 'projects' | 'extras' | 'template';
@@ -183,6 +183,9 @@ export const CvEditorPage: React.FC = () => {
           templateId: nextCv.templateId,
           colorTheme: nextCv.colorTheme,
           displayStyle: nextCv.displayStyle,
+          fontPairing: nextCv.fontPairing,
+          density: nextCv.density,
+          showMonogram: nextCv.showMonogram,
           language: nextCv.language,
           targetRole: nextCv.data.personal.jobTitle,
           data: nextCv.data,
@@ -274,15 +277,24 @@ export const CvEditorPage: React.FC = () => {
   };
 
   const handleQuickDownload = async () => {
-    if (!exportNodeRef.current) return;
     setExporting(true);
     try {
-      const file = await exportCvElement(exportNodeRef.current, {
+      const file = await exportVectorCvPdf({
         title: cv.title,
-        format: 'pdf',
+        templateId: cv.templateId,
+        colorTheme: cv.colorTheme,
+        displayStyle: cv.displayStyle,
+        language: cv.language,
+        fontPairing: cv.fontPairing,
+        density: cv.density,
+        showMonogram: cv.showMonogram,
         paperSize: 'a4',
+        qrUrl: cv.showQr ? cv.qrUrl || buildPublicRouteUrl('/ho-so-mau') : undefined,
+        qrLabel: cv.qrLabel,
+        showTrustBadges: Boolean(cv.showTrustBadges),
+        data: cv.data,
       });
-      toast.success(`Đã tải xuống ${file}`);
+      toast.success(`Đã xuất PDF Vector sắc nét (${file}) — bôi đen chữ & bấm link được!`);
     } catch {
       toast.error('Không thể tạo tệp PDF. Vui lòng thử lại.');
     } finally {
@@ -1696,9 +1708,46 @@ export const CvEditorPage: React.FC = () => {
     return (
       <div className="space-y-5">
         <div>
-          <h3 className="mb-2.5 text-[16px] font-bold text-ink">Màu sắc chủ đạo</h3>
-          <div className="flex flex-wrap gap-3">
-            {(['mint', 'lilac', 'cream'] as ColorTheme[]).map((ck) => {
+          <h3 className="mb-2.5 text-[16px] font-bold text-ink">3 Phong cách thiết kế cao cấp</h3>
+          <div className="grid grid-cols-3 gap-2.5">
+            {(
+              [
+                { id: 'doanh-nghiep', label: 'Doanh nghiệp', sub: 'Thanh bên đậm sang trọng' },
+                { id: 'sang-tao', label: 'Sáng tạo', sub: 'Tạp chí Portfolio' },
+                { id: 'quoc-te', label: 'Quốc tế ATS', sub: 'Chuẩn Harvard · Tech' },
+              ] as Array<{ id: DisplayStyle; label: string; sub: string }>
+            ).map((st) => {
+              const active = cv.displayStyle === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() =>
+                    scheduleSave({
+                      ...cv,
+                      displayStyle: st.id,
+                      fontPairing:
+                        st.id === 'sang-tao' ? 'editorial' : st.id === 'quoc-te' ? 'classic' : 'modern',
+                    })
+                  }
+                  className={`rounded-[12px] border-2 p-3 text-left transition ${
+                    active
+                      ? 'border-brand-border bg-brand-peachSoft'
+                      : 'border-paper-border bg-white hover:border-ink-inputBorder'
+                  }`}
+                >
+                  <div className="font-extrabold text-ink text-[14.5px]">{st.label}</div>
+                  <div className="mt-0.5 text-[12px] text-ink-muted">{st.sub}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="mb-2.5 text-[16px] font-bold text-ink">6 Bảng màu thương mại cao cấp</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            {STUDIO_THEME_IDS.map((ck) => {
               const pal = COLOR_THEMES[ck];
               const active = cv.colorTheme === ck;
               return (
@@ -1706,12 +1755,15 @@ export const CvEditorPage: React.FC = () => {
                   key={ck}
                   type="button"
                   onClick={() => scheduleSave({ ...cv, colorTheme: ck })}
-                  className={`flex items-center gap-2.5 rounded-[12px] border-2 px-4 py-2 text-[15px] font-semibold ${
+                  className={`flex items-center gap-2.5 rounded-[12px] border-2 px-3 py-2 text-[13.5px] font-bold ${
                     active ? 'border-brand-border bg-brand-peachSoft text-ink' : 'border-paper-border bg-white text-ink-body'
                   }`}
                 >
-                  <span className="h-5 w-5 rounded-full border border-black/10" style={{ backgroundColor: pal.waveTop }} />
-                  <span>{pal.label}</span>
+                  <span className="flex h-5 w-5 shrink-0 overflow-hidden rounded-full border border-black/15">
+                    <span className="h-full w-1/2" style={{ backgroundColor: pal.sidebarBg }} />
+                    <span className="h-full w-1/2" style={{ backgroundColor: pal.secondary }} />
+                  </span>
+                  <span className="truncate">{pal.label}</span>
                 </button>
               );
             })}
@@ -2052,6 +2104,9 @@ export const CvEditorPage: React.FC = () => {
                     language={cv.language}
                     data={cv.data}
                     variant="standard"
+                    fontPairing={cv.fontPairing}
+                    density={cv.density}
+                    showMonogram={cv.showMonogram}
                     qrUrl={resolvedQrUrl}
                     qrLabel={cv.qrLabel}
                     showTrustBadges={Boolean(cv.showTrustBadges)}
@@ -2276,6 +2331,12 @@ export const CvEditorPage: React.FC = () => {
                   language={cv.language}
                   data={cv.data}
                   variant="standard"
+                  fontPairing={cv.fontPairing}
+                  density={cv.density}
+                  showMonogram={cv.showMonogram}
+                  qrUrl={resolvedQrUrl}
+                  qrLabel={cv.qrLabel}
+                  showTrustBadges={Boolean(cv.showTrustBadges)}
                 />
               </div>
             </div>

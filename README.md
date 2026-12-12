@@ -4,15 +4,18 @@
 
 ## Điểm nổi bật
 
-### 1. Tạo CV đẹp đúng như mẫu quảng cáo & xuất PDF sắc nét
-- **7 mẫu CV chuẩn khổ A4 (`794×1123px`)**: `Hành trình`, `Tối giản`, `Sáng tạo`, `Phân tích`, `Nghiên cứu`, `Kỹ thuật`, và `Trang trắng` (bố cục Executive hiện đại thay vì trang trống đơn điệu).
-- **3 bảng màu** (`Xanh mint`, `Tím lilac`, `Kem giấy`), **3 kiểu hiển thị** (`Hành trình`, `Hiện đại`, `Biên tập`) và **2 ngôn ngữ CV** (`Tiếng Việt`, `English`).
-- **Tự động giữ thẩm mỹ kể cả khi hồ sơ gọn hoặc chưa có ảnh**: tự tạo huy hiệu Monogram từ họ tên, tự ẩn mục trống, không rò rỉ ảnh mẫu mặc định vào CV thật.
+### 1. Studio thiết kế CV thương mại cao cấp & Xuất PDF Vector chữ chọn được
+- **3 phong cách CV đẳng cấp cao + 7 mẫu chuyên ngành chuẩn A4 (`794×1123px`)**:
+  - **`Doanh nghiệp (Executive Sidebar)`**: thanh bên màu đậm sang trọng, huy hiệu Monogram 2 vòng, thanh kỹ năng trực quan, dải số liệu tóm tắt từ dữ liệu thật và lưới học vấn nổi bật.
+  - **`Sáng tạo (Editorial Portfolio)`**: banner kiến trúc nổi bật, trích dẫn định vị, thẻ kinh nghiệm & dự án bố cục 2 cột tạp chí.
+  - **`Quốc tế ATS (Harvard · Big Tech)`**: đường kẻ kép sang trọng, typography tinh tế chuẩn đọc 100% ATS.
+- **6 bảng màu thương mại cao cấp** (`Ngọc lục bảo`, `Navy Doanh nghiệp`, `Cam đất Studio`, `Tím Hoàng gia`, `Than chì Tối giản`, `Xanh mint`), **3 cặp phông chữ Việt hóa** (`Inter`, `Lora + Inter`, `Cổ điển`), **3 mật độ bố cục** (`Thoáng`, `Chuẩn`, `Gọn`) và **2 ngôn ngữ CV** (`Tiếng Việt`, `English`).
+- **Tự động giữ thẩm mỹ kể cả khi CV ngắn gọn hoặc chưa có ảnh**: tự tạo huy hiệu Monogram 2 vòng cao cấp (bật/tắt tùy ý), tự căn mật độ thoáng cân đối, tự ẩn mục trống, không rò rỉ ảnh mẫu mặc định.
 - **Tích hợp mã QR & Nhãn tin cậy ngay trên CV**: bật/tắt mã QR trỏ về hồ sơ số công khai (`/p/:slug`) và 4 mức độ tin cậy (`Tự khai`, `Có minh chứng`, `Đã xác nhận`, `Đối tác cấp`).
-- **Xuất PDF 2 chế độ + PNG 3x**:
-  - **Tải PDF chuẩn hình (3x DPI)**: giữ nguyên màu sắc, bố cục, ảnh, mã QR như xem trước.
-  - **In / Lưu PDF có chữ chọn được (`Ctrl+P` / ATS-friendly)**: giữ nguyên lớp văn bản để hệ thống lọc CV (ATS) đọc chính xác.
-- **Trợ lý AI gợi ý tuân thủ Luật Trí tuệ nhân tạo 134/2025/QH15**: chỉ gợi ý diễn đạt từ dữ liệu người dùng đã nhập, không tự bịa số liệu, gắn nhãn `AI gợi ý`, cho phép xem trước trước khi áp dụng và bật/tắt hoàn toàn trong mục Tài khoản.
+- **Xuất PDF Vector chữ chọn được & link bấm được + PNG 3x**:
+  - **PDF Vector (Mặc định khuyên dùng)**: nhúng trực tiếp font tĩnh `Inter`/`Lora` tiếng Việt chuẩn, bôi đen/tìm kiếm chữ 100%, email/website/mã QR bấm được trực tiếp, phóng to 800% không vỡ nét.
+  - **PNG 3x & PDF Ảnh 3x** + **In trực tiếp (`Ctrl+P`)**.
+- **AI rà soát & nâng cấp toàn bộ CV (1 bấm) tuân thủ Luật Trí tuệ nhân tạo 134/2025/QH15**: chấm điểm CV minh bạch 100 điểm theo 5 tiêu chí, chỉ gợi ý viết lại câu chữ từ dữ liệu người dùng đã nhập (không tự bịa số liệu), luôn gắn nhãn `AI gợi ý`, cho duyệt từng mục trước khi áp dụng và bật/tắt hoàn toàn trong Tài khoản.
 
 ### 2. Hồ sơ số quá trình (8+ học kỳ linh hoạt)
 - **Dòng thời gian học kỳ động** (`/hoc-ky`): tự chia học kỳ cho chương trình `3.5 / 4 / 4.5 / 5 / 6 năm`, hỗ trợ `2` hoặc `3` học kỳ/năm và nút `+ Thêm học kỳ`.

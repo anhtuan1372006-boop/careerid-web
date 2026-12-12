@@ -67,7 +67,8 @@ export const StartCvPage: React.FC = () => {
     const created = createCv({
       ownerId: user?.id ?? null,
       templateId: chosenId,
-      colorTheme: chosenMeta.defaultTheme,
+      colorTheme: mode === 'blank' ? 'emerald' : chosenMeta.defaultTheme,
+      displayStyle: mode === 'blank' ? 'doanh-nghiep' : 'hanh-trinh',
       language: cvLanguage,
       targetRole: targetRole.trim() || chosenMeta.featuredRole,
       title: targetRole.trim() ? `CV ${targetRole.trim()}` : `CV ${chosenMeta.name}`,

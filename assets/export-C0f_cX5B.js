@@ -1,0 +1,6 @@
+import{d as k,k as F}from"./index-DW_5j7EJ.js";import{t as v,E as x}from"./export-vendor-CR-4LU0t.js";/**
+ * @license lucide-react v0.469.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const C=k("Download",[["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["polyline",{points:"7 10 12 15 17 10",key:"2ggqvy"}],["line",{x1:"12",x2:"12",y1:"15",y2:"3",key:"1vk2je"}]]);async function H(u,n){const c=F(n.title);document.fonts&&document.fonts.ready&&await document.fonts.ready;const a=await v(u,{pixelRatio:3,cacheBust:!0,backgroundColor:"#FFFFFF",skipFonts:!1});if(n.format==="png"){const t=`${c}.png`,e=document.createElement("a");return e.download=t,e.href=a,document.body.appendChild(e),e.click(),e.remove(),t}const m=await new Promise((t,e)=>{const o=new Image;o.onload=()=>t(o),o.onerror=y=>e(y),o.src=a}),i=n.paperSize==="letter",w=i?215.9:210,d=i?279.4:297,r=new x({orientation:"portrait",unit:"mm",format:i?"letter":"a4",compress:!0}),l=w,p=m.height*l/m.width;let g=p,f=0,s=0;for(;g>1&&(s>0&&r.addPage(),r.addImage(a,"PNG",0,f,l,p,void 0,"FAST"),g-=d,f-=d,s+=1,!(s>=10)););const h=`${c}.pdf`;return r.save(h),h}export{C as D,H as e};

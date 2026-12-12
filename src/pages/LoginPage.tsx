@@ -84,7 +84,7 @@ export const LoginPage: React.FC = () => {
 
         <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-center lg:items-stretch min-h-[calc(100vh-56px)] lg:min-h-[968px]">
           {/* Left Full Collage matching PC/08 */}
-          <div className="hidden lg:block relative w-[64.8%] shrink-0 overflow-hidden">
+          <div className="hidden lg:block relative lg:w-[52%] xl:w-[60%] pc:w-[64.8%] shrink-0 overflow-hidden">
             <img
               src={ASSETS.loginCollage}
               alt="Minh họa mẫu CV CareerID"

@@ -77,16 +77,16 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
         {/* Brand Logo */}
         <Link
           to="/"
-          className="shrink-0 font-sans text-[19px] sm:text-[28px] lg:text-[34px] font-extrabold leading-none tracking-[-0.03em] text-ink"
+          className="relative z-10 shrink-0 font-sans text-[19px] sm:text-[28px] lg:text-[32px] pc:text-[34px] font-extrabold leading-none tracking-[-0.03em] text-ink"
           aria-label="CareerID Trang chủ"
         >
           Career<span className="text-brand-id">ID</span>
         </Link>
 
-        {/* Center Navigation (4 links, centered on desktop matching PC 01-15, full-fit on 430px mobile) */}
+        {/* Center Navigation (4 links, centered on desktop matching PC 01-15, full-fit on 430px mobile & 1024px laptop) */}
         <nav
           aria-label="Điều hướng chính"
-          className="no-scrollbar mx-1.5 flex items-center gap-2.5 sm:gap-7 lg:absolute lg:left-1/2 lg:mx-0 lg:-translate-x-1/2 lg:gap-[54px] pc:gap-[68px] overflow-x-auto py-1"
+          className="no-scrollbar mx-1.5 flex items-center gap-2.5 sm:gap-6 lg:gap-7 xl:absolute xl:left-1/2 xl:mx-0 xl:-translate-x-1/2 xl:gap-[52px] pc:gap-[68px] overflow-x-auto py-1"
         >
           {navItems.map((item) => {
             const isActive = activeKey === item.key;
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
               <Link
                 key={item.key}
                 to={item.to}
-                className={`relative shrink-0 whitespace-nowrap text-[12.5px] sm:text-[16px] lg:text-[19px] font-medium transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap text-[12.5px] sm:text-[15.5px] lg:text-[17px] xl:text-[19px] font-medium transition-colors ${
                   isActive ? 'text-ink font-semibold' : 'text-ink/90 hover:text-brand-orange'
                 }`}
               >
@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-5 lg:gap-7">
+        <div className="relative z-10 flex shrink-0 items-center gap-2 sm:gap-5 lg:gap-6 xl:gap-7">
           {user ? (
             <div className="relative" ref={dropdownRef}>
               <button

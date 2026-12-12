@@ -42,6 +42,12 @@ npm run test:e2e     # Chạy Playwright E2E tests
 npm run qa:visual    # Chụp và so sánh 17 trang với ảnh thiết kế gốc (xuất qa/report.md)
 ```
 
+## Liên kết trực tuyến
+
+- **Website online (GitHub Pages):** https://anhtuan1372006-boop.github.io/careerid-web/
+- **Mã nguồn GitHub:** https://github.com/anhtuan1372006-boop/careerid-web
+
 ## Triển khai GitHub Pages
 
-Dự án đã cấu hình sẵn workflow tự động tại [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml): mỗi lần push lên nhánh `main`, GitHub Actions sẽ chạy `npm ci`, build với `GITHUB_PAGES=true` (`base: '/careerid-web/'`, tạo sẵn `dist/404.html` cho SPA routing) và triển khai trực tiếp lên GitHub Pages.
+- Bản build hoàn chỉnh (kèm `404.html` cho SPA routing và `.nojekyll`) đã được triển khai trực tiếp lên nhánh `gh-pages` và phục vụ tại `https://anhtuan1372006-boop.github.io/careerid-web/`.
+- Mẫu GitHub Actions workflow tự động build khi push lên `main` nằm tại [`docs/github-pages-deploy.yml`](./docs/github-pages-deploy.yml). Nếu muốn bật tự động deploy bằng Actions sau này, chạy `gh auth refresh -s workflow`, chép file vào `.github/workflows/deploy.yml`, push lên `main` và chuyển Settings → Pages → Source sang **GitHub Actions**.

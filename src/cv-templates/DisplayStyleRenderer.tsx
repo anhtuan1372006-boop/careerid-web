@@ -31,9 +31,9 @@ export const HienDaiStyleTemplate: React.FC<StyleProps> = ({ data, language }) =
           />
         )}
         <div className="flex-1">
-          <h1 className="text-[42px] font-extrabold tracking-tight text-[#1941A6]">
+          <div className="text-[42px] font-extrabold tracking-tight text-[#1941A6]">
             {personal.fullName}
-          </h1>
+          </div>
           <p className="mt-1 text-[21px] font-semibold text-[#2F3B39]">{personal.jobTitle}</p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[14.5px] text-[#4E5A58]">
             {personal.email && (
@@ -184,9 +184,9 @@ export const BienTapStyleTemplate: React.FC<StyleProps> = ({ data, language }) =
         <div className="border-b-2 border-[#241E18] pb-5">
           <div className="flex items-end justify-between gap-6">
             <div>
-              <h1 className="text-[48px] font-bold leading-none tracking-tight text-[#1A1410]">
+              <div className="text-[48px] font-bold leading-none tracking-tight text-[#1A1410]">
                 {personal.fullName}
-              </h1>
+              </div>
               <p className="mt-2 font-sans text-[19px] font-medium tracking-wide text-[#B8501A] uppercase">
                 {personal.jobTitle}
               </p>

@@ -82,7 +82,7 @@ export const RegisterPage: React.FC = () => {
           <MapFoldedProp className="hidden xl:block absolute left-[185px] bottom-0 z-10 w-[170px]" />
 
           {/* Left Form Column matching PC/09 */}
-          <div className="relative z-10 flex w-full lg:w-[468px] shrink-0 flex-col justify-start px-5 pt-10 pb-12 sm:px-10 lg:pl-[46px] lg:pr-5 lg:pt-[118px]">
+          <div className="relative z-10 flex w-full lg:w-[468px] shrink-0 flex-col justify-start px-5 pt-10 pb-12 sm:px-10 lg:pl-[46px] lg:pr-5 lg:pt-[90px]">
             <div className="flex items-center gap-3.5 pl-2">
               <BookIcon size={50} />
               <h1 className="text-[36px] sm:text-[46px] font-extrabold leading-none text-ink-deep">

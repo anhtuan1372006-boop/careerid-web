@@ -52,13 +52,13 @@ export const TemplatesPage: React.FC = () => {
           <CameraProp className="hidden lg:block absolute left-0 top-[102px] z-10 w-[132px] drop-shadow-md" />
 
           {/* Header & Search */}
-          <div className="relative z-10 pt-[14px] text-center">
+          <div className="relative z-10 pt-[6px] text-center">
             <h1 className="text-[36px] sm:text-[48px] lg:text-[62px] font-extrabold leading-tight tracking-[-1.2px] text-ink-deep">
               {t('templates.title')}
             </h1>
 
             {/* Search bar (~770px wide x 42px tall matching PC/02) */}
-            <div className="mx-auto mt-3.5 max-w-[770px]">
+            <div className="mx-auto mt-2.5 max-w-[770px]">
               <div className="relative flex items-center">
                 <Search className="pointer-events-none absolute left-5 h-5 w-5 text-ink-body" />
                 <input
@@ -67,7 +67,7 @@ export const TemplatesPage: React.FC = () => {
                   onChange={(e) => setFilter(e.target.value, group)}
                   placeholder={t('templates.searchPlaceholder')}
                   aria-label={t('templates.searchPlaceholder')}
-                  className="h-[44px] w-full rounded-full border border-paper-border/80 bg-white pl-12 pr-5 text-[17px] text-ink shadow-card-sm placeholder:text-ink-placeholder focus:border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+                  className="h-[42px] w-full rounded-full border border-paper-border/80 bg-white pl-12 pr-5 text-[17px] text-ink shadow-card-sm placeholder:text-ink-placeholder focus:border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
                 />
               </div>
             </div>
@@ -76,7 +76,7 @@ export const TemplatesPage: React.FC = () => {
             <div
               role="tablist"
               aria-label="Nhóm mẫu CV"
-              className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-7"
+              className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-7"
             >
               {tabs.map((tab) => {
                 const active = group === tab.id;
@@ -117,7 +117,7 @@ export const TemplatesPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="relative z-10 mt-6 space-y-6">
+            <div className="relative z-10 mt-4 space-y-5">
               {/* Top 4-column grid matching PC/02 */}
               {topRow.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pc:gap-[20px]">
@@ -137,7 +137,7 @@ export const TemplatesPage: React.FC = () => {
                           data={getDefaultDataForTemplate(tpl.id)}
                           variant="standard"
                           baseWidth={794}
-                          baseHeight={1095}
+                          baseHeight={1060}
                         />
                       </Link>
                       <div className="mt-3 flex items-center justify-between gap-2 px-1">

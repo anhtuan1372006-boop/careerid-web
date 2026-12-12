@@ -49,7 +49,7 @@ export const GuidesPage: React.FC = () => {
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[135px]" />
 
           {/* Hero Mint Banner with thin orange border matching PC/12 */}
-          <section className="relative z-10 pt-[48px]">
+          <section className="relative z-10 pt-[28px]">
             <div className="relative flex flex-col lg:flex-row items-center justify-between overflow-visible rounded-[24px] border-[1.5px] border-brand-orange/55 bg-gradient-to-r from-[#CBF6E8] via-[#D8F8EE] to-[#E5FAF3] shadow-card-sm">
               {/* Left heading + search input */}
               <div className="relative z-10 w-full lg:w-[54%] px-6 py-7 sm:px-10 lg:py-8">
@@ -123,14 +123,14 @@ export const GuidesPage: React.FC = () => {
           ) : (
             <>
               {/* 4 Main Guide Cards matching PC/12 */}
-              <section className="relative z-10 mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <section className="relative z-10 mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {topFour.map((guide) => (
                   <Link
                     key={guide.slug}
                     to={`/huong-dan/${guide.slug}`}
                     className="group flex flex-col overflow-hidden rounded-[20px] border border-paper-border bg-[#E4F7F0] shadow-card-sm transition hover:-translate-y-1.5 hover:shadow-card"
                   >
-                    <div className="h-[245px] pc:h-[268px] w-full overflow-hidden bg-white">
+                    <div className="h-[225px] pc:h-[246px] w-full overflow-hidden bg-white">
                       <img
                         src={guide.image}
                         alt={guide.cardTitle}
@@ -138,7 +138,7 @@ export const GuidesPage: React.FC = () => {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div className="flex flex-1 flex-col items-center justify-between px-4 py-5 text-center">
+                    <div className="flex flex-1 flex-col items-center justify-between px-4 py-4 text-center">
                       <h2 className="text-[22px] pc:text-[24px] font-extrabold leading-snug text-ink-deep">
                         {guide.cardTitle}
                       </h2>
@@ -153,7 +153,7 @@ export const GuidesPage: React.FC = () => {
 
               {/* Featured Guides Section matching PC/12 */}
               {featuredThree.length > 0 && (
-                <section className="relative z-10 mt-8">
+                <section className="relative z-10 mt-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span className="h-9 w-[6px] rounded-full bg-brand-orange" aria-hidden="true" />

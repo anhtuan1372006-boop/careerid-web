@@ -63,7 +63,7 @@ export const GuideDetailPage: React.FC = () => {
           <PenProp className="hidden xl:block absolute left-[16px] bottom-[8px] z-20 w-[235px]" />
 
           {/* Main 2-area layout matching PC/13: Left+Center article & Right Applied CV Templates */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_412px] gap-8 pt-[66px] lg:pt-[82px]">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_412px] gap-8 pt-[54px] lg:pt-[62px]">
             {/* Left + Center Article Area */}
             <div>
               {/* Breadcrumb + H1 */}
@@ -85,7 +85,7 @@ export const GuideDetailPage: React.FC = () => {
               </div>
 
               {/* Sticky TOC + Sections */}
-              <div className="mt-7 grid grid-cols-1 md:grid-cols-[232px_1fr] gap-7 items-start">
+              <div className="mt-5 grid grid-cols-1 md:grid-cols-[232px_1fr] gap-6 items-start">
                 {/* Sticky Table of Contents matching PC/13 */}
                 <aside className="md:sticky md:top-[80px] rounded-[20px] border border-paper-border bg-paper-card/95 p-4 shadow-card-sm">
                   <h2 className="px-2 text-[22px] font-extrabold text-ink">{t('guides.tocTitle')}</h2>
@@ -116,7 +116,7 @@ export const GuideDetailPage: React.FC = () => {
                 </aside>
 
                 {/* Article Sections */}
-                <article className="space-y-9">
+                <article className="space-y-6">
                   {guide.sections.map((sec) => (
                     <section key={sec.id} id={sec.id} className="scroll-mt-24">
                       <div className="flex items-center gap-3.5">

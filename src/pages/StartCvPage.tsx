@@ -89,13 +89,13 @@ export const StartCvPage: React.FC = () => {
           <RibbonSlogan className="hidden md:block absolute left-0 top-0 z-10 w-[340px] pc:w-[405px]" />
 
           {/* Header & Stepper matching PC/04 */}
-          <div className="relative z-10 pt-[18px] text-center">
+          <div className="relative z-10 pt-[8px] text-center">
             <h1 className="text-[36px] sm:text-[48px] pc:text-[62px] font-extrabold leading-tight tracking-[-1.2px] text-ink-deep">
               {t('wizard.title')}
             </h1>
 
             {/* 3-Step Indicator */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[16px] sm:text-[20px]">
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[16px] sm:text-[20px]">
               <div className="inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-brand-border bg-white px-4 py-1.5 font-bold text-brand-orange shadow-sm">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-orange text-[15px] font-bold text-white">
                   1
@@ -120,7 +120,7 @@ export const StartCvPage: React.FC = () => {
           </div>
 
           {/* 2-Column Main Content */}
-          <div className="relative z-10 mt-7 grid grid-cols-1 lg:grid-cols-[minmax(0,630px)_1fr] gap-8 items-start">
+          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,630px)_1fr] gap-7 items-start">
             {/* Left Setup Card */}
             <div className="relative">
               <div className="career-card relative z-10 p-6 sm:p-9">

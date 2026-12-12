@@ -93,7 +93,7 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {/* Right Floating Auth Card matching PC/08 (x 1018..1515, y 225..935) */}
-          <div className="relative z-10 flex w-full flex-1 items-center justify-center px-4 py-10 lg:px-6 lg:pt-[110px] lg:pb-[70px]">
+          <div className="relative z-10 flex w-full flex-1 items-start justify-center px-4 py-10 lg:px-6 lg:pt-[148px] lg:pb-[60px]">
             <div className="w-full max-w-[497px] rounded-[24px] border border-paper-border bg-paper-card p-7 sm:p-10 shadow-card-lg">
               <h1 className="text-[40px] sm:text-[52px] font-extrabold leading-tight tracking-tight text-ink-deep">
                 {t('auth.loginTitle')}

@@ -116,6 +116,19 @@ async function waitForServer(url: string, timeoutMs = 25000): Promise<void> {
   throw new Error(`Preview server did not start within ${timeoutMs}ms`);
 }
 
+function findSystemChromium(): string | undefined {
+  const localAppData = process.env.LOCALAPPDATA;
+  if (!localAppData) return undefined;
+  const pwDir = path.join(localAppData, 'ms-playwright');
+  if (!fs.existsSync(pwDir)) return undefined;
+  const entries = fs.readdirSync(pwDir).filter((d) => d.startsWith('chromium-')).sort().reverse();
+  for (const entry of entries) {
+    const candidate = path.join(pwDir, entry, 'chrome-win64', 'chrome.exe');
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return undefined;
+}
+
 async function main() {
   fs.mkdirSync(SIDE_DIR, { recursive: true });
 
@@ -130,7 +143,8 @@ async function main() {
 
   try {
     await waitForServer(BASE_URL);
-    const browser = await chromium.launch({ headless: true });
+    const executablePath = findSystemChromium();
+    const browser = await chromium.launch({ headless: true, executablePath });
 
     const captureWithContext = async (loggedIn: boolean) => {
       const ctx = await browser.newContext({
@@ -253,11 +267,17 @@ async function main() {
     fs.writeFileSync(path.join(QA_DIR, 'report.md'), mdLines.join('\n'), 'utf-8');
     console.log(`\nVisual QA report saved to qa/report.md (avg diff: ${avg}%, errors: ${consoleErrors.length})`);
   } finally {
-    server.kill();
+    if (process.platform === 'win32' && server.pid) {
+      spawn('taskkill', ['/pid', String(server.pid), '/T', '/F'], { stdio: 'ignore' });
+    } else {
+      server.kill();
+    }
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });

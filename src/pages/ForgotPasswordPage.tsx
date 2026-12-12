@@ -70,7 +70,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <RibbonSlogan className="hidden md:block absolute left-0 top-[24px] z-20 w-[410px] pc:w-[465px]" />
 
           {/* Left Form Column matching PC/10 */}
-          <div className="relative z-20 flex w-full lg:w-[590px] shrink-0 flex-col justify-start px-5 pt-16 pb-12 sm:px-10 lg:pl-[58px] lg:pr-4 lg:pt-[260px]">
+          <div className="relative z-20 flex w-full lg:w-[590px] shrink-0 flex-col justify-start px-5 pt-16 pb-12 sm:px-10 lg:pl-[58px] lg:pr-4 lg:pt-[235px]">
             <h1 className="text-[40px] sm:text-[54px] font-extrabold leading-tight tracking-[-1px] text-ink-deep">
               {t('auth.forgotTitle')}
             </h1>

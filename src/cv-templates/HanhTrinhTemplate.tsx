@@ -446,12 +446,12 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <h1
+              <div
                 className="text-[48px] font-extrabold leading-none tracking-tight"
                 style={{ color: accentGreen }}
               >
                 {personal.fullName}
-              </h1>
+              </div>
               <p className="mt-2 text-[25px] font-bold" style={{ color: theme.roleColor }}>
                 {personal.jobTitle}
               </p>
@@ -616,13 +616,13 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
                               {p.description}
                             </p>
                           )}
-                          {p.role && (
+                          {isBlog && p.role && (
                             <p className="mt-1 text-[13px] leading-snug text-[#2F3B39]">
                               <span className="font-semibold text-[#EB530D]">• {labels.rolePrefix}</span>{' '}
                               {p.role}
                             </p>
                           )}
-                          {p.result && (
+                          {isBlog && p.result && (
                             <p className="mt-0.5 text-[13px] leading-snug text-[#2F3B39]">
                               <span className="font-semibold text-[#EB530D]">• {labels.resultPrefix}</span>{' '}
                               {p.result}
@@ -723,9 +723,9 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
             <div className="flex-1">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h1 className="text-[40px] font-extrabold leading-tight text-[#0E2121]">
+                  <div className="text-[40px] font-extrabold leading-tight text-[#0E2121]">
                     {personal.fullName}
-                  </h1>
+                  </div>
                   <p className="mt-1 text-[23px] font-semibold text-[#EB530D] leading-snug">
                     {personal.jobTitle}
                   </p>
@@ -892,12 +892,12 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1
+                <div
                   className="text-[40px] font-extrabold leading-none tracking-tight"
                   style={{ color: theme.nameColor }}
                 >
                   {personal.fullName}
-                </h1>
+                </div>
                 <p className="mt-2 text-[21px] font-semibold" style={{ color: theme.roleColor }}>
                   {personal.jobTitle}
                 </p>

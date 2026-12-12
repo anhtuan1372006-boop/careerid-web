@@ -148,7 +148,11 @@ export const AccountPage: React.FC = () => {
     navigate('/', { replace: true });
   };
 
-  const recentCvs = cvs.slice(0, 2);
+  const demoMinimal = cvs.find((c) => c.id === 'demo-cv-minimal');
+  const recentCvs =
+    cvs.length >= 2 && demoMinimal && cvs[0].id !== demoMinimal.id
+      ? [cvs[0], demoMinimal]
+      : cvs.slice(0, 2);
 
   return (
     <>
@@ -161,12 +165,12 @@ export const AccountPage: React.FC = () => {
           <RibbonSlogan className="hidden md:block absolute left-0 top-0 z-10 w-[355px] pc:w-[410px]" />
 
           {/* Header & Sub-tabs matching PC/11 */}
-          <div className="relative z-10 pt-[18px] text-center">
+          <div className="relative z-10 pt-[10px] text-center">
             <h1 className="text-[40px] sm:text-[54px] pc:text-[62px] font-extrabold leading-tight tracking-[-1px] text-ink-deep">
               {t('account.title')}
             </h1>
 
-            <div className="mt-3 flex items-center justify-center gap-12 text-[22px] sm:text-[24px]">
+            <div className="mt-2 flex items-center justify-center gap-12 text-[22px] sm:text-[24px]">
               <Link
                 to="/cv-cua-toi"
                 className="pb-2 font-medium text-ink hover:text-brand-orange transition-colors"
@@ -181,7 +185,7 @@ export const AccountPage: React.FC = () => {
           </div>
 
           {/* 3-Column Account Workspace matching PC/11 */}
-          <div className="relative z-10 mt-8 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,468px)_1fr] gap-5 items-start">
+          <div className="relative z-10 mt-6 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,468px)_1fr] gap-5 items-start">
             {/* Left Sidebar Card */}
             <aside className="career-card p-3.5 space-y-2">
               <button

@@ -38,9 +38,9 @@ export const ToiGianTemplate: React.FC<Props> = ({
                 />
               )}
               <div>
-                <h1 className="text-[42px] font-extrabold tracking-tight text-[#0E2121]">
+                <div className="text-[42px] font-extrabold tracking-tight text-[#0E2121]">
                   {personal.fullName}
-                </h1>
+                </div>
                 <p className="mt-1.5 text-[21px] font-semibold text-[#2F3B39]">
                   {personal.jobTitle}
                 </p>
@@ -250,9 +250,9 @@ export const ToiGianTemplate: React.FC<Props> = ({
               />
             )}
             <div className="flex-1 pt-2">
-              <h1 className="text-[38px] font-extrabold tracking-tight text-[#0E2121]">
+              <div className="text-[38px] font-extrabold tracking-tight text-[#0E2121]">
                 {personal.fullName}
-              </h1>
+              </div>
               <p className="mt-1 text-[23px] font-semibold text-[#EB530D]">{personal.jobTitle}</p>
               <div className="mt-4 space-y-2 text-[17px] text-[#2F3B39]">
                 <div className="flex items-center gap-2">
@@ -370,9 +370,9 @@ export const ToiGianTemplate: React.FC<Props> = ({
           <div className="min-w-0 flex-1 pt-2">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-tight text-[#0E2121]">
+                <div className="text-[40px] font-extrabold leading-[1.08] tracking-tight text-[#0E2121]">
                   {personal.fullName}
-                </h1>
+                </div>
                 <p className="mt-2 text-[22px] font-bold" style={{ color: accentPurple }}>
                   {personal.jobTitle}
                 </p>

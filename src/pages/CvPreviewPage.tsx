@@ -53,10 +53,16 @@ export const CvPreviewPage: React.FC = () => {
     return <NotFoundPage />;
   }
 
-  // Enrich demo CV preview data if it's the seeded demo CV so it matches PC/06 faithfully
+  // Enrich demo CV preview data so it matches PC/06 cleanly on 1 A4 page
   const previewData =
-    cvFromStore.id === 'demo-cv-hanh-trinh' && cvFromStore.data.certificates.length > 0
-      ? { ...NGA_HO_PREVIEW_DATA, ...cvFromStore.data }
+    cvFromStore.id === 'demo-cv-hanh-trinh'
+      ? {
+          ...cvFromStore.data,
+          experiences: NGA_HO_PREVIEW_DATA.experiences,
+          skills: NGA_HO_PREVIEW_DATA.skills,
+          projects: NGA_HO_PREVIEW_DATA.projects,
+          gallery: NGA_HO_PREVIEW_DATA.gallery,
+        }
       : cvFromStore.data;
 
   const handleStyleChange = (style: DisplayStyle) => {
@@ -88,7 +94,7 @@ export const CvPreviewPage: React.FC = () => {
     { id: 'bien-tap', label: t('preview.styleEditorial') },
   ];
 
-  const basePreviewWidth = Math.round((610 * zoom) / 100);
+  const basePreviewWidth = Math.round((525 * zoom) / 100);
 
   return (
     <>
@@ -116,14 +122,14 @@ export const CvPreviewPage: React.FC = () => {
           <PostcardMapPinProp className="hidden xl:block absolute left-0 bottom-[10px] z-10 w-[258px]" />
 
           {/* Centered Title */}
-          <div className="relative z-10 pt-[30px] text-center">
+          <div className="relative z-10 pt-[18px] text-center">
             <h1 className="text-[36px] sm:text-[48px] pc:text-[62px] font-extrabold leading-tight tracking-[-1.2px] text-ink-deep">
               {t('preview.title')}
             </h1>
           </div>
 
           {/* 3-Column Preview Layout matching PC/06 */}
-          <div className="relative z-10 mt-8 grid grid-cols-1 lg:grid-cols-[215px_minmax(0,715px)_1fr] gap-6 items-start">
+          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[215px_minmax(0,715px)_1fr] gap-6 items-start">
             {/* Left Back Link */}
             <div className="pt-3">
               <Link

@@ -73,7 +73,7 @@ export const TemplateDetailPage: React.FC = () => {
           {/* Breadcrumb matching PC/03 */}
           <nav
             aria-label="Breadcrumb"
-            className="relative z-10 flex items-center gap-2 pt-[34px] pl-2 sm:pl-[44px] text-[18px] text-ink-body"
+            className="relative z-10 flex items-center gap-2 pt-[18px] pl-2 sm:pl-[44px] text-[18px] text-ink-body"
           >
             <Link to="/" className="hover:text-brand-orange" aria-label="Trang chủ">
               <Home className="h-[18px] w-[18px]" />
@@ -190,14 +190,14 @@ export const TemplateDetailPage: React.FC = () => {
               </div>
 
               {/* Lilac horizontal divider */}
-              <div className="my-7 h-[2px] w-full rounded-full bg-gradient-to-r from-lilac-divider via-lilac-blob to-transparent" />
+              <div className="my-4 h-[2px] w-full rounded-full bg-gradient-to-r from-lilac-divider via-lilac-blob to-transparent" />
 
               {/* Similar Style Templates (3 cards matching PC/03) */}
               <div>
                 <h2 className="text-[28px] pc:text-[31px] font-extrabold text-ink-deep">
                   {t('templates.similarStyle')}
                 </h2>
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {similarTemplates.map((sim) => {
                     const simData =
                       sim.id === 'toi-gian' || sim.id === 'sang-tao' || sim.id === 'phan-tich'
@@ -221,7 +221,7 @@ export const TemplateDetailPage: React.FC = () => {
                               : 'standard'
                           }
                           baseWidth={794}
-                          baseHeight={1095}
+                          baseHeight={935}
                         />
                       </Link>
                     );

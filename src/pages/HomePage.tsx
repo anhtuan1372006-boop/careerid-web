@@ -20,6 +20,7 @@ import {
   HOME_BOOK_NGA_HO,
   HOME_CARDS_DATA,
   MINH_ANH_BASE,
+  NGA_HO_PREVIEW_DATA,
   NGOC_HAN_BASE,
 } from '@/content/sample-cvs';
 import type { ColorTheme, CvData, TemplateId } from '@/types/cv';
@@ -136,19 +137,19 @@ export const HomePage: React.FC = () => {
           <LeavesRightProp className="hidden xl:block absolute right-0 top-[390px] z-20 w-[170px] pc:w-[205px]" />
 
           {/* Centered H1 */}
-          <div className="relative z-10 pt-[14px] text-center">
-            <h1 className="font-sans text-[50px] lg:text-[64px] pc:text-[72px] font-extrabold leading-[1.08] tracking-[-1.5px] text-ink-deep">
+          <div className="relative z-10 pt-[8px] text-center">
+            <h1 className="font-sans text-[50px] lg:text-[64px] pc:text-[72px] font-extrabold leading-[1.06] tracking-[-1.5px] text-ink-deep">
               {t('home.heroTitle')}
             </h1>
           </div>
 
           {/* Open Book Spread + Right CTA button */}
-          <div className="relative z-10 mt-[14px] flex items-center justify-center lg:justify-start lg:pl-[128px] pc:pl-[138px]">
+          <div className="relative z-10 mt-[10px] flex items-center justify-center lg:justify-start lg:pl-[128px] pc:pl-[138px]">
             {/* Open Book Container */}
-            <div className="relative w-full max-w-[1065px]">
+            <div className="relative w-full max-w-[1060px]">
               {/* Orange hardcover outer bezel */}
               <div
-                className="relative rounded-[10px] p-[9px] shadow-[0_22px_45px_rgba(65,35,12,0.22)]"
+                className="relative rounded-[10px] p-[8px] shadow-[0_22px_45px_rgba(65,35,12,0.22)]"
                 style={{
                   background: 'linear-gradient(135deg, #EA6622 0%, #D94E0F 55%, #BC3F0A 100%)',
                 }}
@@ -166,7 +167,7 @@ export const HomePage: React.FC = () => {
                       tabIndex={0}
                       onKeyDown={(e) => e.key === 'Enter' && prevSpread()}
                       title="Lật về mẫu CV trước"
-                      className="relative cursor-pointer overflow-hidden border-r border-[#E4DDD4]"
+                      className="relative min-w-0 cursor-pointer overflow-hidden border-r border-[#E4DDD4]"
                     >
                       <AnimatePresence mode="wait">
                         <motion.div
@@ -184,7 +185,7 @@ export const HomePage: React.FC = () => {
                             data={currentSpread.data}
                             variant={currentSpread.templateId === 'hanh-trinh' ? 'home-book' : 'standard'}
                             baseWidth={794}
-                            baseHeight={712}
+                            baseHeight={645}
                           />
                         </motion.div>
                       </AnimatePresence>
@@ -205,7 +206,7 @@ export const HomePage: React.FC = () => {
                       tabIndex={0}
                       onKeyDown={(e) => e.key === 'Enter' && nextSpread()}
                       title="Lật sang mẫu CV tiếp theo"
-                      className="relative cursor-pointer overflow-hidden bg-[#FDFBF7] p-3.5 pc:p-[16px]"
+                      className="relative min-w-0 cursor-pointer overflow-hidden bg-[#FDFBF7] p-3 pc:p-[14px]"
                     >
                       {/* Left spine shadow */}
                       <div
@@ -223,7 +224,7 @@ export const HomePage: React.FC = () => {
                           exit={prefersReducedMotion ? undefined : { rotateY: -28, opacity: 0.35 }}
                           transition={{ duration: 0.45, ease: 'easeInOut' }}
                           style={{ transformOrigin: 'left center' }}
-                          className="grid h-full grid-rows-[1.18fr_1fr] gap-2.5 pc:gap-3"
+                          className="grid h-full grid-rows-[1.18fr_1fr] gap-2.5"
                         >
                           <div className="overflow-hidden rounded-[6px]">
                             <img
@@ -232,7 +233,7 @@ export const HomePage: React.FC = () => {
                               className="h-full w-full object-cover"
                             />
                           </div>
-                          <div className="grid grid-cols-[0.84fr_1fr] gap-2.5 pc:gap-3">
+                          <div className="grid grid-cols-[0.84fr_1fr] gap-2.5">
                             <div className="overflow-hidden rounded-[6px]">
                               <img
                                 src={currentSpread.photos[1]}
@@ -256,7 +257,7 @@ export const HomePage: React.FC = () => {
 
                 {/* Protruding orange bookmark ribbon at center bottom */}
                 <div
-                  className="pointer-events-none absolute -bottom-[36px] left-1/2 z-0 -translate-x-1/2"
+                  className="pointer-events-none absolute -bottom-[34px] left-1/2 z-0 -translate-x-1/2"
                   aria-hidden="true"
                 >
                   <svg width="34" height="44" viewBox="0 0 34 44" fill="none">
@@ -268,7 +269,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Big Right Orange CTA Button matching PC/01 (x 1290..1500, y 285..348) */}
-            <div className="hidden lg:flex ml-6 pc:ml-[26px] -mt-[120px] shrink-0">
+            <div className="hidden lg:flex ml-6 pc:ml-[28px] -mt-[175px] shrink-0">
               <Link
                 to="/tao-cv"
                 className="btn-primary h-[64px] w-[186px] pc:w-[210px] rounded-[12px] text-[26px] pc:text-[30px] font-bold tracking-tight"
@@ -280,7 +281,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Mẫu CV Showcase Section */}
-          <section className="relative z-10 mt-[24px] pc:mt-[26px] pb-4">
+          <section className="relative z-10 mt-[14px] pb-4">
             <div className="inline-block">
               <h2 className="text-[38px] pc:text-[44px] font-extrabold leading-tight tracking-tight text-ink-deep">
                 {t('home.templatesHeading')}
@@ -288,7 +289,7 @@ export const HomePage: React.FC = () => {
               <BrushUnderline color="mint" className="-mt-0.5 w-[178px]" />
             </div>
 
-            <div className="mt-[12px] grid grid-cols-2 lg:grid-cols-4 gap-6 pc:gap-[26px]">
+            <div className="mt-[8px] grid grid-cols-2 lg:grid-cols-4 gap-6 pc:gap-[26px]">
               {HOME_PILLS.map((item) => (
                 <Link
                   key={item.templateId}
@@ -333,30 +334,30 @@ export const HomePage: React.FC = () => {
           </h1>
 
           {/* Open Book Showcase with left leaves + draped ribbon */}
-          <div className="relative mt-4">
+          <div className="relative mt-6">
             <img
               src={ASSETS.mobileLeavesLeft}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -left-4 -top-7 z-20 w-[56px]"
+              className="pointer-events-none absolute -left-4 -top-8 z-20 w-[52px]"
             />
-            <RibbonSlogan className="pointer-events-none absolute -left-3 -top-4 z-30 w-[195px] -rotate-2" />
+            <RibbonSlogan className="pointer-events-none absolute -left-3 -top-7 z-30 w-[162px] -rotate-2" />
 
             {/* Book frame */}
-            <div className="relative mx-auto overflow-hidden rounded-[14px] border-[3px] border-[#DFD2C3] bg-[#EAE0D4] p-[5px] shadow-[0_14px_30px_rgba(70,45,20,0.18)]">
-              <div className="grid grid-cols-[1fr_42px] overflow-hidden rounded-[10px] bg-white">
+            <div className="relative mx-auto overflow-hidden rounded-[14px] border-[3px] border-[#DFD2C3] bg-[#EAE0D4] p-[4px] shadow-[0_14px_30px_rgba(70,45,20,0.18)]">
+              <div className="grid grid-cols-[minmax(0,1fr)_40px] overflow-hidden rounded-[10px] bg-white">
                 <div
                   onClick={() => setMobileSlide((s) => (s + 1) % 3)}
-                  className="relative cursor-pointer"
+                  className="relative min-w-0 cursor-pointer overflow-hidden"
                 >
                   <ScaledCvFrame
                     templateId={BOOK_SPREADS[mobileSlide].templateId}
                     colorTheme={BOOK_SPREADS[mobileSlide].colorTheme}
                     language="vi"
-                    data={BOOK_SPREADS[mobileSlide].data}
+                    data={mobileSlide === 0 ? NGA_HO_PREVIEW_DATA : BOOK_SPREADS[mobileSlide].data}
                     variant={mobileSlide === 0 ? 'mobile-book' : 'standard'}
                     baseWidth={794}
-                    baseHeight={840}
+                    baseHeight={745}
                   />
                 </div>
                 {/* Right open page peek */}

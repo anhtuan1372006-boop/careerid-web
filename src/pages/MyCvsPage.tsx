@@ -152,7 +152,7 @@ export const MyCvsPage: React.FC = () => {
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[135px]" />
 
           {/* Top Workspace: Left Sidebar + Main CV Grid */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-6 pt-[44px]">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-6 pt-[26px]">
             {/* Left Account Sidebar matching PC/07 */}
             <aside className="flex flex-col gap-5 pt-2">
               <div className="flex items-center gap-3 px-2">
@@ -255,18 +255,16 @@ export const MyCvsPage: React.FC = () => {
                         <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
                           <div className="flex items-center gap-2">
                             {cv.status === 'draft' && (
-                              <span className="rounded-full bg-lilac-pill px-3.5 py-1 text-[14.5px] font-bold text-lilac-deep">
+                              <span className="whitespace-nowrap shrink-0 rounded-full bg-lilac-pill px-3.5 py-1 text-[14.5px] font-bold text-lilac-deep">
                                 {t('myCvs.draft')}
                               </span>
                             )}
                             <Link
                               to={`/cv/${cv.id}/chinh-sua`}
-                              className={`btn-primary h-[36px] rounded-[9px] px-4 text-[15px] font-bold transition-opacity ${
+                              className={`btn-primary h-[36px] shrink-0 whitespace-nowrap rounded-[9px] px-4 text-[15px] font-bold transition-opacity ${
                                 isLatest
                                   ? 'opacity-100'
-                                  : cv.status === 'draft'
-                                    ? 'opacity-0 group-hover:opacity-100 focus:opacity-100'
-                                    : 'opacity-0 group-hover:opacity-100 focus:opacity-100'
+                                  : 'hidden group-hover:inline-flex focus:inline-flex'
                               }`}
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -360,7 +358,7 @@ export const MyCvsPage: React.FC = () => {
         </div>
 
         {/* Bottom Lilac Wave Section: "Mẫu bạn có thể thử" matching PC/07 */}
-        <section className="relative mt-10 overflow-hidden bg-gradient-to-b from-transparent via-[#EBE1FA]/85 to-[#E2D4F8] pt-8 pb-8">
+        <section className="relative mt-5 overflow-hidden bg-gradient-to-b from-transparent via-[#EBE1FA]/85 to-[#E2D4F8] pt-5 pb-6">
           <div className="relative mx-auto max-w-[1536px] px-4 sm:px-8 lg:pl-[256px] lg:pr-[92px]">
             <CameraBottomLeftProp className="hidden xl:block absolute left-0 bottom-0 z-20 w-[240px]" />
             <BooksRightProp className="hidden xl:block absolute right-0 bottom-0 z-10 w-[105px]" />

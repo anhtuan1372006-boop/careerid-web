@@ -376,7 +376,13 @@ export const CvEditorPage: React.FC = () => {
                   return (
                     <SortableItem key={exp.id} id={exp.id}>
                       {(dragProps) => (
-                        <div className="rounded-[16px] border border-paper-border bg-paper-card p-4 sm:p-5">
+                        <div
+                          className={
+                            cv.data.experiences.length > 1
+                              ? 'rounded-[16px] border border-paper-border bg-paper-input/60 p-4'
+                              : ''
+                          }
+                        >
                           {cv.data.experiences.length > 1 && (
                             <div className="mb-3 flex items-center justify-between border-b border-paper-border/70 pb-2">
                               <div className="flex items-center gap-2">
@@ -575,14 +581,14 @@ export const CvEditorPage: React.FC = () => {
                                 <label className="mb-1.5 block text-[15px] font-semibold text-ink">
                                   Mô tả công việc {!isMobile && <span className="text-brand-orange">*</span>}
                                 </label>
-                                <div className="rounded-[12px] border-[1.5px] border-ink-inputBorder bg-paper-input p-3 space-y-2">
+                                <div className={`rounded-[12px] border-[1.5px] border-ink-inputBorder bg-paper-input ${isMobile ? 'p-2.5 space-y-1' : 'p-3 space-y-2'}`}>
                                   {exp.bullets.map((b, bIdx) => (
-                                    <div key={bIdx} className="flex items-start gap-2.5">
+                                    <div key={bIdx} className="flex items-start gap-2">
                                       <span
-                                        className={`mt-[9px] h-2 w-2 shrink-0 rounded-full ${bulletDotClass}`}
+                                        className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${bulletDotClass}`}
                                       />
                                       <textarea
-                                        rows={Math.max(1, Math.ceil(b.length / 48))}
+                                        rows={isMobile ? 1 : Math.max(1, Math.ceil(b.length / 48))}
                                         value={b}
                                         aria-label={`Mô tả dòng ${bIdx + 1}`}
                                         onChange={(e) => {
@@ -635,7 +641,7 @@ export const CvEditorPage: React.FC = () => {
                                           }
                                         }}
                                         placeholder="Nhập kết quả hoặc thành tựu (Enter để thêm dòng)..."
-                                        className="w-full resize-none bg-transparent text-[15px] leading-[1.42] text-ink outline-none placeholder:text-ink-placeholder"
+                                        className={`w-full resize-none bg-transparent leading-[1.38] text-ink outline-none placeholder:text-ink-placeholder ${isMobile ? 'text-[13px]' : 'text-[15px]'}`}
                                       />
                                     </div>
                                   ))}
@@ -1455,7 +1461,7 @@ export const CvEditorPage: React.FC = () => {
           />
 
           {/* Top Bar matching PC/05 */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-[24px] pl-6 lg:pl-[90px]">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-[16px] pl-6 lg:pl-[90px]">
             <div className="flex items-center gap-3.5">
               <BookIcon size={44} />
               {editingTitle ? (
@@ -1507,7 +1513,7 @@ export const CvEditorPage: React.FC = () => {
           </div>
 
           {/* 3-Column Editor Workspace */}
-          <div className="relative z-10 mt-6 grid grid-cols-1 lg:grid-cols-[224px_minmax(0,550px)_1fr] gap-5 items-start">
+          <div className="relative z-10 mt-4 grid grid-cols-1 lg:grid-cols-[216px_552px_minmax(0,1fr)] gap-5 items-start">
             {/* Column 1: Section Navigation Sidebar */}
             <nav
               aria-label="Các mục trong CV"
@@ -1542,24 +1548,24 @@ export const CvEditorPage: React.FC = () => {
             </nav>
 
             {/* Column 2: Active Form Card + "Mẫu CV khác" */}
-            <div className="space-y-5">
-              <div className="career-card p-6">
-                <h1 className="text-[34px] pc:text-[38px] font-extrabold leading-tight text-ink-deep">
+            <div className="min-w-0 space-y-4">
+              <div className="career-card p-5">
+                <h1 className="text-[32px] pc:text-[36px] font-extrabold leading-tight text-ink-deep">
                   {sectionMeta[activeSection].title}
                 </h1>
-                <p className="mt-1 text-[16px] text-ink-body">
+                <p className="mt-0.5 text-[15.5px] text-ink-body">
                   {sectionMeta[activeSection].subtitle}
                 </p>
 
-                <div className="mt-4">{renderSectionFields(activeSection, false)}</div>
+                <div className="mt-3.5">{renderSectionFields(activeSection, false)}</div>
               </div>
 
               {/* Other CV Templates Strip matching PC/05 */}
               <div>
-                <h2 className="text-[22px] font-extrabold text-ink-deep">
+                <h2 className="text-[20px] font-extrabold text-ink-deep">
                   {t('editor.otherTemplates')}
                 </h2>
-                <div className="mt-3 grid grid-cols-4 gap-3">
+                <div className="mt-2.5 grid grid-cols-4 gap-3">
                   {QUICK_TEMPLATES.map((tplId) => {
                     const active = cv.templateId === tplId;
                     return (
@@ -1596,7 +1602,7 @@ export const CvEditorPage: React.FC = () => {
             </div>
 
             {/* Column 3: Live A4 Preview inside Mint Rounded Frame */}
-            <div className="rounded-[24px] bg-mint-frameSoft p-4 pc:p-5 shadow-inner border border-mint-line/25">
+            <div className="min-w-0 rounded-[24px] bg-mint-frameSoft p-4 shadow-inner border border-mint-line/25">
               <div className="overflow-hidden rounded-[10px] bg-white shadow-cv">
                 <ScaledCvFrame
                   templateId={cv.templateId}
@@ -1619,34 +1625,34 @@ export const CvEditorPage: React.FC = () => {
         <HeroBand variant="thin" className="h-[64px]" />
         <RibbonSlogan className="pointer-events-none absolute left-0 top-0 z-10 w-[165px]" />
 
-        <div className="relative z-10 px-4 pt-[50px]">
+        <div className="relative z-10 px-3.5 pt-[36px]">
           {/* Back button + Title + Green Saved status */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => navigate(-1)}
                 aria-label="Quay lại"
-                className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-paper-border bg-white text-ink shadow-sm"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-paper-border bg-white text-ink shadow-sm"
               >
-                <ArrowLeft className="h-5 w-5" />
+                <ArrowLeft className="h-4 w-4" />
               </button>
-              <h1 className="text-[26px] font-extrabold text-ink-deep">{t('editor.pageTitle')}</h1>
+              <h1 className="text-[23px] font-extrabold text-ink-deep">{t('editor.pageTitle')}</h1>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-leaf-mobile">
+            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-leaf-mobile">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-leaf-mobile text-white">
-                <Check className="h-3.5 w-3.5 stroke-[3]" />
+                <Check className="h-3 w-3 stroke-[3]" />
               </span>
               <span>{saveState === 'saving' ? t('editor.saving') : t('editor.saved')}</span>
             </span>
           </div>
 
           {/* 2-Tab Switcher: Nội dung / Xem trước */}
-          <div className="mt-4 grid grid-cols-2 rounded-[14px] border border-paper-border bg-white p-1 shadow-sm">
+          <div className="mt-3 grid grid-cols-2 rounded-[12px] border border-paper-border bg-white p-1 shadow-sm">
             <button
               type="button"
               onClick={() => setMobileTab('content')}
-              className={`flex items-center justify-center gap-2 rounded-[10px] py-2.5 text-[16px] font-bold transition ${
+              className={`flex items-center justify-center gap-1.5 rounded-[9px] py-2 text-[15px] font-bold transition ${
                 mobileTab === 'content'
                   ? 'bg-[#A6F3DC] text-ink-deep'
                   : 'text-ink-body'
@@ -1658,7 +1664,7 @@ export const CvEditorPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileTab('preview')}
-              className={`flex items-center justify-center gap-2 rounded-[10px] py-2.5 text-[16px] font-bold transition ${
+              className={`flex items-center justify-center gap-1.5 rounded-[9px] py-2 text-[15px] font-bold transition ${
                 mobileTab === 'preview'
                   ? 'bg-[#A6F3DC] text-ink-deep'
                   : 'text-ink-body'
@@ -1670,7 +1676,7 @@ export const CvEditorPage: React.FC = () => {
           </div>
 
           {mobileTab === 'content' ? (
-            <div className="mt-4 space-y-3.5">
+            <div className="mt-3 space-y-2.5">
               {/* Primary Experience Accordion Card matching Dien-thoai/02 */}
               <div className="rounded-[18px] border border-paper-border bg-paper-card p-4 shadow-card-sm">
                 <div className="flex items-center justify-between">

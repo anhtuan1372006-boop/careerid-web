@@ -7,5 +7,5 @@
 - [x] **GĐ4**: Gắn đầy đủ chức năng: `AuthService` (PBKDF2 + salt, khóa 30s khi sai 5 lần, demo account, hộp thư demo quên mật khẩu), `CvService` + `StorageService` (localStorage + IndexedDB), tạo/sửa/auto-save 800ms + undo/redo + dnd-kit + react-easy-crop, xuất PDF/PNG (html-to-image + jsPDF), CV của tôi, Tài khoản (hồ sơ + bảo mật), tìm kiếm không dấu & URL query, i18n (`vi`/`en`).
 - [x] **GĐ5**: Viết nội dung tiếng Việt đầy đủ cho 7 bài hướng dẫn (`src/content/guides.ts`) và 6+ bài blog (`src/content/blog.ts`).
 - [x] **GĐ6**: Responsive đa màn hình (1536+, 1024–1535, 768–1023, ≤767px) và tinh chỉnh 2 màn hình điện thoại (`Dien-thoai/01-Trang-chu.png`, `Dien-thoai/02-Chinh-sua-CV.png`).
-- [ ] **GĐ7**: QA hình ảnh (`scripts/visual-compare.ts` + `npm run qa:visual`, tối thiểu 2 vòng tinh chỉnh), Vitest unit tests, Playwright E2E tests, kiểm tra trình duyệt trực tiếp & sửa hết lỗi lint/test/build.
-- [ ] **GĐ8**: Hoàn thiện `.gitignore`, `README.md`, `.github/workflows/deploy.yml`, đẩy lên GitHub (`careerid-web`), bật GitHub Pages, xác nhận chạy online (kể cả F5 route con và đăng nhập demo).
+- [x] **GĐ7**: QA hình ảnh (`scripts/visual-compare.ts` + `npm run qa:visual`, tối thiểu 2 vòng tinh chỉnh), Vitest unit tests, Playwright E2E tests, kiểm tra trình duyệt trực tiếp & sửa hết lỗi lint/test/build.
+- [x] **GĐ8**: Hoàn thiện `.gitignore`, `README.md`, `.github/workflows/deploy.yml`, đẩy lên GitHub (`careerid-web`), bật GitHub Pages, xác nhận chạy online (kể cả F5 route con và đăng nhập demo).

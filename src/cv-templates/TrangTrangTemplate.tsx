@@ -29,9 +29,9 @@ export const TrangTrangTemplate: React.FC<Props> = ({ data, colorTheme, language
             />
           )}
           <div>
-            <h1 className="text-[38px] font-extrabold leading-tight" style={{ color: theme.heading }}>
+            <div className="text-[38px] font-extrabold leading-tight" style={{ color: theme.heading }}>
               {personal.fullName}
-            </h1>
+            </div>
             <p className="mt-1 text-[20px] font-semibold" style={{ color: theme.roleColor }}>
               {personal.jobTitle}
             </p>

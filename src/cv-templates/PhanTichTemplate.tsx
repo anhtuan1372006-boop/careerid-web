@@ -137,9 +137,9 @@ export const PhanTichTemplate: React.FC<Props> = ({
               />
             )}
             <div className="flex-1">
-              <h1 className="text-[42px] font-extrabold tracking-tight text-[#1941A6]">
+              <div className="text-[42px] font-extrabold tracking-tight text-[#1941A6]">
                 {personal.fullName}
-              </h1>
+              </div>
               <p className="mt-1 text-[23px] font-bold text-[#EB530D]">{personal.jobTitle}</p>
               <div className="mt-3.5 space-y-1.5 text-[16.5px] text-[#2F3B39]">
                 <div className="flex items-center gap-2">
@@ -262,9 +262,9 @@ export const PhanTichTemplate: React.FC<Props> = ({
               />
             )}
             <div className="flex-1 pt-2">
-              <h1 className="text-[38px] font-extrabold tracking-tight text-[#08362A]">
+              <div className="text-[38px] font-extrabold tracking-tight text-[#08362A]">
                 {personal.fullName}
-              </h1>
+              </div>
               <p className="mt-1 text-[23px] font-semibold text-[#187761]">{personal.jobTitle}</p>
               <div className="mt-4 space-y-2 text-[17px] text-[#2F3B39]">
                 <div className="flex items-center gap-2">
@@ -366,9 +366,9 @@ export const PhanTichTemplate: React.FC<Props> = ({
       <div className="relative z-10">
         {/* Header */}
         <div className="max-w-[68%]">
-          <h1 className="text-[46px] font-extrabold leading-tight tracking-tight text-[#0E2121]">
+          <div className="text-[46px] font-extrabold leading-tight tracking-tight text-[#0E2121]">
             {personal.fullName}
-          </h1>
+          </div>
           <p className="mt-1 text-[26px] font-bold" style={{ color: blueMain }}>
             {personal.jobTitle}
           </p>

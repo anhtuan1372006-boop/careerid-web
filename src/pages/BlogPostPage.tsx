@@ -51,37 +51,39 @@ export const BlogPostPage: React.FC = () => {
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[130px]" />
 
           {/* Main 2-Column Article + Sticky CV Examples matching PC/15 */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_520px] gap-8 pt-[30px] items-start">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_520px] gap-8 pt-[18px] items-start">
             {/* Left Article Column */}
             <article className="min-w-0 lg:pl-[22px]">
-              <Link
-                to="/blog"
-                className="inline-flex items-center gap-2 text-[20px] font-bold text-brand-orange hover:underline"
-              >
-                <ArrowLeft className="h-5 w-5" />
-                <span>{t('blog.backToBlog')}</span>
-              </Link>
+              <div>
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-2 text-[20px] font-bold text-brand-orange hover:underline"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                  <span>{t('blog.backToBlog')}</span>
+                </Link>
+              </div>
 
-              <div className="mt-2 inline-block">
-                <h1 className="text-[36px] sm:text-[48px] pc:text-[58px] font-extrabold leading-[1.1] tracking-[-1px] text-ink-deep">
+              <div className="mt-1.5 inline-block">
+                <h1 className="text-[36px] sm:text-[48px] pc:text-[56px] font-extrabold leading-[1.08] tracking-[-1px] text-ink-deep">
                   {post.title}
                 </h1>
                 <BrushUnderline color="orange" className="mt-1 w-[260px] sm:w-[440px]" />
               </div>
 
-              <p className="mt-3 text-[19px] leading-[1.52] text-ink-body">{post.intro}</p>
+              <p className="mt-2.5 text-[18.5px] leading-[1.48] text-ink-body">{post.intro}</p>
 
               {/* Hero photo */}
-              <div className="mt-4 overflow-hidden rounded-[18px] shadow-card">
+              <div className="mt-3.5 overflow-hidden rounded-[18px] shadow-card">
                 <img
                   src={post.heroImage}
                   alt={post.title}
-                  className="h-[230px] sm:h-[310px] w-full object-cover"
+                  className="h-[220px] sm:h-[280px] w-full object-cover"
                 />
               </div>
 
               {/* Highlight section: e.g., "Dự án: City Walk Chợ Lớn" */}
-              <div className="mt-6">
+              <div className="mt-4">
                 <div className="flex items-center gap-3">
                   <span className="h-8 w-[6px] rounded-full bg-brand-orange" aria-hidden="true" />
                   <h2 className="text-[26px] sm:text-[31px] font-extrabold text-ink-deep">

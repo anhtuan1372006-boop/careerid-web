@@ -160,9 +160,9 @@ export const SangTaoTemplate: React.FC<Props> = ({
               />
             )}
             <div className="flex-1 pt-2">
-              <h1 className="text-[38px] font-extrabold tracking-tight text-[#351891]">
+              <div className="text-[38px] font-extrabold tracking-tight text-[#351891]">
                 {personal.fullName}
-              </h1>
+              </div>
               <p className="mt-1 text-[23px] font-semibold text-[#6F42C1]">{personal.jobTitle}</p>
               <div className="mt-4 space-y-2 text-[17px] text-[#2F3B39]">
                 <div className="flex items-center gap-2">
@@ -274,9 +274,9 @@ export const SangTaoTemplate: React.FC<Props> = ({
             />
           )}
           <div className="min-w-0 flex-1 pt-2">
-            <h1 className="text-[40px] font-extrabold leading-tight tracking-tight" style={{ color: greenPrimary }}>
+            <div className="text-[40px] font-extrabold leading-tight tracking-tight" style={{ color: greenPrimary }}>
               {personal.fullName}
-            </h1>
+            </div>
             <p className="mt-1 text-[23px] font-bold text-[#EB530D]">{personal.jobTitle}</p>
             <div className="mt-5 space-y-1.5 text-[15.5px] text-[#2F3B39]">
               {personal.email && (

@@ -39,12 +39,12 @@ export const KyThuatTemplate: React.FC<Props> = ({
             className="h-[190px] w-[165px] shrink-0 rounded-[18px] object-cover shadow-sm"
           />
           <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-[36px] font-extrabold leading-none text-[#0E2121]">
+                <h2 className="whitespace-nowrap text-[31px] font-extrabold leading-none text-[#0E2121]">
                   {personal.fullName}
                 </h2>
-                <p className="mt-1 text-[22px] font-semibold" style={{ color: accent }}>
+                <p className="mt-1 whitespace-nowrap text-[20px] font-semibold" style={{ color: accent }}>
                   {personal.jobTitle}
                 </p>
               </div>
@@ -102,9 +102,9 @@ export const KyThuatTemplate: React.FC<Props> = ({
               />
             )}
             <div>
-              <h1 className="text-[40px] font-extrabold leading-none text-[#0E2121]">
+              <div className="text-[40px] font-extrabold leading-none text-[#0E2121]">
                 {personal.fullName}
-              </h1>
+              </div>
               <p className="mt-2 text-[22px] font-semibold text-[#EB530D]">{personal.jobTitle}</p>
             </div>
           </div>

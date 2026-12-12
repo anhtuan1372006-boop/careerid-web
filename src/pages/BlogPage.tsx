@@ -53,7 +53,7 @@ export const BlogPage: React.FC = () => {
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[130px]" />
 
           {/* Header Row + Category Filter Chips matching PC/14 */}
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-[36px] lg:pl-[46px]">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-[20px] lg:pl-[46px]">
             <div>
               <div className="inline-block">
                 <h1 className="text-[42px] sm:text-[54px] pc:text-[64px] font-extrabold leading-none tracking-[-1.2px] text-ink-deep">
@@ -88,17 +88,17 @@ export const BlogPage: React.FC = () => {
 
           {/* Featured Hero Blog Card matching PC/14 */}
           {featuredPost && (
-            <section className="relative z-10 mt-6 overflow-hidden rounded-[24px] border border-paper-border bg-[#C8F5E7] shadow-card">
+            <section className="relative z-10 mt-4 overflow-hidden rounded-[24px] border border-paper-border bg-[#C8F5E7] shadow-card">
               <div className="grid grid-cols-1 lg:grid-cols-[1.92fr_1fr]">
                 <Link to={`/blog/${featuredPost.slug}`} className="block overflow-hidden bg-white">
                   <img
                     src={featuredPost.cardImage}
                     alt={featuredPost.title}
-                    className="h-[260px] sm:h-[360px] lg:h-[462px] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                    className="h-[260px] sm:h-[340px] lg:h-[420px] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
                   />
                 </Link>
 
-                <div className="flex flex-col justify-between p-6 sm:p-8">
+                <div className="flex flex-col justify-between p-5 sm:p-7">
                   <div>
                     <span className="inline-block rounded-full bg-brand-peach px-4 py-1 text-[16px] font-bold text-brand-orange">
                       {featuredPost.categoryLabel}
@@ -146,14 +146,14 @@ export const BlogPage: React.FC = () => {
 
           {/* 3-Column Articles Grid matching PC/14 */}
           {gridPosts.length > 0 && (
-            <section className="relative z-10 mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <section className="relative z-10 mt-5 grid grid-cols-1 md:grid-cols-3 gap-5">
               {gridPosts.map((post) => (
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}`}
                   className="group flex flex-col overflow-hidden rounded-[20px] border border-paper-border bg-paper-card shadow-card-sm transition hover:-translate-y-1.5 hover:shadow-card"
                 >
-                  <div className="h-[214px] w-full overflow-hidden bg-white">
+                  <div className="h-[192px] w-full overflow-hidden bg-white">
                     <img
                       src={post.cardImage}
                       alt={post.title}
@@ -161,7 +161,7 @@ export const BlogPage: React.FC = () => {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
                       <span className="inline-block rounded-full bg-brand-peach px-3.5 py-0.5 text-[15px] font-bold text-brand-orange">
                         {post.categoryLabel}

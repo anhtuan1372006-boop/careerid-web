@@ -1314,7 +1314,7 @@ Minimum version required to store current data is: `+o+`.
   function footer() {
     return `<footer class="site-foot"><div class="wrap">${brand()}<nav aria-label="Liên kết cuối trang">
       <a href="${route("mau-cv")}">Mẫu CV</a><a href="${route("huong-dan")}">Hướng dẫn</a><a href="${route("blog")}">Blog</a><a href="${route("cv-cua-toi")}">CV của tôi</a>
-      <a href="#/quy-trinh">Hồ sơ số</a><a href="#/goi-dich-vu">Gói dịch vụ</a><a href="#/dieu-khoan">Điều khoản và riêng tư</a></nav></div></footer>`;
+      <a href="#/quy-trinh">Hồ sơ số</a>${cloud?'<a href="#/tra-cuu">Tra cứu chứng nhận</a><a href="#/van-hanh">Vận hành</a>':""}<a href="#/goi-dich-vu">Gói dịch vụ</a><a href="#/dieu-khoan">Điều khoản và riêng tư</a></nav></div></footer>`;
   }
   const link = (path, label, variant = "") => `<a class="btn ${variant}" href="${route(path)}">${label}</a>`;
   const photo = (name, alt, extra = 'loading="lazy"') => `<img src="${asset(name)}" alt="${text(alt)}" ${extra}>`;
@@ -1430,10 +1430,61 @@ Minimum version required to store current data is: `+o+`.
     const t=template(choice);
     return `<div class="setup-sample">${cvImage(t)}<div><p class="eyebrow">${t.industry}</p><h2>${t.name}</h2><p>${t.format}</p></div></div>`;
   };
+function importer(){
+    const blocks=[["name","Họ và tên"],["role","Vị trí"],["email","Email"],["phone","Điện thoại"],["summary","Giới thiệu"],["experience","Kinh nghiệm"],["education","Học vấn"],["projects","Dự án"],["skills","Kỹ năng"],...extraFields];
+    return page(`<h1>Nhập từ CV có sẵn</h1>
+      <p class="section-lead">Đọc văn bản ngay trên thiết bị. Bạn có thể điều chỉnh từng phần trước khi tạo bản mới.</p>
+      <div class="split"><form class="panel form" data-form="extract">
+      <label class="field">CV có văn bản · PDF hoặc DOCX<input type="file" accept=".pdf,.docx" name="cvfile"></label>
+      ${textarea("Hoặc dán nội dung CV","raw","",12)}
+      <button class="btn">Tách nội dung</button></form>
+      <form class="panel form" data-form="import"><h2>Kiểm tra và chỉnh sửa</h2>
+      ${blocks.map(([key,title],i)=>i<4?field(title,key):textarea(title,key,"",3)).join("")}
+      ${select("Mẫu CV","model",templates.map(t=>t.name),template(choice).name)}<button class="btn">Dùng nội dung đã duyệt</button></form></div>`,"journal");
+  }
+  async function extract(form){
+    const file=form.elements.cvfile.files[0];
+    if(file){
+      const module=await import("./career-import.mjs");
+      form.elements.raw.value=await module.readCV(file);
+      form.elements.cvfile.value="";
+    }
+    const raw=form.elements.raw.value.trim();
+    if(!raw)throw Error("Chọn tệp hoặc dán văn bản.");
+    const target=root.querySelector('[data-form="import"]');
+    if(!target)return;
+    const titles={"kinh nghiem":"experience","kinh nghiem lam viec":"experience","work experience":"experience","experience":"experience","hoc van":"education","education":"education","du an":"projects","du an noi bat":"projects","projects":"projects","ky nang":"skills","skills":"skills","hoat dong":"activities","chung chi":"certificates","giai thuong":"awards","so thich":"hobbies","gioi thieu":"summary","muc tieu nghe nghiep":"summary","summary":"summary"};
+    const email=raw.match(/[\w.+-]+@[\w.-]+\.[a-z]+/i)?.[0]||"";
+    const phone=raw.match(/(?:\+84|0)(?:[ .-]?\d){9,10}\b/)?.[0]||"";
+    const parts={email,phone};
+    let section="summary";
+    for(const line of raw.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)){
+      const heading=normalize(line.replace(/:$/,""));
+      if(Object.hasOwn(titles,heading)){section=titles[heading];continue;}
+      const value=line.replace(email,"").replace(phone,"").trim();
+      if(!value)continue;
+      if(section==="summary"&&!parts.name&&value.length<=55){parts.name=value;continue;}
+      if(section==="summary"&&!parts.role&&value.length<=75){parts.role=value;continue;}
+      parts[section]=[parts[section],value].filter(Boolean).join("\n");
+    }
+    for(const [key,value] of Object.entries(parts))target.elements[key].value=value;
+    target.scrollIntoView({block:"start"});
+    flash("Kiểm tra lại các phần vừa tách trước khi dùng.");
+  }
+  function importReviewed(v){
+    if(!v.name.trim()&&!v.experience.trim())throw Error("Điền họ tên hoặc kinh nghiệm trước khi tiếp tục.");
+    const doc=makeCv(uid(),v.role||v.name||"CV nhập từ tệp",templates.find(t=>t.name===v.model).id,true);
+    for(const key of ["name","role","phone","summary","email"])doc.person[key]=v[key];
+    for(const [key] of extraFields)doc[key]=v[key];
+    doc.skills=v.skills;
+    for(const key of ["experience","education","projects"])doc[key][0].details=v[key];
+    state.docs.unshift(doc);save();section="personal";mobilePreview=false;go("chinh-sua/"+doc.id);
+  }
+
   function setup() {
     return page(`<div class="setup-heading"><p class="eyebrow">Chọn mẫu / Điền thông tin / Xem trước</p><h1>Bắt đầu CV của bạn</h1><p class="section-lead">Chọn vị trí, ngôn ngữ và cách bạn muốn bắt đầu.</p></div>
       <div class="split setup-desk"><form class="panel form" data-form="create">
-        <h2>CV nhanh</h2>${articleLink("theo-vi-tri","Tổng hợp từ hồ sơ số")}
+        <h2>CV nhanh</h2>${articleLink("nhap-cv","Nhập từ PDF hoặc DOCX")}${articleLink("theo-vi-tri","Tổng hợp từ hồ sơ số")}
         ${field("Vị trí ứng tuyển","role","","text","Ví dụ: Chuyên viên marketing")}
         ${select("Ngôn ngữ CV","language",availableLanguages,languageFilter||state.profile?.language||"Tiếng Việt")}
         <fieldset class="pick-options"><legend class="sr-only">Nội dung ban đầu</legend>
@@ -1753,6 +1804,77 @@ const services=window.CareerServices;
     return {sourceId:e.id,revision:e.at,company:e.org||e.title,role:e.role||e.title,start:e.start,end:e.end,current:e.ongoing,details:[e.work,e.result].filter(Boolean).join("\n")};
   }
   const outdated=d=>d.experience.some(x=>x.sourceId&&findEntry(x.sourceId)&&x.revision!==findEntry(x.sourceId).at);
+function lookUp(){
+    return page(`<h1>Tra cứu chứng nhận</h1><form class="form panel" data-form="certificate">${required("Mã chứng nhận","code")}<button class="btn">Tra cứu</button><div id="cert-result" role="status"></div></form>`,"journal");
+  }
+  function operations(){
+    return workspace('<div class="stack" id="operations"><h1>Đang tải…</h1></div>');
+  }
+  async function runStaff(operation,details={}){
+    const {data,error}=await cloud.rpc("staff_action",{operation,details});
+    if(error)throw error;
+    return data;
+  }
+  async function showOps(){
+    const box=root.querySelector("#operations");
+    if(!box)return;
+    const {data:{user}}=await cloud.auth.getUser();
+    if(!user)return;
+    if(current().page==="chung-nhan"){
+      const {data,error}=await cloud.from("credentials").select("*").eq("recipient",user.email.toLowerCase());
+      if(error)throw error;
+      box.innerHTML=`<h1>Hộp thư chứng nhận</h1>${data.map(c=>`<article class="panel form">${c.status==="claimed"?badge(3):""}<h2>${text(c.title)}</h2><p>${text(c.organization)} · ${text(c.award)}</p><p>${text(c.code)}</p><div class="actions">${c.status==="sent"?action("claim","Nhận",c.code)+action("decline","Từ chối",c.code):text({claimed:"Đã nhận",declined:"Đã từ chối",revoked:"Đã thu hồi"}[c.status])}</div></article>`).join("")||"<p>Chưa có chứng nhận.</p>"}${articleLink("tra-cuu","Tra cứu chứng nhận")}`;
+      return;
+    }
+    const {data:member}=await cloud.from("staff").select("role,organization").eq("user_id",user.id).maybeSingle();
+    if(!member){box.innerHTML="<h1>Cần được cấp quyền</h1>";return;}
+    const {data:level}=await cloud.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(level?.currentLevel!=="aal2"){
+      const factors=await cloud.auth.mfa.listFactors();
+      let factor=factors.data?.totp?.[0];
+      let qr="";
+      if(!factor){
+        const created=await cloud.auth.mfa.enroll({factorType:"totp"});
+        if(created.error)throw created.error;
+        factor=created.data;
+        qr=`<p>Quét mã này bằng ứng dụng xác thực của bạn.</p><img src="${text(factor.totp.qr_code)}" alt="Mã QR thiết lập xác thực">`;
+      }
+      box.innerHTML=`<h1>Xác thực hai lớp</h1><form data-form="mfa" class="panel form">${qr}<input type="hidden" name="factor" value="${factor.id}">${required("Mã từ ứng dụng xác thực","code")}<button class="btn">Xác thực</button></form>`;
+      return;
+    }
+    if(member.role==="partner"){
+      const {data}=await cloud.from("credentials").select("*").eq("issuer",user.id);
+      box.innerHTML=`<h1>${text(member.organization)}</h1><form class="panel form" data-form="issue"><h2>Cấp chứng nhận</h2>${required("Tên chương trình","title")}${textarea("Mỗi dòng gồm email và kết quả, cách nhau bằng dấu phẩy","rows","")}<button class="btn">Phát vào hộp thư hồ sơ</button></form>
+        ${data.map(c=>`<article class="panel"><h3>${text(c.title)}</h3><p>${text(c.recipient)} · ${text(c.award)}</p><p>${text(c.code)}</p>${c.status==="revoked"?"Đã thu hồi":action("withdraw","Thu hồi",c.code)}</article>`).join("")}`;
+      return;
+    }
+    if(!["admin","moderator"].includes(member.role)){box.innerHTML="<h1>Chưa có phân hệ cho vai trò này.</h1>";return;}
+    const info=await runStaff("queue");
+    box.innerHTML=`<h1>Kiểm duyệt</h1><p>${info.profiles} hồ sơ · ${info.shares} liên kết hoạt động · ${info.reports.length} báo cáo chờ</p>
+      ${info.reports.map(r=>`<form data-form="review" class="panel form"><input type="hidden" name="id" value="${r.id}"><h3>${text(r.reason)}</h3><p>${text(r.detail)}</p>${articleLink("p/"+r.slug,"Xem nội dung đã chia sẻ")}${required("Lý do xử lý","reason")}<div class="actions"><button value="resolve" class="btn">Thu hồi liên kết</button><button class="btn outline" value="dismiss">Bác báo cáo</button></div></form>`).join("")}
+      ${member.role==="admin"?action("audit","Xem nhật ký gần đây")+'<div id="audit"></div>':""}`;
+  }
+  async function handleOps(kind,v,submitter){
+    if(kind==="certificate"){
+      const {data,error}=await cloud.rpc("lookup_credential",{id:v.code.trim()});
+      root.querySelector("#cert-result").textContent=error||!data?"Không tìm thấy chứng nhận hợp lệ.":[data.status==="claimed"?"Hợp lệ":"Đã thu hồi",data.organization,data.title,data.award].join(" · ");
+      return;
+    }
+    if(kind==="mfa"){
+      const {error}=await cloud.auth.mfa.challengeAndVerify({factorId:v.factor,code:v.code});
+      if(error)throw error;
+    }
+    if(kind==="issue"){
+      const rows=v.rows.trim().split(/\r?\n/).filter(Boolean).map(line=>{
+        const [email,...rest]=line.split(",");
+        return {email:email.trim(),title:v.title,award:rest.join(",").trim()};
+      });
+      await runStaff("issue",{rows});
+    }
+    if(kind==="review")await runStaff(submitter.value,v);
+    await showOps();
+  }
+
   function preferences(){
     const p=state.profile;
     return workspace(`<h1>Tài khoản</h1><div class="split"><form class="form panel" data-form="prefs"><h2>${text(p.email)}</h2>${required("Họ và tên","name",p.name)}${field("Email phụ","secondary",p.secondary,"email")}${select("Ngôn ngữ CV mặc định","language",availableLanguages,p.language)}${check("reminders","Nhắc bổ sung minh chứng trong trang",p.reminders)}<button class="btn">Lưu thay đổi</button>${action("signout","Đăng xuất")}</form>
@@ -1772,6 +1894,7 @@ const services=window.CareerServices;
       el.replaceChildren(img);
     }
     if(!cloud)return;
+    await showOps();
     const list=root.querySelector("#shares");
     if(list){
       const {data,error}=await cloud.from("share_links").select("slug,expires_at,views").is("revoked_at",null);
@@ -1833,6 +1956,9 @@ const services=window.CareerServices;
   }
   async function submitJournal(kind,v,form,submitter){
     const id=current().id;
+    if(cloud&&["mfa","review","issue","certificate"].includes(kind))return handleOps(kind,v,submitter);
+    if(kind==="extract")return extract(form);
+    if(kind==="import")return importReviewed(v);
     if(kind==="access"){
       const path=current().page;
       const email=v.email?.trim().toLowerCase();
@@ -1895,7 +2021,16 @@ const services=window.CareerServices;
   }
   async function journalAction(actionName,value,button){
     const doc=selectedDoc();
-    if(actionName==="legacy"){
+    if(cloud&&actionName==="audit"){
+      const logs=await runStaff("audit");
+      root.querySelector("#audit").innerHTML=(logs||[]).map(l=>`<p>${text(l.at_time)} · ${text(l.action)} · ${text(l.target)}</p>`).join("");
+    }else if(cloud&&actionName==="withdraw"){
+      await runStaff("revoke",{id:value});await showOps();
+    }else if(cloud&&["claim","decline"].includes(actionName)){
+      const {error}=await cloud.rpc("claim_credential",{id:value,accept:actionName==="claim"});
+      if(error)throw error;
+      await showOps();
+    }else if(actionName==="legacy"){
       const drafts=oldDrafts();
       if(!drafts.length||!confirm("Nhập "+drafts.length+" bản CV của bạn từ bộ nhớ cũ vào tài khoản này và chuyển sang lưu riêng?"))return;
       const previous=state.docs;
@@ -1946,8 +2081,12 @@ const services=window.CareerServices;
       if(error)throw error;render();
     }else if(actionName==="google")await cloud.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});
   }
-  const journalViews={"quy-trinh":processPage,"ho-so-mau":sampleProfile,"dieu-khoan":policies,"goi-dich-vu":plans,"ho-so":overview,"thiet-lap":onboard,"hoc-ky":timeline,"ky-nang":skillMap,"trai-nghiem":()=>entryForm(current().id),"chi-tiet":()=>detailEntry(current().id),"theo-vi-tri":tailored,"chia-se":sharing,"tai-khoan":preferences,"p":externalPage,"xac-nhan":externalPage};
-  const privateViews=new Set(["ho-so","thiet-lap","hoc-ky","ky-nang","trai-nghiem","chi-tiet","theo-vi-tri","chia-se","tai-khoan","cv-cua-toi","tai-cv","xac-nhan"]);
+  const journalViews={"nhap-cv":importer,"quy-trinh":processPage,"ho-so-mau":sampleProfile,"dieu-khoan":policies,"goi-dich-vu":plans,"ho-so":overview,"thiet-lap":onboard,"hoc-ky":timeline,"ky-nang":skillMap,"trai-nghiem":()=>entryForm(current().id),"chi-tiet":()=>detailEntry(current().id),"theo-vi-tri":tailored,"chia-se":sharing,"tai-khoan":preferences,"p":externalPage,"xac-nhan":externalPage};
+  if(cloud){
+    Object.assign(journalViews,{"chung-nhan":operations,"van-hanh":operations,"tra-cuu":lookUp});
+    spaceLinks.push(["chung-nhan","Chứng nhận"]);
+  }
+  const privateViews=new Set(["van-hanh","chung-nhan","ho-so","thiet-lap","hoc-ky","ky-nang","trai-nghiem","chi-tiet","theo-vi-tri","chia-se","tai-khoan","cv-cua-toi","tai-cv","xac-nhan"]);
 
   function guideResults() {
     const terms=normalize(guideSearch).split(/\s+/).filter(Boolean);
@@ -2035,7 +2174,7 @@ const services=window.CareerServices;
     document.title=(root.querySelector("h1")?.textContent||paths[page]||"CareerID")+" · CareerID";
     afterRender().catch(e=>flash(e.message));
     if(page==="p"||page==="xac-nhan"&&signed())loadExternal().catch(e=>flash(e.message));
-    if(page==="tai-cv" && zoom!==100) updateZoom();
+    if((page==="tai-cv"||page==="xem-truoc") && zoom!==100) updateZoom();
     const preview=root.querySelector("#export-cv .cv-paper");
     if(preview&&preview.offsetHeight>preview.offsetWidth*1.44){
       root.querySelector(".export-controls").insertAdjacentHTML("afterbegin",callout("Nội dung khá dài","Xem lại ngắt trang khi in hoặc thu gọn những mục ít liên quan."));
@@ -2250,7 +2389,7 @@ const services=window.CareerServices;
     if(page==="dang-ky"&&signed()){go("ho-so");return;}
     if(page==="mau-cv"&&id) tone="mint";
     if(page==="dang-nhap"&&signed()){go("ho-so");return;}
-    if(page==="tai-cv") zoom=100;
+    if(page==="tai-cv"||page==="xem-truoc") zoom=100;
     render();
   });
   if(current().page==="tao-cv") choice=template(current().id).id;

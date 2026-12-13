@@ -165,3 +165,27 @@
     margin-top: 12px;
   }
 }
+
+/* Trình sửa CV trên điện thoại (Điện thoại/02): nhãn, ô nhập và khoảng cách gọn như ảnh mẫu.
+   (iOS không tự phóng to ô nhập nhờ đoạn xử lý viewport trong main.tsx.) */
+@media (max-width: 767px) {
+  .editor-mobile label {
+    margin-bottom: 3px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  .editor-mobile .career-input {
+    height: 27px;
+    padding: 3px 9px;
+    font-size: 12.5px;
+    border-radius: 5px;
+    border-width: 1px;
+  }
+  .editor-mobile textarea {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+  .editor-mobile .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 8px;
+  }
+}

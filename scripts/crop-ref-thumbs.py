@@ -32,6 +32,13 @@ CROPS = {
     # PC/15 – Bài blog: CV minh họa
     'blog-hanh-trinh': ('PC/15-Bai-viet-blog.png', (1015, 215, 1493, 575)),
     'blog-ky-thuat': ('PC/15-Bai-viet-blog.png', (1015, 592, 1493, 920)),
+    # Điện thoại/01 – thẻ Mẫu CV
+    'm-card-toi-gian': ('Dien-thoai/01-Trang-chu.png', (46, 1279, 446, 1646)),
+    'm-card-sang-tao': ('Dien-thoai/01-Trang-chu.png', (469, 1279, 874, 1646)),
+    # Điện thoại/02 – chọn mẫu trong trình sửa
+    'm-pick-hanh-trinh': ('Dien-thoai/02-Chinh-sua-CV.png', (32, 1057, 330, 1446)),
+    'm-pick-toi-gian': ('Dien-thoai/02-Chinh-sua-CV.png', (354, 1055, 641, 1446)),
+    'm-pick-sang-tao': ('Dien-thoai/02-Chinh-sua-CV.png', (662, 1055, 965, 1446)),
     # PC/06 – Xem trước: Kiểu hiển thị
     'style-hanh-trinh': ('PC/06-Xem-truoc-va-tai-CV.png', (1042, 672, 1181, 858)),
     'style-hien-dai': ('PC/06-Xem-truoc-va-tai-CV.png', (1203, 671, 1338, 858)),
@@ -62,5 +69,18 @@ def build_forgot_scene():
     c.save(OUT / 'forgot-scene.webp', 'WEBP', quality=92, method=6)
 
 
+def build_mobile_book():
+    """Điện thoại/01 – cuốn sách mở ở đầu trang, khoét trong suốt phần chữ tiêu đề phía trên."""
+    from PIL import ImageDraw, ImageFilter
+
+    im = Image.open(REF / 'Dien-thoai/01-Trang-chu.png').convert('RGBA')
+    c = im.crop((0, 228, 941, 1064))
+    m = Image.new('L', c.size, 255)
+    ImageDraw.Draw(m).rectangle((70, 0, 520, 272 - 228), fill=0)
+    c.putalpha(m.filter(ImageFilter.GaussianBlur(6)))
+    c.save(OUT / 'm-book.webp', 'WEBP', quality=92, method=6)
+
+
 if __name__ == '__main__':
     build_forgot_scene()
+    build_mobile_book()

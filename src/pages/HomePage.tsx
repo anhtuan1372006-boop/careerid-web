@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ASSETS } from '@/assets';
+import { refImg } from '@/assets/ref';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
 import { TrustBadge } from '@/cv-templates/CvHelpers';
 import {
@@ -21,7 +22,6 @@ import {
   LeavesRightProp,
   LeavesTopLeft,
   MapFoldedProp,
-  RibbonSlogan,
   ToteBagProp,
 } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
@@ -31,7 +31,6 @@ import {
   HOME_BOOK_NGA_HO,
   HOME_CARDS_DATA,
   MINH_ANH_BASE,
-  NGA_HO_PREVIEW_DATA,
   NGOC_HAN_BASE,
 } from '@/content/sample-cvs';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -396,68 +395,56 @@ export const HomePage: React.FC = () => {
       <div className="relative block md:hidden pb-8">
         <HeroBand variant="tall" showRightLilac={false} className="h-[235px]" />
 
-        <div className="relative z-10 px-4 pt-3">
+        <div className="relative z-10 px-4 pt-[8px]">
           {/* Huge 2-line left-aligned H1 */}
-          <h1 className="pl-2 font-sans text-[42px] font-extrabold leading-[1.05] tracking-[-1.2px] text-ink-deep">
+          <h1 className="pl-[20px] font-sans text-[40px] font-extrabold italic leading-[1.05] tracking-[-1.2px] text-ink-deep">
             {t('home.heroTitleLine1')}
             <br />
             {t('home.heroTitleLine2')}
           </h1>
 
-          {/* Open Book Showcase with left leaves + draped ribbon */}
-          <div className="relative mt-6">
-            <img
-              src={ASSETS.mobileLeavesLeft}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-4 -top-8 z-20 w-[52px]"
-            />
-            <RibbonSlogan className="pointer-events-none absolute -left-3 -top-7 z-30 w-[162px] -rotate-2" />
-
-            {/* Book frame */}
-            <div className="relative mx-auto overflow-hidden rounded-[14px] border-[3px] border-[#DFD2C3] bg-[#EAE0D4] p-[4px] shadow-[0_14px_30px_rgba(70,45,20,0.18)]">
-              <div className="grid grid-cols-[minmax(0,1fr)_40px] overflow-hidden rounded-[10px] bg-white">
-                <div
-                  onClick={() => setMobileSlide((s) => (s + 1) % 3)}
-                  className="relative min-w-0 cursor-pointer overflow-hidden"
-                >
-                  <ScaledCvFrame
-                    templateId={BOOK_SPREADS[mobileSlide].templateId}
-                    colorTheme={BOOK_SPREADS[mobileSlide].colorTheme}
-                    language="vi"
-                    data={mobileSlide === 0 ? NGA_HO_PREVIEW_DATA : BOOK_SPREADS[mobileSlide].data}
-                    variant={mobileSlide === 0 ? 'mobile-book' : 'standard'}
-                    baseWidth={794}
-                    baseHeight={745}
-                  />
-                </div>
-                {/* Right open page peek */}
-                <div className="relative border-l border-[#D8CBB8] bg-[#F7EFE5] overflow-hidden">
-                  <img
-                    src={ASSETS.mobileRightPagePhoto}
-                    alt=""
-                    className="h-full w-full object-cover opacity-90"
-                  />
+          {/* Open Book Showcase (Dien-thoai/01): trang 1 dùng đúng hình cuốn sách mẫu, trang 2–3 là CV mẫu khác */}
+          <div className="relative -mx-4 -mt-[14px]">
+            {mobileSlide === 0 ? (
+              <button
+                type="button"
+                onClick={() => setMobileSlide(1)}
+                className="block w-full"
+                aria-label="Xem mẫu CV tiếp theo"
+              >
+                <img src={refImg('m-book')} alt="Mẫu CV Hành trình – Nga Ho" className="block w-full" />
+              </button>
+            ) : (
+              <div className="px-4 pt-[18px]">
+                <div className="relative mx-auto overflow-hidden rounded-[14px] border-[3px] border-[#DFD2C3] bg-[#EAE0D4] p-[4px] shadow-[0_14px_30px_rgba(70,45,20,0.18)]">
                   <div
-                    className="pointer-events-none absolute inset-y-0 left-0 w-3"
-                    style={{
-                      background:
-                        'linear-gradient(90deg, rgba(60,40,20,0.25), transparent)',
-                    }}
-                  />
+                    onClick={() => setMobileSlide((s) => (s + 1) % 3)}
+                    className="relative min-w-0 cursor-pointer overflow-hidden rounded-[10px] bg-white"
+                  >
+                    <ScaledCvFrame
+                      templateId={BOOK_SPREADS[mobileSlide].templateId}
+                      colorTheme={BOOK_SPREADS[mobileSlide].colorTheme}
+                      language="vi"
+                      data={BOOK_SPREADS[mobileSlide].data}
+                      variant="standard"
+                      baseWidth={794}
+                      baseHeight={745}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
-
+            )}
+          </div>
+          <div>
             {/* 3 Carousel dots (active green matching Dien-thoai/01) */}
-            <div className="mt-4 flex items-center justify-center gap-2.5">
+            <div className="mt-[6px] flex items-center justify-center gap-[7px]">
               {[0, 1, 2].map((i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => setMobileSlide(i)}
                   aria-label={`Mẫu xem trước ${i + 1}`}
-                  className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                  className={`h-[6px] w-[6px] rounded-full transition-colors ${
                     mobileSlide === i ? 'bg-leaf-mobile' : 'bg-[#D6CFC6]'
                   }`}
                 />
@@ -468,22 +455,22 @@ export const HomePage: React.FC = () => {
           {/* Full-width orange CTA button */}
           <Link
             to="/tao-cv"
-            className="btn-primary mt-4 flex h-[54px] w-full rounded-[14px] text-[20px] font-bold"
+            className="btn-primary mt-[10px] flex h-[32px] w-full gap-3 rounded-[10px] text-[15px] font-medium"
           >
-            <Pencil className="h-5 w-5" />
+            <Pencil className="h-[15px] w-[15px]" />
             <span>{t('home.createCvFree')}</span>
             <ArrowRight className="h-5 w-5" />
           </Link>
 
           {/* Mẫu CV horizontal carousel */}
-          <div className="mt-6">
+          <div className="mt-[14px]">
             <div className="flex items-center justify-between">
-              <h2 className="text-[28px] font-extrabold text-ink-deep">
+              <h2 className="text-[19px] font-bold text-ink-deep">
                 {t('home.templatesHeading')}
               </h2>
               <Link
                 to="/mau-cv"
-                className="inline-flex items-center gap-1 text-[16px] font-semibold text-brand-orange"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-orange"
               >
                 <span>{t('home.viewAll')}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -493,7 +480,7 @@ export const HomePage: React.FC = () => {
             <div className="relative mt-3">
               <div
                 ref={mobileCardsRef}
-                className="no-scrollbar flex gap-3 overflow-x-auto pb-2 pr-8 snap-x snap-mandatory"
+                className="no-scrollbar flex gap-[9px] overflow-x-auto pb-2 pr-8 snap-x snap-mandatory"
               >
                 {[
                   { id: 'toi-gian' as TemplateId, data: HOME_CARDS_DATA['toi-gian'], theme: 'lilac' as ColorTheme },
@@ -504,17 +491,21 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={c.id}
                     to={`/mau-cv/${c.id}`}
-                    className="w-[215px] shrink-0 snap-start overflow-hidden rounded-[14px] border border-paper-border bg-white shadow-card-sm"
+                    className="w-[166px] shrink-0 snap-start overflow-hidden rounded-[8px] border border-paper-border bg-white shadow-card-sm"
                   >
-                    <ScaledCvFrame
-                      templateId={c.id}
-                      colorTheme={c.theme}
-                      language="vi"
-                      data={c.data}
-                      variant="home-card"
-                      baseWidth={794}
-                      baseHeight={680}
-                    />
+                    {refImg(`m-card-${c.id}`) ? (
+                      <img src={refImg(`m-card-${c.id}`)} alt="" className="block w-full" />
+                    ) : (
+                      <ScaledCvFrame
+                        templateId={c.id}
+                        colorTheme={c.theme}
+                        language="vi"
+                        data={c.data}
+                        variant="home-card"
+                        baseWidth={794}
+                        baseHeight={728}
+                      />
+                    )}
                   </Link>
                 ))}
               </div>

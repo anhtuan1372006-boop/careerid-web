@@ -88,11 +88,11 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-paper-header/95 backdrop-blur-sm border-b border-paper-border/60">
-      <div className="relative mx-auto flex h-[56px] max-w-[1536px] items-center justify-between px-2.5 sm:px-6 lg:px-[44px] pc:pl-[64px] pc:pr-[46px]">
+      <div className="relative mx-auto flex h-[36px] md:h-[56px] max-w-[1536px] items-center justify-between px-3.5 sm:px-6 lg:px-[44px] pc:pl-[64px] pc:pr-[46px]">
         {/* Brand wordmark (PC/01: chữ Career mực + ID cam, không biểu tượng) */}
         <Link
           to="/"
-          className="relative z-10 inline-flex shrink-0 items-center gap-2 font-sans text-[19px] sm:text-[26px] lg:text-[32px] pc:text-[37px] font-extrabold leading-none tracking-[-0.03em] text-[#062E24]"
+          className="relative z-10 inline-flex shrink-0 items-center gap-2 font-sans text-[20px] sm:text-[26px] lg:text-[32px] pc:text-[37px] font-extrabold leading-none tracking-[-0.03em] text-[#062E24]"
           aria-label="CareerID Trang chủ"
         >
           <span>
@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
         {/* Center Navigation */}
         <nav
           aria-label="Điều hướng chính"
-          className="no-scrollbar mx-1.5 flex items-center gap-2.5 sm:gap-5 lg:gap-6 xl:absolute xl:left-1/2 xl:mx-0 xl:-translate-x-1/2 xl:gap-[52px] pc:left-[562px] pc:translate-x-0 pc:gap-[68px] overflow-x-auto lg:overflow-visible py-1"
+          className="no-scrollbar mx-1.5 flex items-center gap-[11px] sm:gap-5 lg:gap-6 xl:absolute xl:left-1/2 xl:mx-0 xl:-translate-x-1/2 xl:gap-[52px] pc:left-[562px] pc:translate-x-0 pc:gap-[68px] overflow-x-auto lg:overflow-visible py-1"
         >
           {navItems.map((item) => {
             const isActive = activeKey === item.key;
@@ -111,14 +111,14 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
               <Link
                 key={item.key}
                 to={item.to}
-                className={`relative shrink-0 whitespace-nowrap text-[12.5px] sm:text-[15px] lg:text-[17px] xl:text-[18px] pc:text-[17.6px] font-medium tracking-[-0.01em] transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap text-[11px] sm:text-[15px] lg:text-[17px] xl:text-[18px] pc:text-[17.6px] font-medium tracking-[-0.01em] transition-colors ${
                   isActive ? 'text-[#062E24]' : 'text-[#062E24] hover:text-brand-orange'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <span
-                    className="absolute -bottom-[9px] lg:-bottom-[12px] -left-1.5 -right-1.5 h-[3px] rounded-full bg-brand-orange"
+                    className="absolute -bottom-[5px] sm:-bottom-[9px] lg:-bottom-[12px] -left-1.5 -right-1.5 h-[2px] sm:h-[3px] rounded-full bg-brand-orange"
                     aria-hidden="true"
                   />
                 )}
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
                 <img
                   src={user.avatar || ASSETS.ngaHoAvatar}
                   alt={user.fullName}
-                  className="h-7 w-7 sm:h-8 sm:w-8 lg:h-9 lg:w-9 rounded-full object-cover ring-2 ring-paper-border"
+                  className="h-6 w-6 sm:h-8 sm:w-8 lg:h-9 lg:w-9 rounded-full object-cover ring-2 ring-paper-border"
                 />
                 <span className="hidden md:inline max-w-[130px] truncate text-[16px] lg:text-[17.5px] font-semibold text-ink">
                   {user.fullName}
@@ -270,7 +270,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
 
           <Link
             to="/tao-cv"
-            className="btn-primary h-[30px] sm:h-[38px] lg:h-[37px] px-3 sm:px-5 lg:w-[129px] rounded-[10px] text-[13px] sm:text-[15.5px] lg:text-[20px] font-semibold whitespace-nowrap"
+            className="btn-primary h-[22px] sm:h-[38px] lg:h-[37px] px-2.5 sm:px-5 lg:w-[129px] rounded-[6px] sm:rounded-[10px] text-[11.5px] sm:text-[15.5px] lg:text-[20px] font-semibold whitespace-nowrap"
           >
             {t('nav.createCv')}
           </Link>

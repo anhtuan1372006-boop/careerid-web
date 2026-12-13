@@ -30,10 +30,10 @@ import {
   ChevronUp,
   Download,
   Eye,
-  FolderKanban,
+  Folder,
   GraduationCap,
   GripVertical,
-  LayoutGrid,
+  PanelLeft,
   Layers,
   Pencil,
   Plus,
@@ -373,13 +373,13 @@ export const CvEditorPage: React.FC = () => {
   };
 
   const navItems: Array<{ key: EditorSection; label: string; icon: React.ReactNode }> = [
-    { key: 'personal', label: t('editor.sections.personal'), icon: <User className="h-5 w-5" /> },
-    { key: 'experience', label: t('editor.sections.experience'), icon: <Briefcase className="h-5 w-5" /> },
-    { key: 'education', label: t('editor.sections.education'), icon: <GraduationCap className="h-5 w-5" /> },
-    { key: 'skills', label: t('editor.sections.skills'), icon: <Layers className="h-5 w-5" /> },
-    { key: 'projects', label: t('editor.sections.projects'), icon: <FolderKanban className="h-5 w-5" /> },
-    { key: 'extras', label: 'Hoạt động & Khác', icon: <Award className="h-5 w-5" /> },
-    { key: 'template', label: t('editor.sections.template'), icon: <LayoutGrid className="h-5 w-5" /> },
+    { key: 'personal', label: t('editor.sections.personal'), icon: <User className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} /> },
+    { key: 'experience', label: t('editor.sections.experience'), icon: <Briefcase className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} /> },
+    { key: 'education', label: t('editor.sections.education'), icon: <GraduationCap className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} /> },
+    { key: 'skills', label: t('editor.sections.skills'), icon: <Layers className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} /> },
+    { key: 'projects', label: t('editor.sections.projects'), icon: <Folder className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} /> },
+    { key: 'extras', label: 'Hoạt động & Khác', icon: <Award className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} /> },
+    { key: 'template', label: t('editor.sections.template'), icon: <PanelLeft className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} /> },
   ];
 
   const qualityWarnings = checkCvQuality({
@@ -674,14 +674,14 @@ export const CvEditorPage: React.FC = () => {
                                 <label className="mb-1.5 block text-[15px] font-semibold text-ink">
                                   Mô tả công việc {!isMobile && <span className="text-brand-orange">*</span>}
                                 </label>
-                                <div className={`rounded-[12px] border-[1.5px] border-ink-inputBorder bg-paper-input ${isMobile ? 'p-2.5 space-y-1' : 'p-3 space-y-2'}`}>
+                                <div className={`rounded-[12px] border-[1.5px] border-ink-inputBorder bg-paper-input ${isMobile ? 'p-2.5 space-y-1' : 'p-3 space-y-2 pc:space-y-[1px] pc:px-[14px] pc:py-[10px]'}`}>
                                   {exp.bullets.map((b, bIdx) => (
-                                    <div key={bIdx} className="flex items-start gap-2">
+                                    <div key={bIdx} className="group/bul relative flex items-start gap-2">
                                       <span
                                         className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${bulletDotClass}`}
                                       />
                                       <textarea
-                                        rows={Math.max(1, Math.ceil(b.length / (isMobile ? 58 : 48)))}
+                                        rows={Math.max(1, Math.ceil(b.length / (isMobile ? 58 : 60)))}
                                         value={b}
                                         aria-label={`Mô tả dòng ${bIdx + 1}`}
                                         onChange={(e) => {
@@ -734,7 +734,7 @@ export const CvEditorPage: React.FC = () => {
                                           }
                                         }}
                                         placeholder="Nhập kết quả hoặc thành tựu (Enter để thêm dòng)..."
-                                        className={`w-full resize-none bg-transparent leading-[1.38] text-ink outline-none placeholder:text-ink-placeholder ${isMobile ? 'text-[13px]' : 'text-[15px]'}`}
+                                        className={`w-full resize-none bg-transparent leading-[1.38] text-ink outline-none placeholder:text-ink-placeholder ${isMobile ? 'text-[13px]' : 'text-[15px] pc:text-[14.3px] pc:leading-[1.27]'}`}
                                       />
                                       <button
                                         type="button"
@@ -742,7 +742,7 @@ export const CvEditorPage: React.FC = () => {
                                         onClick={() =>
                                           handleRequestAiBullet(exp.id, bIdx, b, exp.position)
                                         }
-                                        className="mt-0.5 shrink-0 rounded-lg border border-lilac-divider bg-[#F5EEFD] px-2 py-1 text-[11px] font-bold text-lilac-deep hover:bg-lilac-pill transition-colors inline-flex items-center gap-1"
+                                        className="mt-0.5 shrink-0 rounded-lg border border-lilac-divider bg-[#F5EEFD] px-2 py-1 text-[11px] font-bold text-lilac-deep hover:bg-lilac-pill transition-all inline-flex items-center gap-1 absolute right-0 top-0 z-10 shadow-sm opacity-0 group-hover/bul:opacity-100 group-focus-within/bul:opacity-100 focus:opacity-100"
                                       >
                                         <Sparkles className="h-3 w-3" />
                                         <span className="hidden sm:inline">AI gợi ý</span>
@@ -1878,9 +1878,9 @@ export const CvEditorPage: React.FC = () => {
 
       {/* ==================== DESKTOP / TABLET EDITOR (md+) ==================== */}
       <div className="relative hidden md:block min-h-[968px] pb-12">
-        <HeroBand variant="thin" />
+        <HeroBand variant="thin" className="h-[128px]" />
 
-        <div className="relative mx-auto max-w-[1536px] px-4 lg:px-[36px] pc:px-[44px]">
+        <div className="relative mx-auto max-w-[1536px] px-4 lg:px-[36px] pc:pl-[35px] pc:pr-[41px]">
           <LeavesTopLeft className="absolute left-0 top-0 z-10 w-[135px]" />
           <CameraProp
             variant={2}
@@ -1888,9 +1888,9 @@ export const CvEditorPage: React.FC = () => {
           />
 
           {/* Top Bar matching PC/05 */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-[16px] pl-6 lg:pl-[90px]">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-[16px] pc:pt-[30px] pl-6 lg:pl-[90px] pc:pl-[102px] pc:pr-[19px]">
             <div className="flex items-center gap-3.5">
-              <BookIcon size={44} />
+              <BookIcon size={50} />
               {editingTitle ? (
                 <input
                   type="text"
@@ -1906,15 +1906,15 @@ export const CvEditorPage: React.FC = () => {
                   type="button"
                   onClick={() => setEditingTitle(true)}
                   title="Bấm để đổi tên CV"
-                  className="group inline-flex items-center gap-2 text-left text-[32px] lg:text-[40px] font-extrabold leading-none tracking-tight text-ink-deep hover:text-brand-orange transition-colors"
+                  className="group inline-flex items-center gap-2 text-left text-[32px] lg:text-[36px] font-extrabold leading-none tracking-tight text-[#062E24] hover:text-brand-orange transition-colors"
                 >
                   <span>{cv.title}</span>
                   <Pencil className="h-5 w-5 opacity-0 group-hover:opacity-70 transition-opacity" />
                 </button>
               )}
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-active px-3.5 py-1 text-[15px] font-semibold text-ink-forest">
-                <Check className="h-4 w-4 stroke-[2.6]" />
+              <span className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-[#B9F2DF] px-3.5 py-1.5 text-[15px] font-semibold text-ink-forest">
+                <Check className="h-[18px] w-[18px] stroke-[3] text-[#0E7A4F]" />
                 <span>{saveState === 'saving' ? t('editor.saving') : t('editor.saved')}</span>
               </span>
             </div>
@@ -1922,7 +1922,7 @@ export const CvEditorPage: React.FC = () => {
             <div className="flex items-center gap-3">
               <Link
                 to={`/cv/${cv.id}/xem-truoc`}
-                className="btn-outline-ink h-[46px] rounded-[11px] bg-white/95 px-5 text-[18px] font-semibold"
+                className="btn-outline-ink h-[46px] rounded-[11px] bg-white/95 px-5 pc:w-[162px] text-[18px] font-medium"
               >
                 <Eye className="h-5 w-5" />
                 <span>{t('editor.preview')}</span>
@@ -1931,7 +1931,7 @@ export const CvEditorPage: React.FC = () => {
                 type="button"
                 disabled={exporting}
                 onClick={handleQuickDownload}
-                className="btn-primary h-[46px] min-w-[162px] rounded-[11px] px-5 text-[19px] font-bold"
+                className="btn-primary h-[46px] min-w-[162px] rounded-[11px] px-5 text-[20px] font-semibold"
               >
                 <Download className="h-5 w-5" />
                 <span>{exporting ? t('preview.exporting') : t('editor.downloadCv')}</span>
@@ -1940,7 +1940,7 @@ export const CvEditorPage: React.FC = () => {
           </div>
 
           {/* 3-Column Editor Workspace */}
-          <div className="relative z-10 mt-4 grid grid-cols-1 lg:grid-cols-[216px_552px_minmax(0,1fr)] gap-5 items-start">
+          <div className="relative z-10 mt-4 pc:mt-[22px] grid grid-cols-1 lg:grid-cols-[216px_552px_minmax(0,1fr)] pc:grid-cols-[193px_550px_minmax(0,1fr)] gap-5 pc:gap-x-[13px] items-start">
             {/* Column 1: Section Navigation Sidebar */}
             <nav
               aria-label="Các mục trong CV"
@@ -1953,7 +1953,7 @@ export const CvEditorPage: React.FC = () => {
                     key={item.key}
                     type="button"
                     onClick={() => setActiveSection(item.key)}
-                    className={`relative flex shrink-0 items-center gap-3.5 rounded-[12px] px-4 py-3 text-[17.5px] transition-all text-left ${
+                    className={`relative flex shrink-0 items-center gap-3.5 rounded-[12px] px-4 py-3 pc:h-[48px] pc:mb-[6px] text-[17.5px] transition-all text-left ${
                       active
                         ? 'bg-mint-active font-bold text-ink shadow-sm'
                         : 'font-medium text-ink/90 hover:bg-paper-deep/70'
@@ -1975,16 +1975,16 @@ export const CvEditorPage: React.FC = () => {
             </nav>
 
             {/* Column 2: Active Form Card + "Mẫu CV khác" */}
-            <div className="min-w-0 space-y-4">
-              <div className="career-card p-5">
-                <h1 className="text-[32px] pc:text-[36px] font-extrabold leading-tight text-ink-deep">
+            <div className="editor-compact min-w-0 space-y-4 pc:rounded-[18px] pc:border pc:border-paper-border pc:bg-paper-card/70 pc:px-[25px] pc:pt-[16px] pc:pb-[22px] pc:shadow-card-sm">
+              <div>
+                <h1 className="text-[32px] pc:text-[36px] font-extrabold leading-tight text-[#062E24]">
                   {sectionMeta[activeSection].title}
                 </h1>
-                <p className="mt-0.5 text-[15.5px] text-ink-body">
+                <p className="mt-0.5 text-[15.5px] pc:text-[14.5px] text-ink-body">
                   {sectionMeta[activeSection].subtitle}
                 </p>
 
-                <div className="mt-3.5">{renderSectionFields(activeSection, false)}</div>
+                <div className="mt-3.5 pc:mt-[16px] pc:rounded-[14px] pc:border pc:border-paper-border pc:bg-paper-card pc:px-[25px] pc:py-[16px]">{renderSectionFields(activeSection, false)}</div>
 
                 {activeSection === 'personal' && (
                   <div className="mt-4 flex justify-end">
@@ -2070,7 +2070,7 @@ export const CvEditorPage: React.FC = () => {
                           data={HOME_CARDS_DATA[tplId as 'hanh-trinh' | 'toi-gian' | 'sang-tao' | 'phan-tich']}
                           variant={tplId === 'hanh-trinh' ? 'standard' : 'home-card'}
                           baseWidth={794}
-                          baseHeight={940}
+                          baseHeight={1031}
                         />
                       </button>
                     );
@@ -2188,7 +2188,7 @@ export const CvEditorPage: React.FC = () => {
                     className="flex flex-1 items-center gap-3 text-left"
                   >
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C6F6E2] text-ink-deep">
-                      <Briefcase className="h-5 w-5" />
+                      <Briefcase className="h-5 w-5 pc:h-[25px] pc:w-[25px]" strokeWidth={1.7} />
                     </span>
                     <span className="text-[20px] font-extrabold text-ink-deep">Kinh nghiệm</span>
                   </button>

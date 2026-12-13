@@ -146,3 +146,22 @@
     box-shadow: none !important;
   }
 }
+
+/* Trình sửa CV (PC/05): ô nhập gọn đúng tỉ lệ ảnh mẫu */
+@media (min-width: 1536px) {
+  .editor-compact .career-input {
+    height: 34px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 15.5px;
+    border-radius: 7px;
+    border-width: 1px;
+  }
+  .editor-compact label.mb-1\.5 {
+    margin-bottom: 2px;
+    font-size: 14.5px;
+  }
+  .editor-compact .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 12px;
+  }
+}

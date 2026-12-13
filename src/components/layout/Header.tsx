@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
         {/* Center Navigation */}
         <nav
           aria-label="Điều hướng chính"
-          className="no-scrollbar mx-1.5 flex items-center gap-2.5 sm:gap-5 lg:gap-6 xl:absolute xl:left-1/2 xl:mx-0 xl:-translate-x-1/2 xl:gap-[52px] pc:left-[562px] pc:translate-x-0 pc:gap-[68px] overflow-x-auto py-1"
+          className="no-scrollbar mx-1.5 flex items-center gap-2.5 sm:gap-5 lg:gap-6 xl:absolute xl:left-1/2 xl:mx-0 xl:-translate-x-1/2 xl:gap-[52px] pc:left-[562px] pc:translate-x-0 pc:gap-[68px] overflow-x-auto lg:overflow-visible py-1"
         >
           {navItems.map((item) => {
             const isActive = activeKey === item.key;
@@ -111,14 +111,14 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
               <Link
                 key={item.key}
                 to={item.to}
-                className={`relative shrink-0 whitespace-nowrap text-[12.5px] sm:text-[15px] lg:text-[17px] xl:text-[18px] pc:text-[19.5px] font-medium tracking-[-0.01em] transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap text-[12.5px] sm:text-[15px] lg:text-[17px] xl:text-[18px] pc:text-[17.6px] font-medium tracking-[-0.01em] transition-colors ${
                   isActive ? 'text-[#062E24]' : 'text-[#062E24] hover:text-brand-orange'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <span
-                    className="absolute -bottom-[9px] lg:-bottom-[10px] -left-1.5 -right-1.5 h-[3px] rounded-full bg-brand-orange"
+                    className="absolute -bottom-[9px] lg:-bottom-[12px] -left-1.5 -right-1.5 h-[3px] rounded-full bg-brand-orange"
                     aria-hidden="true"
                   />
                 )}
@@ -262,7 +262,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
           ) : (
             <Link
               to="/dang-nhap"
-              className="hidden md:inline-block whitespace-nowrap text-[16.5px] lg:text-[18px] pc:text-[18.5px] font-medium text-[#062E24] hover:text-brand-orange transition-colors"
+              className="hidden md:inline-block whitespace-nowrap text-[16.5px] lg:text-[18px] pc:text-[16px] font-medium text-[#062E24] hover:text-brand-orange transition-colors"
             >
               {t('nav.login')}
             </Link>

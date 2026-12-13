@@ -209,115 +209,120 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
     );
   }
 
-  // 2. HOME BOOK LEFT PAGE (PC/01)
+  // 2. HOME BOOK LEFT PAGE (PC/01) — đo trực tiếp từ ảnh mẫu, khung gốc 538×428px
   if (variant === 'home-book') {
+    const exp = experiences[0];
+    const ed = education[0];
     return (
-      <div className="relative h-full w-full overflow-hidden bg-[#FDFBF7] px-9 py-7 text-[#1E2B2A] font-sans">
-        <div className="flex items-start gap-5">
-          {personal.avatar && (
-            <div className="relative shrink-0">
-              <div className="absolute -inset-1.5 rounded-[22px] bg-[#A6F3E3]/70 -rotate-2" />
-              <img
-                src={personal.avatar}
-                alt={personal.fullName}
-                className="relative h-[155px] w-[142px] rounded-[18px] object-cover"
-              />
+      <div
+        className="relative h-[428px] w-full overflow-hidden font-sans text-[#1F2A28]"
+        style={{ background: 'linear-gradient(90deg, #FAF6EE 0%, #FCF9F3 60%, #F6F0E5 100%)' }}
+      >
+        {personal.avatar && (
+          <img
+            src={personal.avatar}
+            alt={personal.fullName}
+            className="absolute left-[69px] top-[2px] h-[124px] w-[107px] rounded-[12px] object-cover"
+          />
+        )}
+        <h2 className="absolute left-[192px] top-[1px] text-[33.5px] font-extrabold leading-[1.1] tracking-[-0.5px] text-[#0B3B2E]">
+          {personal.fullName}
+        </h2>
+        <p className="absolute left-[193px] top-[41px] text-[14.4px] font-medium leading-[1.2] text-[#E5561A]">
+          {personal.jobTitle}
+        </p>
+        <svg
+          className="absolute left-[193px] top-[59px] h-[8px] w-[94px]"
+          viewBox="0 0 94 8"
+          aria-hidden="true"
+        >
+          <path d="M1 5.5 C30 2.5 60 2 93 3.5" stroke="#EB6A2A" strokeWidth="2" fill="none" strokeLinecap="round" />
+        </svg>
+        <div className="absolute left-[385px] top-[11px] space-y-[6.5px] text-[9.8px] leading-[14px] text-[#1F2A28]">
+          {personal.email && (
+            <div className="flex items-center gap-[7px]">
+              <Mail className="h-[12px] w-[12px] shrink-0" strokeWidth={1.8} />
+              <span>{personal.email}</span>
             </div>
           )}
-          <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h2 className="text-[36px] font-extrabold leading-none tracking-tight text-[#08362A]">
-                  {personal.fullName}
-                </h2>
-                <p className="mt-1.5 text-[18px] font-semibold text-[#EB530D]">
-                  {personal.jobTitle}
-                </p>
-              </div>
-              <div className="space-y-1 text-[13.5px] text-[#2F3B39]">
-                {personal.email && (
-                  <div className="flex items-center gap-1.5">
-                    <Mail className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{personal.email}</span>
-                  </div>
-                )}
-                {personal.website && (
-                  <div className="flex items-center gap-1.5">
-                    <Globe className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{personal.website}</span>
-                  </div>
-                )}
-                {personal.location && (
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{personal.location}</span>
-                  </div>
-                )}
-              </div>
+          {personal.website && (
+            <div className="flex items-center gap-[7px]">
+              <Globe className="h-[12px] w-[12px] shrink-0" strokeWidth={1.8} />
+              <span>{personal.website}</span>
             </div>
-            <div className="my-2.5 h-[2px] w-28 bg-[#EB530D]/70" />
-            <p className="text-[14px] leading-[1.45] text-[#2F3B39]">{personal.summary}</p>
-          </div>
+          )}
+          {personal.location && (
+            <div className="flex items-center gap-[7px]">
+              <MapPin className="h-[12px] w-[12px] shrink-0" strokeWidth={1.8} />
+              <span>{personal.location}</span>
+            </div>
+          )}
         </div>
+        {hasText(personal.summary) && (
+          <p className="absolute left-[196px] top-[79px] w-[312px] text-[10.4px] leading-[14.6px] text-[#1F2A28]">
+            {personal.summary}
+          </p>
+        )}
 
-        {/* Experience */}
-        <div className="mt-6">
-          <div className="flex items-center gap-3">
-            <h3 className="text-[20px] font-extrabold tracking-wide text-[#08362A]">
-              {labels.experience}
-            </h3>
-            <div className="h-[1.5px] flex-1 bg-[#5FD3B8]" />
-          </div>
-          {experiences.slice(0, 1).map((exp) => (
-            <div key={exp.id} className="mt-3 ml-2 border-l-2 border-[#EB530D]/35 pl-5">
-              <div className="relative text-[17px] font-bold text-[#0E2121]">
-                <span className="absolute -left-[26px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#EB530D]" />
+        {exp && (
+          <>
+            <div className="absolute left-[67px] top-[133px] flex w-[427px] items-center gap-[12px]">
+              <h3 className="shrink-0 text-[17.5px] font-extrabold leading-[22px] tracking-[0.1px] text-[#0B3B2E]">
+                {labels.experience}
+              </h3>
+              <div className="h-[1.5px] flex-1 bg-[#6FA89E]" />
+            </div>
+            <div className="absolute left-[80px] top-[158px] h-[128px] w-[1.5px] bg-[#E8A27C]" />
+            <span className="absolute left-[77px] top-[163px] h-[7px] w-[7px] rounded-full bg-[#E5561A]" />
+            <div className="absolute left-[108px] top-[157px] w-[400px]">
+              <div className="text-[13.6px] font-bold leading-[18px] text-[#14201E]">
                 {exp.company} · {exp.startYear}–{exp.current ? labels.present : exp.endYear}
               </div>
-              <div className="text-[14.5px] text-[#4E5A58]">{exp.position}</div>
-              <ul className="mt-2 space-y-1.5 text-[14px] leading-[1.42] text-[#2F3B39]">
-                {exp.bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB530D]" />
-                    <span>{b}</span>
+              <div className="text-[10.8px] leading-[15px] text-[#3E4A48]">{exp.position}</div>
+              <ul className="mt-[1px] w-[356px] space-y-[1px] text-[10.5px] tracking-[-0.12px] leading-[14.4px] text-[#1F2A28]">
+                {cleanBullets(exp.bullets).slice(0, 4).map((b, i) => (
+                  <li key={i} className="relative pl-[18px]">
+                    <span className="absolute left-[3px] top-[4.5px] h-[6px] w-[6px] rounded-full bg-[#E5561A]" />
+                    {b}
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
-        {/* Education */}
-        <div className="mt-6">
-          <div className="flex items-center gap-3">
-            <h3 className="text-[20px] font-extrabold tracking-wide text-[#08362A]">EDUCATION</h3>
-            <div className="h-[1.5px] flex-1 bg-[#5FD3B8]" />
-          </div>
-          {education.slice(0, 1).map((ed) => (
-            <div key={ed.id} className="mt-3 ml-2 border-l-2 border-[#EB530D]/35 pl-5 max-w-[72%]">
-              <div className="relative text-[17px] font-bold text-[#0E2121]">
-                <span className="absolute -left-[26px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#EB530D]" />
-                {ed.degree}
-              </div>
-              <div className="text-[14.5px] text-[#2F3B39]">
+        {ed && (
+          <>
+            <div className="absolute left-[66px] top-[295px] flex w-[428px] items-center gap-[12px]">
+              <h3 className="shrink-0 text-[17.5px] font-extrabold leading-[22px] tracking-[0.1px] text-[#0B3B2E]">
+                {/* Ảnh mẫu PC/01 ghi đúng chữ EDUCATION ở trang sách */}
+                EDUCATION
+              </h3>
+              <div className="h-[1.5px] flex-1 bg-[#6FA89E]" />
+            </div>
+            <div className="absolute left-[80px] top-[322px] h-[90px] w-[1.5px] bg-[#E8A27C]" />
+            <span className="absolute left-[77px] top-[326px] h-[7px] w-[7px] rounded-full bg-[#E5561A]" />
+            <div className="absolute left-[105px] top-[320px] w-[300px]">
+              <div className="text-[13.6px] font-bold leading-[18px] text-[#14201E]">{ed.degree}</div>
+              <div className="mt-[1px] text-[10.3px] leading-[15px] text-[#3E4A48]">
                 {ed.school} · {ed.startYear}–{ed.endYear}
               </div>
-              <ul className="mt-1.5 space-y-1 text-[13.5px] text-[#2F3B39]">
-                {ed.bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#EB530D]" />
-                    <span>{b}</span>
+              <ul className="mt-[4px] space-y-[0px] text-[10.1px] leading-[14px] text-[#1F2A28]">
+                {cleanBullets(ed.bullets).slice(0, 2).map((b, i) => (
+                  <li key={i} className="relative whitespace-nowrap pl-[17px]">
+                    <span className="absolute left-[3px] top-[4px] h-[6px] w-[6px] rounded-full bg-[#E5561A]" />
+                    {b}
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         <img
           src={ASSETS.lineArtBuilding}
           alt=""
-          className="pointer-events-none absolute bottom-3 right-4 w-[180px] opacity-85"
+          className="pointer-events-none absolute left-[360px] top-[311px] w-[172px] opacity-90"
         />
       </div>
     );

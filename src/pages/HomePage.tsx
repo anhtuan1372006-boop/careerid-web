@@ -201,16 +201,16 @@ export const HomePage: React.FC = () => {
           <LeavesRightProp className="hidden xl:block absolute right-0 top-[390px] z-20 w-[170px] pc:w-[205px]" />
 
           {/* Centered H1 */}
-          <div className="relative z-10 pt-[8px] text-center">
-            <h1 className="font-sans text-[50px] lg:text-[64px] pc:text-[72px] font-extrabold leading-[1.06] tracking-[-1.5px] text-ink-deep">
+          <div className="relative z-10 pt-[2px] text-center pc:pl-[10px]">
+            <h1 className="font-sans text-[50px] lg:text-[66px] pc:text-[76px] font-extrabold leading-[1.06] tracking-[-1.6px] text-[#062E24]">
               {t('home.heroTitle')}
             </h1>
           </div>
 
           {/* Open Book Spread + Right CTA button */}
-          <div className="relative z-10 mt-[10px] flex items-center justify-center lg:justify-start lg:pl-[128px] pc:pl-[138px]">
+          <div className="relative z-10 mt-[10px] pc:mt-[18px] flex items-center justify-center lg:justify-start lg:pl-[128px] pc:pl-[136px]">
             {/* Open Book Container */}
-            <div className="relative w-full max-w-[1060px]">
+            <div className="relative w-full max-w-[1068px] pc:w-[1068px] pc:shrink-0">
               {/* Orange hardcover outer bezel */}
               <div
                 className="relative rounded-[10px] p-[8px] shadow-[0_22px_45px_rgba(65,35,12,0.22)]"
@@ -219,9 +219,15 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 {/* Stacked paper pages effect */}
-                <div className="relative rounded-[5px] bg-[#EFE9E0] p-[4px] shadow-inner">
+                <div
+                  className="relative rounded-[5px] p-[5px] pt-[3px] shadow-inner"
+                  style={{
+                    background:
+                      'repeating-linear-gradient(0deg, #FBF7F0 0px, #FBF7F0 1px, #E3DACD 1px, #E3DACD 2px)',
+                  }}
+                >
                   <div
-                    className="relative grid grid-cols-2 overflow-hidden rounded-[4px] bg-[#FDFBF7]"
+                    className="relative grid h-[380px] lg:h-[400px] pc:h-[428px] grid-cols-[539fr_505fr] overflow-hidden rounded-[4px] bg-[#FDFBF7]"
                     style={{ perspective: '1600px' }}
                   >
                     {/* Left Page: Live React CV */}
@@ -248,8 +254,8 @@ export const HomePage: React.FC = () => {
                             language="vi"
                             data={currentSpread.data}
                             variant={currentSpread.templateId === 'hanh-trinh' ? 'home-book' : 'standard'}
-                            baseWidth={794}
-                            baseHeight={645}
+                            baseWidth={currentSpread.templateId === 'hanh-trinh' ? 538 : 794}
+                            baseHeight={currentSpread.templateId === 'hanh-trinh' ? 428 : 576}
                           />
                         </motion.div>
                       </AnimatePresence>
@@ -270,7 +276,8 @@ export const HomePage: React.FC = () => {
                       tabIndex={0}
                       onKeyDown={(e) => e.key === 'Enter' && nextSpread()}
                       title="Lật sang mẫu CV tiếp theo"
-                      className="relative min-w-0 cursor-pointer overflow-hidden bg-[#FDFBF7] p-3 pc:p-[14px]"
+                      className="relative min-w-0 cursor-pointer overflow-hidden p-3 pc:pl-[20px] pc:pr-[30px] pc:pt-[1px] pc:pb-[22px]"
+                      style={{ background: 'linear-gradient(90deg, #F3EDE2 0%, #FBF8F2 8%, #FCF9F3 100%)' }}
                     >
                       {/* Left spine shadow */}
                       <div
@@ -288,7 +295,7 @@ export const HomePage: React.FC = () => {
                           exit={prefersReducedMotion ? undefined : { rotateY: -28, opacity: 0.35 }}
                           transition={{ duration: 0.45, ease: 'easeInOut' }}
                           style={{ transformOrigin: 'left center' }}
-                          className="grid h-full grid-rows-[1.18fr_1fr] gap-2.5"
+                          className="grid h-full grid-rows-[220fr_182fr] gap-[5px]"
                         >
                           <div className="overflow-hidden rounded-[6px]">
                             <img
@@ -297,7 +304,7 @@ export const HomePage: React.FC = () => {
                               className="h-full w-full object-cover"
                             />
                           </div>
-                          <div className="grid grid-cols-[0.84fr_1fr] gap-2.5">
+                          <div className="grid grid-cols-[193fr_244fr] gap-[10px]">
                             <div className="overflow-hidden rounded-[6px]">
                               <img
                                 src={currentSpread.photos[1]}
@@ -333,7 +340,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Big Right Orange CTA Button matching PC/01 (x 1290..1500, y 285..348) */}
-            <div className="hidden lg:flex ml-6 pc:ml-[28px] -mt-[175px] shrink-0">
+            <div className="hidden lg:flex ml-6 -mt-[150px] shrink-0 pc:absolute pc:left-[1228px] pc:top-[127px] pc:m-0">
               <Link
                 to="/tao-cv"
                 className="btn-primary h-[64px] w-[186px] pc:w-[210px] rounded-[12px] text-[26px] pc:text-[30px] font-bold tracking-tight"
@@ -346,7 +353,7 @@ export const HomePage: React.FC = () => {
 
           {/* Mẫu CV Showcase Section */}
           <section className="relative z-10 mt-[14px] pb-4">
-            <div className="inline-block">
+            <div className="inline-block pc:ml-[16px]">
               <h2 className="text-[38px] pc:text-[44px] font-extrabold leading-tight tracking-tight text-ink-deep">
                 {t('home.templatesHeading')}
               </h2>
@@ -361,7 +368,7 @@ export const HomePage: React.FC = () => {
                   className="group flex flex-col items-center focus:outline-none"
                 >
                   <span
-                    className={`mb-3 inline-flex items-center justify-center rounded-full px-7 py-1 text-[18px] font-bold shadow-sm transition-transform group-hover:-translate-y-0.5 ${item.pillClass}`}
+                    className={`mb-[9px] inline-flex items-center justify-center rounded-full h-[30px] px-5 text-[17px] font-semibold shadow-sm transition-transform group-hover:-translate-y-0.5 ${item.pillClass}`}
                   >
                     {item.label}
                   </span>
@@ -373,8 +380,8 @@ export const HomePage: React.FC = () => {
                         language="vi"
                         data={HOME_CARDS_DATA[item.templateId]}
                         variant="home-card"
-                        baseWidth={794}
-                        baseHeight={595}
+                        baseWidth={680}
+                        baseHeight={520}
                       />
                     </div>
                   </div>

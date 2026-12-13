@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { Eye, EyeOff, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { ASSETS } from '@/assets';
+import { refImg } from '@/assets/ref';
 import { RibbonSlogan } from '@/components/decorations/Decorations';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { authService } from '@/services/auth';
@@ -171,9 +171,9 @@ export const ResetPasswordPage: React.FC = () => {
 
           <div className="hidden lg:block relative flex-1 overflow-visible">
             <img
-              src={ASSETS.forgotCollage}
+              src={refImg('forgot-scene')}
               alt=""
-              className="pointer-events-none absolute -left-[185px] top-0 h-[962px] w-[1146px] max-w-none object-contain"
+              className="pointer-events-none absolute -left-[210px] top-0 h-[968px] w-[1156px] max-w-none"
             />
           </div>
         </div>

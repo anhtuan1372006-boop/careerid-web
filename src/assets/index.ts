@@ -54,7 +54,6 @@ import cameraBottomLeft from './camera-bottom-left.png';
 
 import loginCollage from './login-collage.webp';
 import registerCollage from './register-collage.webp';
-import forgotCollage from './forgot-collage.png';
 
 import guideHero from './guide-hero.png';
 import guideCard1 from './guide-card-1.webp';
@@ -134,7 +133,6 @@ export const ASSETS = {
 
   loginCollage,
   registerCollage,
-  forgotCollage,
 
   guideHero,
   guideCard1,

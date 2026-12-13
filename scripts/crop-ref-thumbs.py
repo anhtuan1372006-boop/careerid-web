@@ -42,3 +42,19 @@ if __name__ == '__main__':
         im.save(OUT / f'{name}.webp', 'WEBP', quality=94, method=6)
         print(name, im.size)
 
+
+
+def build_forgot_scene():
+    """PC/10 – cảnh phong bì + CV bên phải, khoét trong suốt vùng biểu mẫu bên trái."""
+    from PIL import ImageDraw, ImageFilter
+
+    im = Image.open(REF / 'PC/10-Quen-mat-khau.png').convert('RGBA')
+    c = im.crop((380, 56, 1536, 1024))
+    m = Image.new('L', c.size, 255)
+    ImageDraw.Draw(m).rectangle((0, 0, 600 - 380, 765 - 56), fill=0)
+    c.putalpha(m.filter(ImageFilter.GaussianBlur(10)))
+    c.save(OUT / 'forgot-scene.webp', 'WEBP', quality=92, method=6)
+
+
+if __name__ == '__main__':
+    build_forgot_scene()

@@ -29,6 +29,9 @@ CROPS = {
     # PC/13 – Bài hướng dẫn: Mẫu CV áp dụng
     'guide-hanh-trinh': ('PC/13-Bai-huong-dan.png', (1090, 229, 1498, 530)),
     'guide-phan-tich': ('PC/13-Bai-huong-dan.png', (1092, 597, 1498, 903)),
+    # PC/15 – Bài blog: CV minh họa
+    'blog-hanh-trinh': ('PC/15-Bai-viet-blog.png', (1015, 215, 1493, 575)),
+    'blog-ky-thuat': ('PC/15-Bai-viet-blog.png', (1015, 592, 1493, 920)),
     # PC/06 – Xem trước: Kiểu hiển thị
     'style-hanh-trinh': ('PC/06-Xem-truoc-va-tai-CV.png', (1042, 672, 1181, 858)),
     'style-hien-dai': ('PC/06-Xem-truoc-va-tai-CV.png', (1203, 671, 1338, 858)),

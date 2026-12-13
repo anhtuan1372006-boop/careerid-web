@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BarChart3, Sparkles, Target, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import { refImg } from '@/assets/ref';
 import { LeavesTopLeft } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BrushUnderline } from '@/components/ui/BrushUnderline';
@@ -51,13 +52,13 @@ export const BlogPostPage: React.FC = () => {
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[130px]" />
 
           {/* Main 2-Column Article + Sticky CV Examples matching PC/15 */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_520px] gap-8 pt-[18px] items-start">
+          <div className="relative z-10 grid grid-cols-1 items-start gap-8 pt-[18px] lg:grid-cols-[1fr_520px] pc:grid-cols-[minmax(0,1fr)_520px] pc:gap-x-[60px] pc:pt-[42px]">
             {/* Left Article Column */}
-            <article className="min-w-0 lg:pl-[22px]">
+            <article className="relative z-20 min-w-0 lg:pl-[22px]">
               <div>
                 <Link
                   to="/blog"
-                  className="inline-flex items-center gap-2 text-[20px] font-bold text-brand-orange hover:underline"
+                  className="inline-flex items-center gap-2 pl-[44px] text-[19px] font-medium text-brand-orange hover:underline"
                 >
                   <ArrowLeft className="h-5 w-5" />
                   <span>{t('blog.backToBlog')}</span>
@@ -65,20 +66,20 @@ export const BlogPostPage: React.FC = () => {
               </div>
 
               <div className="mt-1.5 inline-block">
-                <h1 className="text-[36px] sm:text-[48px] pc:text-[56px] font-extrabold leading-[1.08] tracking-[-1px] text-ink-deep">
+                <h1 className="text-[36px] sm:text-[48px] pc:text-[54px] font-extrabold leading-[1.08] tracking-[-1.2px] text-ink-deep">
                   {post.title}
                 </h1>
                 <BrushUnderline color="orange" className="mt-1 w-[260px] sm:w-[440px]" />
               </div>
 
-              <p className="mt-2.5 text-[18.5px] leading-[1.48] text-ink-body">{post.intro}</p>
+              <p className="mt-[14px] text-[17px] leading-[1.38] text-ink-body">{post.intro}</p>
 
               {/* Hero photo */}
               <div className="mt-3.5 overflow-hidden rounded-[18px] shadow-card">
                 <img
                   src={post.heroImage}
                   alt={post.title}
-                  className="h-[220px] sm:h-[280px] w-full object-cover"
+                  className="h-[220px] w-full object-cover sm:h-[280px] pc:h-[308px]"
                 />
               </div>
 
@@ -90,7 +91,7 @@ export const BlogPostPage: React.FC = () => {
                     {post.highlightSectionTitle}
                   </h2>
                 </div>
-                <div className="mt-2.5 space-y-2.5 text-[18px] leading-[1.55] text-ink-body">
+                <div className="mt-[8px] space-y-2.5 text-[16.5px] leading-[1.4] text-ink-body">
                   {post.highlightParagraphs.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -98,12 +99,12 @@ export const BlogPostPage: React.FC = () => {
               </div>
 
               {/* 2 Tip Cards matching PC/15 ("Nêu vai trò của bạn" & "Cho thấy kết quả") */}
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="mt-[14px] grid grid-cols-1 gap-[10px] sm:grid-cols-2">
                 {post.tipCards.map((card, idx) => (
                   <div
                     key={card.title}
-                    className={`rounded-[18px] border border-paper-border p-5 shadow-card-sm ${
-                      idx === 0 ? 'bg-[#E9F8F2]' : 'bg-paper-card'
+                    className={`rounded-[12px] border border-paper-border px-[16px] py-[12px] shadow-card-sm ${
+                      idx === 0 ? 'bg-[#E3F6EF]' : 'bg-[#FDF1E4]'
                     }`}
                   >
                     <div className="flex items-start gap-3.5">
@@ -111,13 +112,13 @@ export const BlogPostPage: React.FC = () => {
                         <TipIcon icon={card.icon} />
                       </div>
                       <div>
-                        <h3 className="text-[21px] font-extrabold text-ink-deep">{card.title}</h3>
-                        <p className="mt-1 text-[16px] leading-snug text-ink-body">
+                        <h3 className="text-[23px] font-bold tracking-[-0.3px] text-ink-deep">{card.title}</h3>
+                        <p className="mt-1 text-[15px] leading-snug text-ink-body">
                           {card.description}
                         </p>
                       </div>
                     </div>
-                    <p className="mt-3.5 flex items-start gap-2 text-[15.5px] leading-snug text-ink">
+                    <p className="mt-3 flex items-start gap-2 text-[15px] leading-snug text-ink">
                       <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand-orange" />
                       <span>{card.example}</span>
                     </p>
@@ -167,16 +168,16 @@ export const BlogPostPage: React.FC = () => {
             </article>
 
             {/* Right Sticky Mint CV Showcase Sidebar matching PC/15 */}
-            <aside className="lg:sticky lg:top-[76px] rounded-[24px] border border-mint-line/35 bg-[#CBF5E8] p-5 sm:p-6 shadow-card-sm">
+            <aside className="lg:sticky lg:top-[76px] rounded-[20px] pc:-mt-[2px] border border-mint-line/35 bg-[#CBF5E8] p-5 sm:p-6 shadow-card-sm">
               <div className="flex items-center gap-3">
                 <span className="h-8 w-[6px] rounded-full bg-brand-orange" aria-hidden="true" />
                 <h2 className="text-[30px] font-extrabold text-ink-deep">{t('blog.sampleCvs')}</h2>
               </div>
-              <p className="mt-1.5 text-[17.5px] leading-snug text-ink-body">
+              <p className="mt-1.5 max-w-[360px] text-[17px] leading-snug text-ink-body">
                 {t('blog.sampleCvsDesc')}
               </p>
 
-              <div className="mt-4 space-y-4">
+              <div className="mt-[16px] space-y-[12px]">
                 {post.sampleTemplates.map((tplId, idx) => {
                   const data =
                     tplId === 'hanh-trinh'
@@ -188,17 +189,21 @@ export const BlogPostPage: React.FC = () => {
                     <Link
                       key={`${tplId}-${idx}`}
                       to={`/mau-cv/${tplId}`}
-                      className="block overflow-hidden rounded-[16px] border border-paper-border bg-white shadow-cv transition hover:-translate-y-1"
+                      className="block overflow-hidden rounded-[10px] bg-white shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)] transition hover:-translate-y-1"
                     >
-                      <ScaledCvFrame
-                        templateId={tplId}
-                        colorTheme="mint"
-                        language="vi"
-                        data={data}
-                        variant="blog-sample"
-                        baseWidth={794}
-                        baseHeight={585}
-                      />
+                      {refImg(`blog-${tplId}`) ? (
+                        <img src={refImg(`blog-${tplId}`)} alt="" className="block w-full" />
+                      ) : (
+                        <ScaledCvFrame
+                          templateId={tplId}
+                          colorTheme="mint"
+                          language="vi"
+                          data={data}
+                          variant="blog-sample"
+                          baseWidth={794}
+                          baseHeight={585}
+                        />
+                      )}
                     </Link>
                   );
                 })}
@@ -206,7 +211,7 @@ export const BlogPostPage: React.FC = () => {
 
               <Link
                 to="/mau-cv"
-                className="btn-primary mt-5 h-[52px] w-full rounded-[12px] text-[22px] font-bold"
+                className="btn-primary mt-[18px] h-[46px] w-full rounded-[9px] text-[23px] font-semibold"
               >
                 <span>{t('blog.viewTemplates')}</span>
                 <ArrowRight className="h-5 w-5" />

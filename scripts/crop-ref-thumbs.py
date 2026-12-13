@@ -76,8 +76,8 @@ def build_mobile_book():
     im = Image.open(REF / 'Dien-thoai/01-Trang-chu.png').convert('RGBA')
     c = im.crop((0, 228, 941, 1064))
     m = Image.new('L', c.size, 255)
-    ImageDraw.Draw(m).rectangle((70, 0, 520, 272 - 228), fill=0)
-    c.putalpha(m.filter(ImageFilter.GaussianBlur(6)))
+    ImageDraw.Draw(m).polygon([(70, 0), (520, 0), (520, 60), (380, 60), (380, 46), (70, 46)], fill=0)
+    c.putalpha(m.filter(ImageFilter.GaussianBlur(4)))
     c.save(OUT / 'm-book.webp', 'WEBP', quality=92, method=6)
 
 

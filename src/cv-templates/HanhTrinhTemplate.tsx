@@ -2,10 +2,8 @@ import React from 'react';
 import {
   BarChart3,
   BookOpen,
-  Briefcase,
   Camera,
   Globe,
-  GraduationCap,
   Languages,
   Mail,
   Map,
@@ -36,7 +34,6 @@ export type HanhTrinhVariant =
   | 'preview-sheet'
   | 'home-card'
   | 'draft-lilac'
-  | 'mobile-book'
   | 'blog-sample';
 
 interface Props {
@@ -604,116 +601,6 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
           alt=""
           className="pointer-events-none absolute left-[360px] top-[311px] w-[172px] opacity-90"
         />
-      </div>
-    );
-  }
-
-  // 3. MOBILE BOOK CV (Dien-thoai/01)
-  if (variant === 'mobile-book') {
-    return (
-      <div className="relative h-full w-full overflow-hidden bg-[#FEFCF8] px-7 py-6 text-[#1E2B2A] font-sans">
-        <div
-          className="pointer-events-none absolute right-0 top-0 h-[100px] w-[260px] rounded-bl-[120px] bg-[#C8F5DC]/70"
-          aria-hidden="true"
-        />
-        <div className="relative flex items-center gap-5">
-          {personal.avatar && (
-            <img
-              src={personal.avatar}
-              alt={personal.fullName}
-              className="h-[155px] w-[155px] shrink-0 rounded-[22px] object-cover shadow-sm ring-4 ring-[#C7FBEA]"
-            />
-          )}
-          <div className="min-w-0 flex-1">
-            <h2 className="text-[40px] font-extrabold leading-none text-[#065408]">
-              {personal.fullName}
-            </h2>
-            <p className="mt-1.5 text-[22px] font-bold leading-tight text-[#EB530D]">
-              {personal.jobTitle}
-            </p>
-            <div className="mt-2.5 space-y-1 text-[15px] text-[#2F3B39]">
-              {personal.email && (
-                <div className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-ink" />
-                  <span>{personal.email}</span>
-                </div>
-              )}
-              {personal.website && (
-                <div className="flex items-center gap-2">
-                  <Globe className="h-4 w-4 text-ink" />
-                  <span>{personal.website}</span>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-7 grid grid-cols-[1.15fr_0.85fr] gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#CBF5DC] px-4 py-1.5 text-[18px] font-bold text-[#08362A]">
-              <Briefcase className="h-4 w-4" />
-              <span>Kinh nghiệm làm việc</span>
-            </div>
-            {experiences.slice(0, 1).map((exp) => (
-              <div key={exp.id} className="mt-3.5 ml-2.5 border-l-2 border-[#7ED8A4] pl-4">
-                <div className="relative text-[17px] font-bold text-[#0E2121]">
-                  <span className="absolute -left-[22px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#1FA35B]" />
-                  {exp.company} · {exp.startYear} – {exp.current ? labels.present : exp.endYear}
-                </div>
-                <div className="text-[14.5px] text-[#4E5A58]">{exp.position}</div>
-                <ul className="mt-2 space-y-1.5 text-[14.5px] leading-snug text-[#2F3B39]">
-                  {exp.bullets.slice(0, 3).map((b, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1FA35B]" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#CBF5DC] px-4 py-1.5 text-[18px] font-bold text-[#08362A]">
-              <GraduationCap className="h-4 w-4" />
-              <span>Học vấn</span>
-            </div>
-            {education.slice(0, 1).map((ed) => (
-              <div key={ed.id} className="mt-3 ml-2.5 border-l-2 border-[#7ED8A4] pl-4">
-                <div className="relative text-[17px] font-bold text-[#0E2121]">
-                  <span className="absolute -left-[22px] top-[6px] h-2.5 w-2.5 rounded-full bg-[#1FA35B]" />
-                  {ed.degree}
-                </div>
-                <div className="text-[14.5px] text-[#2F3B39]">{ed.school}</div>
-                <div className="text-[14px] text-[#55605E]">
-                  {ed.startYear} – {ed.endYear}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#CBF5DC] px-4 py-1.5 text-[18px] font-bold text-[#08362A]">
-                <BarChart3 className="h-4 w-4 text-[#1FA35B]" />
-                <span>Kỹ năng</span>
-              </div>
-              <div className="mt-3 flex flex-col gap-2">
-                {skills.slice(0, 3).map((sk) => (
-                  <span
-                    key={sk.id}
-                    className="rounded-full border border-[#D4DFD8] bg-white px-4 py-1.5 text-[15px] font-medium text-[#0E2121]"
-                  >
-                    {sk.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <img
-              src={ASSETS.auxMobileNgaWriting}
-              alt=""
-              className="mt-4 h-[215px] w-full rounded-[16px] object-cover shadow-md"
-            />
-          </div>
-        </div>
       </div>
     );
   }

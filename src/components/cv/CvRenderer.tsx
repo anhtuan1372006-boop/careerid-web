@@ -31,7 +31,6 @@ export type CvRenderVariant =
   | 'detail-similar'
   | 'draft-lilac'
   | 'monochrome-minimal'
-  | 'mobile-book'
   | 'guide-sample'
   | 'blog-sample'
   | 'wide-banner';
@@ -116,7 +115,7 @@ export const CvRenderer: React.FC<CvRendererProps> = ({
           colorTheme={colorTheme}
           language={language}
           variant={
-            (['standard', 'preview-rich', 'home-book', 'detail-page', 'preview-sheet', 'home-card', 'draft-lilac', 'mobile-book', 'blog-sample'].includes(
+            (['standard', 'preview-rich', 'home-book', 'detail-page', 'preview-sheet', 'home-card', 'draft-lilac', 'blog-sample'].includes(
               variant,
             )
               ? variant

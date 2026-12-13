@@ -1,0 +1,30 @@
+"""Cắt ảnh minh họa tĩnh trực tiếp từ bộ ảnh mẫu (design-reference) để giao diện khớp y ảnh.
+Chạy: python3 scripts/crop-ref-thumbs.py
+"""
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+REF = ROOT / 'design-reference'
+OUT = ROOT / 'src' / 'assets' / 'ref'
+OUT.mkdir(parents=True, exist_ok=True)
+
+CROPS = {
+    # PC/02 – Thư viện mẫu CV
+    'lib-hanh-trinh': ('PC/02-Thu-vien-mau-CV.png', (40, 290, 402, 762)),
+    'lib-toi-gian': ('PC/02-Thu-vien-mau-CV.png', (416, 290, 778, 762)),
+    'lib-sang-tao': ('PC/02-Thu-vien-mau-CV.png', (791, 290, 1153, 762)),
+    'lib-phan-tich': ('PC/02-Thu-vien-mau-CV.png', (1168, 290, 1508, 762)),
+    'lib-nghien-cuu': ('PC/02-Thu-vien-mau-CV.png', (40, 846, 725, 1024)),
+    'lib-ky-thuat': ('PC/02-Thu-vien-mau-CV.png', (750, 846, 1462, 1024)),
+}
+
+if __name__ == '__main__':
+    import sys
+    only = set(sys.argv[1:])
+    for name, (src, box) in CROPS.items():
+        if only and name not in only:
+            continue
+        im = Image.open(REF / src).convert('RGB').crop(box)
+        im.save(OUT / f'{name}.webp', 'WEBP', quality=94, method=6)
+        print(name, im.size)

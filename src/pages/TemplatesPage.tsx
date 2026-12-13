@@ -6,6 +6,7 @@ import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
 import { CameraProp, LeavesTopLeft } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { PageMeta } from '@/components/ui/PageMeta';
+import { refImg } from '@/assets/ref';
 import { getDefaultDataForTemplate } from '@/content/sample-cvs';
 import { TEMPLATES_META } from '@/cv-templates/themes';
 import { filterTemplates, type FilterGroup } from '@/lib/templateFilter';
@@ -47,7 +48,7 @@ export const TemplatesPage: React.FC = () => {
       <div className="relative min-h-[968px] pb-12">
         <HeroBand variant="tall" />
 
-        <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[44px]">
+        <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[40px] pc:pl-[40px] pc:pr-[28px]">
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[235px]" />
           <CameraProp className="hidden lg:block absolute left-0 top-[102px] z-10 w-[132px] drop-shadow-md" />
 
@@ -67,7 +68,7 @@ export const TemplatesPage: React.FC = () => {
                   onChange={(e) => setFilter(e.target.value, group)}
                   placeholder={t('templates.searchPlaceholder')}
                   aria-label={t('templates.searchPlaceholder')}
-                  className="h-[42px] w-full rounded-full border border-paper-border/80 bg-white pl-12 pr-5 text-[17px] text-ink shadow-card-sm placeholder:text-ink-placeholder focus:border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
+                  className="h-[42px] w-full rounded-full border border-paper-border/80 bg-white pl-14 pr-5 text-[19px] text-ink shadow-card-sm placeholder:text-ink-placeholder focus:border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-orange/20"
                 />
               </div>
             </div>
@@ -76,7 +77,7 @@ export const TemplatesPage: React.FC = () => {
             <div
               role="tablist"
               aria-label="Nhóm mẫu CV"
-              className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-7"
+              className="mt-[24px] flex flex-wrap items-center justify-center gap-3 sm:gap-7"
             >
               {tabs.map((tab) => {
                 const active = group === tab.id;
@@ -117,35 +118,50 @@ export const TemplatesPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="relative z-10 mt-4 space-y-5">
+            <div className="relative z-10 mt-[30px] space-y-5">
               {/* Top 4-column grid matching PC/02 */}
               {topRow.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pc:gap-[20px]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[362fr_362fr_362fr_340fr] gap-5 lg:gap-x-[14px]">
                   {topRow.map((tpl) => (
                     <article
                       key={tpl.id}
                       className="group flex flex-col"
                     >
-                      <Link
-                        to={`/mau-cv/${tpl.slug}`}
-                        className="block overflow-hidden rounded-[12px] border border-paper-border bg-white shadow-cv transition-transform duration-200 group-hover:-translate-y-1.5"
-                      >
-                        <ScaledCvFrame
-                          templateId={tpl.id}
-                          colorTheme={tpl.defaultTheme}
-                          language="vi"
-                          data={getDefaultDataForTemplate(tpl.id)}
-                          variant="standard"
-                          baseWidth={794}
-                          baseHeight={1060}
-                        />
-                      </Link>
+                      {refImg(`lib-${tpl.id}`) ? (
+                        <Link
+                          to={`/mau-cv/${tpl.slug}`}
+                          aria-label={`Xem mẫu ${tpl.name}`}
+                          className="block transition-transform duration-200 group-hover:-translate-y-1.5"
+                        >
+                          <img
+                            src={refImg(`lib-${tpl.id}`)}
+                            alt={`Mẫu CV ${tpl.name}`}
+                            className="block h-auto w-full"
+                            draggable={false}
+                          />
+                        </Link>
+                      ) : (
+                        <Link
+                          to={`/mau-cv/${tpl.slug}`}
+                          className="block overflow-hidden rounded-[12px] border border-paper-border bg-white shadow-cv transition-transform duration-200 group-hover:-translate-y-1.5"
+                        >
+                          <ScaledCvFrame
+                            templateId={tpl.id}
+                            colorTheme={tpl.defaultTheme}
+                            language="vi"
+                            data={getDefaultDataForTemplate(tpl.id)}
+                            variant="standard"
+                            baseWidth={794}
+                            baseHeight={1060}
+                          />
+                        </Link>
+                      )}
                       <div className="mt-3 flex items-center justify-between gap-2 px-1">
                         <div className="min-w-0">
                           <h2 className="text-[22px] pc:text-[24px] font-extrabold leading-snug text-ink">
                             {tpl.name}
                           </h2>
-                          <p className="truncate text-[14.5px] text-ink-muted">
+                          <p className="truncate text-[13.5px] text-ink-muted">
                             {tpl.description}
                           </p>
                         </div>
@@ -163,23 +179,38 @@ export const TemplatesPage: React.FC = () => {
 
               {/* Bottom 2 wide horizontal cards (Thao Vu & Hoang Vo matching PC/02!) */}
               {bottomRow.length > 0 && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
+                <div className="grid grid-cols-1 lg:grid-cols-[685fr_712fr] pc:grid-cols-[685px_712px] gap-6 lg:gap-x-[25px] pt-1">
                   {bottomRow.map((tpl) => (
                     <article key={tpl.id} className="group flex flex-col">
-                      <Link
-                        to={`/mau-cv/${tpl.slug}`}
-                        className="block overflow-hidden rounded-[14px] border border-paper-border bg-white shadow-cv transition-transform duration-200 group-hover:-translate-y-1"
-                      >
-                        <ScaledCvFrame
-                          templateId={tpl.id}
-                          colorTheme={tpl.defaultTheme}
-                          language="vi"
-                          data={getDefaultDataForTemplate(tpl.id)}
-                          variant="wide-banner"
-                          baseWidth={794}
-                          baseHeight={235}
-                        />
-                      </Link>
+                      {refImg(`lib-${tpl.id}`) ? (
+                        <Link
+                          to={`/mau-cv/${tpl.slug}`}
+                          aria-label={`Xem mẫu ${tpl.name}`}
+                          className="block transition-transform duration-200 group-hover:-translate-y-1"
+                        >
+                          <img
+                            src={refImg(`lib-${tpl.id}`)}
+                            alt={`Mẫu CV ${tpl.name}`}
+                            className="block h-auto w-full"
+                            draggable={false}
+                          />
+                        </Link>
+                      ) : (
+                        <Link
+                          to={`/mau-cv/${tpl.slug}`}
+                          className="block overflow-hidden rounded-[14px] border border-paper-border bg-white shadow-cv transition-transform duration-200 group-hover:-translate-y-1"
+                        >
+                          <ScaledCvFrame
+                            templateId={tpl.id}
+                            colorTheme={tpl.defaultTheme}
+                            language="vi"
+                            data={getDefaultDataForTemplate(tpl.id)}
+                            variant="wide-banner"
+                            baseWidth={794}
+                            baseHeight={235}
+                          />
+                        </Link>
+                      )}
                       <div className="mt-3 flex items-center justify-between gap-3 px-1">
                         <div>
                           <h2 className="text-[22px] font-extrabold text-ink">{tpl.name}</h2>

@@ -32,6 +32,7 @@ export type HanhTrinhVariant =
   | 'standard'
   | 'preview-rich'
   | 'home-book'
+  | 'detail-page'
   | 'home-card'
   | 'draft-lilac'
   | 'mobile-book'
@@ -204,6 +205,135 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
               </div>
             ))}
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 1b. TRANG CHI TIẾT MẪU (PC/03) — đo trực tiếp từ ảnh mẫu, khung gốc 535×790px
+  if (variant === 'detail-page') {
+    const exp = experiences[0];
+    const ed = education[0];
+    const proj = projects[0];
+    const sk = skills.slice(0, 6);
+    return (
+      <div
+        className="relative h-[790px] w-full overflow-hidden font-sans text-[#1F2A28]"
+        style={{ background: '#FDFAF4' }}
+      >
+        <svg className="absolute inset-x-0 top-0 h-[40px] w-full" viewBox="0 0 535 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 H535 V36 C470 30 420 6 330 10 C250 14 190 22 120 14 C70 9 30 6 0 10 Z" fill={theme.waveBottom} opacity="0.75" />
+        </svg>
+        <svg className="absolute inset-x-0 bottom-0 h-[34px] w-full" viewBox="0 0 535 34" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 14 C90 30 200 4 320 12 C410 18 470 30 535 20 V34 H0 Z" fill={theme.waveBottom} opacity="0.8" />
+        </svg>
+
+        {personal.avatar && (
+          <img src={personal.avatar} alt={personal.fullName} className="absolute left-[17px] top-[30px] h-[127px] w-[118px] rounded-[14px] object-cover" />
+        )}
+        <h2 className="absolute left-[150px] top-[43px] text-[34px] font-extrabold leading-[1.1] tracking-[-0.3px]" style={{ color: theme.heading }}>
+          {personal.fullName}
+        </h2>
+        <p className="absolute left-[151px] top-[86px] text-[14.2px] font-medium leading-[1.2]" style={{ color: theme.roleColor }}>
+          {personal.jobTitle}
+        </p>
+        <div className="absolute left-[150px] top-[110px] h-[1.5px] w-[176px]" style={{ backgroundColor: theme.line }} />
+        <div className="absolute left-[363px] top-[56px] space-y-[8px] text-[11.4px] leading-[16px] text-[#1F2A28]">
+          {personal.email && (
+            <div className="flex items-center gap-[7px]"><Mail className="h-[14px] w-[14px] shrink-0" strokeWidth={1.8} /><span>{personal.email}</span></div>
+          )}
+          {personal.website && (
+            <div className="flex items-center gap-[7px]"><Globe className="h-[14px] w-[14px] shrink-0" strokeWidth={1.8} /><span>{personal.website}</span></div>
+          )}
+          {personal.location && (
+            <div className="flex items-center gap-[7px]"><MapPin className="h-[14px] w-[14px] shrink-0" strokeWidth={1.8} /><span>{personal.location}</span></div>
+          )}
+        </div>
+
+        {exp && (
+          <>
+            <div className="absolute left-[22px] top-[172px] flex w-[491px] items-center gap-[12px]">
+              <h3 className="shrink-0 text-[19px] font-extrabold leading-[22px]" style={{ color: theme.heading }}>{labels.experience}</h3>
+              <div className="h-[1.5px] flex-1" style={{ backgroundColor: theme.line }} />
+            </div>
+            <div className="absolute left-[41px] top-[200px] h-[176px] w-[2px]" style={{ backgroundColor: theme.dot, opacity: 0.85 }} />
+            <span className="absolute left-[38px] top-[207px] h-[8px] w-[8px] rounded-full" style={{ backgroundColor: theme.dot }} />
+            <div className="absolute left-[67px] top-[201px] w-[440px]">
+              <div className="text-[15px] font-bold leading-[20px] text-[#14201E]">
+                {exp.company} <span className="mx-[3px]">·</span> {exp.startYear}–{exp.current ? labels.present : exp.endYear}
+              </div>
+              <div className="text-[13.4px] leading-[18px] text-[#1F2A28]">{exp.position}</div>
+              <ul className="mt-[3px] w-[405px] space-y-[1px] text-[12.2px] tracking-[-0.1px] leading-[18.2px] text-[#1F2A28]">
+                {cleanBullets(exp.bullets).slice(0, 4).map((b, i) => (
+                  <li key={i} className="relative pl-[20px]">
+                    <span className="absolute left-[6px] top-[6px] h-[6.5px] w-[6.5px] rounded-full" style={{ backgroundColor: theme.dot }} />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        )}
+
+        {ed && (
+          <>
+            <div className="absolute left-[22px] top-[384px] flex w-[360px] items-center gap-[12px]">
+              <h3 className="shrink-0 text-[19px] font-extrabold leading-[22px]" style={{ color: theme.heading }}>{labels.education}</h3>
+              <div className="h-[1.5px] flex-1" style={{ backgroundColor: theme.line }} />
+            </div>
+            <div className="absolute left-[41px] top-[410px] h-[52px] w-[2px]" style={{ backgroundColor: theme.dot, opacity: 0.85 }} />
+            <span className="absolute left-[38px] top-[413px] h-[8px] w-[8px] rounded-full" style={{ backgroundColor: theme.dot }} />
+            <div className="absolute left-[67px] top-[410px] w-[320px]">
+              <div className="text-[15.5px] font-bold leading-[20px] text-[#14201E]">{ed.degree}</div>
+              <div className="text-[12.6px] leading-[20px] text-[#1F2A28]">
+                {ed.school} <span className="mx-[3px]">·</span> {ed.startYear}–{ed.endYear}
+              </div>
+            </div>
+          </>
+        )}
+        <img src={ASSETS.lineArtBuilding} alt="" className="pointer-events-none absolute left-[365px] top-[362px] w-[162px] opacity-90" />
+
+        {sk.length > 0 && (
+          <>
+            <div className="absolute left-[22px] top-[480px] flex w-[262px] items-center gap-[10px]">
+              <h3 className="shrink-0 text-[19px] font-extrabold leading-[22px]" style={{ color: theme.heading }}>{labels.skills}</h3>
+              <div className="h-[1.5px] flex-1" style={{ backgroundColor: theme.line }} />
+            </div>
+            <div className="absolute left-[17px] top-[510px] grid w-[266px] grid-cols-[123px_132px] gap-x-[10px] gap-y-[7px]">
+              {sk.map((s) => (
+                <div
+                  key={s.id}
+                  className="flex h-[23px] items-center gap-[6px] overflow-hidden whitespace-nowrap rounded-[12px] border px-[7px] text-[9.4px] font-medium tracking-[-0.1px] text-[#1F2A28]"
+                  style={{ borderColor: theme.chipBorder, backgroundColor: '#FFFFFF' }}
+                >
+                  <SkillIcon name={s.icon} />
+                  <span className="truncate">{s.name}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        <div className="absolute left-[290px] top-[484px] h-[112px] w-px bg-[#E3E0D8]" />
+        {proj && (
+          <>
+            <div className="absolute left-[298px] top-[480px] flex w-[217px] items-center gap-[10px]">
+              <h3 className="shrink-0 text-[19px] font-extrabold leading-[22px]" style={{ color: theme.heading }}>{labels.projects}</h3>
+              <div className="h-[1.5px] flex-1" style={{ backgroundColor: theme.line }} />
+            </div>
+            {proj.image && (
+              <img src={proj.image} alt={proj.name} className="absolute left-[300px] top-[510px] h-[88px] w-[95px] rounded-[8px] object-cover" />
+            )}
+            <div className="absolute left-[408px] top-[512px] w-[122px]">
+              <div className="text-[11.8px] font-bold leading-[16px] text-[#14201E]">{proj.name}</div>
+              <p className="mt-[3px] text-[10.6px] leading-[16.4px] text-[#1F2A28]">{proj.description}</p>
+            </div>
+          </>
+        )}
+
+        <div className="absolute left-[10px] top-[615px] grid w-[520px] grid-cols-[240px_273px] gap-[7px]">
+          {[gallery?.[0], gallery?.[1]].map((src, i) =>
+            src ? <img key={i} src={src} alt="" className="h-[150px] w-full rounded-[6px] object-cover" /> : <div key={i} />,
+          )}
         </div>
       </div>
     );

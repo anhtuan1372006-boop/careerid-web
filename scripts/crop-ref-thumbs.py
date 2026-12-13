@@ -17,6 +17,10 @@ CROPS = {
     'lib-phan-tich': ('PC/02-Thu-vien-mau-CV.png', (1168, 290, 1508, 762)),
     'lib-nghien-cuu': ('PC/02-Thu-vien-mau-CV.png', (40, 846, 725, 1024)),
     'lib-ky-thuat': ('PC/02-Thu-vien-mau-CV.png', (750, 846, 1462, 1024)),
+    # PC/03 – Mẫu cùng phong cách
+    'similar-toi-gian': ('PC/03-Chi-tiet-mau-Hanh-trinh.png', (678, 590, 944, 990)),
+    'similar-sang-tao': ('PC/03-Chi-tiet-mau-Hanh-trinh.png', (950, 590, 1216, 990)),
+    'similar-phan-tich': ('PC/03-Chi-tiet-mau-Hanh-trinh.png', (1222, 590, 1508, 990)),
 }
 
 if __name__ == '__main__':

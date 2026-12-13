@@ -7,7 +7,6 @@ import citywalkMap from './citywalk-map.webp';
 import cvGallery1 from './cv-gallery-1.webp';
 import cvGallery2 from './cv-gallery-2.webp';
 import projectCitywalk from './project-citywalk.webp';
-import projectCitywalkMap from './project-citywalk-map.webp';
 import projectCholonMarket from './project-cholon-market.webp';
 import projectSaigonRiver from './project-saigon-river.webp';
 import cholonBw from './cholon-bw.webp';
@@ -35,7 +34,6 @@ import auxChairSmall from './aux-chair-small.webp';
 import auxChairLineart from './aux-chair-lineart.png';
 import auxDashboardChart from './aux-dashboard-chart.webp';
 import auxMobileNgaWriting from './aux-mobile-nga-writing.webp';
-import auxMobileCholonArt from './aux-mobile-cholon-art.png';
 
 import leavesTopLeft from './leaves-top-left.png';
 import camera from './camera.png';
@@ -54,7 +52,6 @@ import cameraBottomLeft from './camera-bottom-left.png';
 
 import loginCollage from './login-collage.webp';
 import registerCollage from './register-collage.webp';
-import forgotCollage from './forgot-collage.png';
 
 import guideHero from './guide-hero.png';
 import guideCard1 from './guide-card-1.webp';
@@ -74,8 +71,6 @@ import blogCard3 from './blog-card-3.webp';
 import blogPostHero from './blog-post-hero.webp';
 import blogPostMap from './blog-post-map.webp';
 import blogPostCv from './blog-post-cv.webp';
-import mobileRightPagePhoto from './mobile-right-page-photo.webp';
-import mobileLeavesLeft from './mobile-leaves-left.png';
 
 export const ASSETS = {
   ngaHoAvatar,
@@ -87,7 +82,6 @@ export const ASSETS = {
   cvGallery1,
   cvGallery2,
   projectCitywalk,
-  projectCitywalkMap,
   projectCholonMarket,
   projectSaigonRiver,
   cholonBw,
@@ -115,7 +109,6 @@ export const ASSETS = {
   auxChairLineart,
   auxDashboardChart,
   auxMobileNgaWriting,
-  auxMobileCholonArt,
 
   leavesTopLeft,
   camera,
@@ -134,7 +127,6 @@ export const ASSETS = {
 
   loginCollage,
   registerCollage,
-  forgotCollage,
 
   guideHero,
   guideCard1,
@@ -154,6 +146,4 @@ export const ASSETS = {
   blogPostHero,
   blogPostMap,
   blogPostCv,
-  mobileRightPagePhoto,
-  mobileLeavesLeft,
 } as const;

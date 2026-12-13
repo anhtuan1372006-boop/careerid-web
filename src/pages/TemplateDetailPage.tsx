@@ -1,12 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, Home, ZoomIn, X } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Home, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import {
+  CameraProp,
+  LeavesTopLeft,
+  MapFoldedProp,
+  PolaroidPostcardProp,
+} from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BookIcon } from '@/components/ui/BookIcon';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getDefaultDataForTemplate, SIMILAR_CARDS_DATA } from '@/content/sample-cvs';
+import { refImg } from '@/assets/ref';
 import { COLOR_THEMES, STUDIO_THEME_IDS, TEMPLATES_META } from '@/cv-templates/themes';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
@@ -22,15 +29,18 @@ export const TemplateDetailPage: React.FC = () => {
   const user = useAuthStore((s) => s.user);
   const createCv = useCvStore((s) => s.createCv);
 
+  const meta = useMemo(() => TEMPLATES_META.find((m) => m.slug === slug), [slug]);
   const [search] = useSearchParams();
   const style = search.get('kieu');
-  const displayStyle = style === 'doanh-nghiep' || style === 'sang-tao' || style === 'quoc-te' ? style : undefined;
+  const displayStyle =
+    style === 'doanh-nghiep' || style === 'sang-tao' || style === 'quoc-te' ? style : undefined;
   const preview = React.useRef<HTMLDialogElement>(null);
-  const meta = useMemo(() => TEMPLATES_META.find((m) => m.slug === slug), [slug]);
-  const initialColor = displayStyle ? ({ 'doanh-nghiep': 'emerald', 'sang-tao': 'terracotta', 'quoc-te': 'navy' } as const)[displayStyle] : meta?.defaultTheme || 'mint';
+  const initialColor: ColorTheme = displayStyle
+    ? ({ 'doanh-nghiep': 'emerald', 'sang-tao': 'terracotta', 'quoc-te': 'navy' } as const)[displayStyle]
+    : meta?.defaultTheme || 'mint';
   const [selectedColor, setSelectedColor] = useState<ColorTheme>(initialColor);
 
-  // Keep default theme synced if route slug changes
+  // Keep default theme synced if route slug or ?kieu= changes
   React.useEffect(() => {
     setSelectedColor(initialColor);
   }, [meta, initialColor]);
@@ -61,15 +71,19 @@ export const TemplateDetailPage: React.FC = () => {
         description={`${meta.detailSubtitle} Dùng ngay mẫu CV ${meta.name} trên CareerID.`}
       />
 
-      <div className="relative min-h-[70vh] pb-12">
-        <HeroBand variant="thin" />
+      <div className="relative min-h-[968px] pb-12">
+        <HeroBand variant="thin" className="h-[34px]" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-8 lg:px-[56px] pc:px-[62px]">
+          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[145px]" />
+          <PolaroidPostcardProp className="hidden xl:block absolute right-[20px] top-[90px] z-10 w-[335px] drop-shadow-md" />
+          <CameraProp className="hidden xl:block absolute left-0 bottom-[26px] pc:bottom-auto pc:top-[772px] z-20 w-[135px] pc:w-[112px] drop-shadow-lg" />
+          <MapFoldedProp className="hidden xl:block absolute left-0 bottom-0 pc:bottom-auto pc:top-[866px] z-10 w-[155px] pc:w-[200px]" />
 
           {/* Breadcrumb matching PC/03 */}
           <nav
             aria-label="Breadcrumb"
-            className="relative z-10 flex items-center gap-2 pt-[18px] flex-wrap text-[16px] text-ink-body"
+            className="relative z-10 flex items-center gap-2 pt-[18px] pc:pt-[41px] pl-2 sm:pl-[44px] text-[17px] text-[#1F2A28]"
           >
             <Link to="/" className="hover:text-brand-orange" aria-label="Trang chủ">
               <Home className="h-[18px] w-[18px]" />
@@ -79,55 +93,84 @@ export const TemplateDetailPage: React.FC = () => {
               {t('nav.templates')}
             </Link>
             <span className="text-ink-muted">/</span>
-            <span className="font-bold text-ink">{meta.name}</span>
+            <span className="font-medium text-[#1F2A28]">{meta.name}</span>
           </nav>
 
           {/* 2-Column Hero Detail Layout */}
-          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 pc:gap-[46px] items-start">
+          <div className="relative z-10 mt-5 pc:mt-[20px] grid grid-cols-1 lg:grid-cols-[minmax(0,588px)_1fr] pc:grid-cols-[588px_minmax(0,1fr)] gap-8 pc:gap-[45px] items-start">
             {/* Left: Large Live CV inside Orange Hardcover Notebook Frame */}
             <div className="relative">
               <div
-                className="rounded-[18px] p-[8px] pl-[16px] pt-[12px] shadow-[0_22px_48px_rgba(70,35,10,0.24)]"
+                className="relative rounded-[12px] pb-[3px] pl-[12px] pr-[6px] pt-[6px] shadow-[0_22px_48px_rgba(70,35,10,0.24)]"
                 style={{
                   background: 'linear-gradient(155deg, #F06D22 0%, #DF5512 52%, #C0410A 100%)',
                 }}
               >
-                <div className="overflow-hidden rounded-[12px] border border-[#E5DDD4] bg-white shadow-inner">
+                {/* Mép giấy xếp chồng của cuốn sổ (PC/03) */}
+                <div
+                  className="rounded-[6px] pb-[0px] pl-[33px] pr-[2px] pt-[14px]"
+                  style={{
+                    background:
+                      'repeating-linear-gradient(90deg, #FBF7F0 0px, #FBF7F0 2px, #E6DDCF 2px, #E6DDCF 3px)',
+                  }}
+                >
+                <button
+                  type="button"
+                  onClick={() => preview.current?.showModal()}
+                  aria-label="Phóng to CV"
+                  title="Bấm để phóng to CV"
+                  className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] bg-white text-left shadow-[0_2px_6px_rgba(60,40,20,0.12)]"
+                >
                   <ScaledCvFrame
-                    displayStyle={displayStyle} templateId={meta.id}
+                    displayStyle={displayStyle}
+                    templateId={meta.id}
                     colorTheme={selectedColor}
                     language="vi"
                     data={sampleData}
-                    variant="standard"
-                    baseWidth={794}
-                    baseHeight={1123}
+                    variant={meta.id === 'hanh-trinh' && !displayStyle ? 'detail-page' : 'standard'}
+                    baseWidth={meta.id === 'hanh-trinh' && !displayStyle ? 535 : 794}
+                    baseHeight={meta.id === 'hanh-trinh' && !displayStyle ? 790 : 1098}
                   />
+                </button>
                 </div>
               </div>
-              <button type="button" className="btn-outline-ink mx-auto mt-5 flex min-h-[46px] bg-white px-5" onClick={() => preview.current?.showModal()}>
-                <ZoomIn size={19}/> Phóng to CV
-              </button>
-              <dialog ref={preview} aria-label="Xem CV cỡ lớn" className="m-auto w-[840px] max-w-[96vw] overflow-hidden rounded-2xl bg-paper shadow-xl backdrop:bg-black/60">
+              <dialog
+                ref={preview}
+                aria-label="Xem CV cỡ lớn"
+                className="m-auto w-[840px] max-w-[96vw] overflow-hidden rounded-2xl bg-paper shadow-xl backdrop:bg-black/60"
+              >
                 <div className="flex items-center justify-between p-3 pl-5 font-bold text-ink">
-                  {meta.name}
-                  <button type="button" className="flex items-center gap-2 rounded-lg bg-white p-3" onClick={() => preview.current?.close()}>
-                    Đóng <X size={19}/>
+                  Mẫu CV {meta.name}
+                  <button
+                    type="button"
+                    className="flex items-center gap-2 rounded-lg bg-white p-3"
+                    onClick={() => preview.current?.close()}
+                  >
+                    Đóng <X size={19} />
                   </button>
                 </div>
                 <div className="max-h-[75dvh] overflow-auto overscroll-contain" tabIndex={0}>
                   <div className="mx-auto w-[794px]">
-                    <ScaledCvFrame displayStyle={displayStyle} templateId={meta.id} colorTheme={selectedColor} language="vi" data={sampleData} variant="standard" explicitWidth={794}/>
+                    <ScaledCvFrame
+                      displayStyle={displayStyle}
+                      templateId={meta.id}
+                      colorTheme={selectedColor}
+                      language="vi"
+                      data={sampleData}
+                      variant="standard"
+                      explicitWidth={794}
+                    />
                   </div>
                 </div>
               </dialog>
             </div>
 
             {/* Right: Metadata, Color Swatches, CTA, and Similar Templates */}
-            <div className="flex flex-col pt-1">
-              <div className="max-w-[540px]">
+            <div className="flex flex-col pt-1 pc:-mt-[22px]">
+              <div className="max-w-[540px] pc:pl-[17px]">
                 <div className="flex items-center gap-3.5">
                   <BookIcon size={46} />
-                  <h1 className="text-[27px] sm:text-[38px] pc:text-[44px] font-extrabold leading-tight tracking-tight text-ink-deep">
+                  <h1 className="text-[34px] sm:text-[42px] pc:text-[48px] font-extrabold leading-tight tracking-tight text-ink-deep">
                     Mẫu CV {meta.name}
                   </h1>
                 </div>
@@ -138,12 +181,13 @@ export const TemplateDetailPage: React.FC = () => {
                 {/* Color Picker Swatches matching PC/03 */}
                 <div className="mt-7">
                   <h2 className="text-[22px] font-bold text-ink">{t('templates.chooseColor')}</h2>
-                  <div className="mt-3.5 grid grid-cols-3 gap-2 sm:gap-4">
+                  <div className="mt-3.5 flex flex-wrap items-center gap-4">
                     {(displayStyle ? STUDIO_THEME_IDS : THEME_OPTIONS).map((themeKey) => {
                       const pal = COLOR_THEMES[themeKey];
                       const active = selectedColor === themeKey;
-                      const label = displayStyle ? pal.label :
-                        themeKey === 'mint'
+                      const label = displayStyle
+                        ? pal.label
+                        : themeKey === 'mint'
                           ? t('templates.colorMint')
                           : themeKey === 'lilac'
                             ? t('templates.colorLilac')
@@ -152,9 +196,8 @@ export const TemplateDetailPage: React.FC = () => {
                         <button
                           key={themeKey}
                           type="button"
-                          aria-pressed={active}
-                        onClick={() => setSelectedColor(themeKey)}
-                          className={`relative flex min-w-0 flex-col items-center rounded-[16px] border-2 bg-paper-card p-1.5 pb-2.5 transition-all ${
+                          onClick={() => setSelectedColor(themeKey)}
+                          className={`relative flex w-[124px] pc:w-[117px] flex-col items-center rounded-[16px] border-2 bg-paper-card p-1.5 pb-2.5 transition-all ${
                             active
                               ? 'border-brand-border shadow-card-sm'
                               : 'border-paper-border hover:border-ink-inputBorder'
@@ -182,7 +225,7 @@ export const TemplateDetailPage: React.FC = () => {
                               />
                             </svg>
                           </div>
-                          <span className="mt-2 text-[13px] sm:text-[15.5px] font-semibold text-ink">{label}</span>
+                          <span className="mt-2 text-[15.5px] font-semibold text-ink">{label}</span>
                         </button>
                       );
                     })}
@@ -194,7 +237,7 @@ export const TemplateDetailPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleUseTemplate}
-                    className="btn-primary h-[52px] w-full sm:w-auto sm:min-w-[260px] rounded-[12px] px-7 text-[21px] font-bold"
+                    className="btn-primary h-[52px] min-w-[260px] rounded-[12px] px-7 text-[21px] font-bold"
                   >
                     <span>{t('templates.useTemplate')}</span>
                     <ArrowRight className="h-5 w-5" />
@@ -210,12 +253,25 @@ export const TemplateDetailPage: React.FC = () => {
                 <h2 className="text-[28px] pc:text-[31px] font-extrabold text-ink-deep">
                   {t('templates.similarStyle')}
                 </h2>
-                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-[266fr_266fr_286fr] gap-4 sm:gap-x-[6px] pc:-ml-[15px] pc:w-[842px]">
                   {similarTemplates.map((sim) => {
                     const simData =
                       sim.id === 'toi-gian' || sim.id === 'sang-tao' || sim.id === 'phan-tich'
                         ? SIMILAR_CARDS_DATA[sim.id as 'toi-gian' | 'sang-tao' | 'phan-tich']
                         : getDefaultDataForTemplate(sim.id as TemplateId);
+                    const simImg = refImg(`similar-${sim.id}`);
+                    if (simImg) {
+                      return (
+                        <Link
+                          key={sim.id}
+                          to={`/mau-cv/${sim.slug}`}
+                          className="group block transition-transform duration-200 hover:-translate-y-1.5"
+                          title={`Xem mẫu CV ${sim.name}`}
+                        >
+                          <img src={simImg} alt={`Mẫu CV ${sim.name}`} className="block h-auto w-full" draggable={false} />
+                        </Link>
+                      );
+                    }
                     return (
                       <Link
                         key={sim.id}
@@ -234,9 +290,8 @@ export const TemplateDetailPage: React.FC = () => {
                               : 'standard'
                           }
                           baseWidth={794}
-                          baseHeight={1123}
+                          baseHeight={935}
                         />
-                        <span className="block p-2 text-center font-semibold text-ink">{sim.name}</span>
                       </Link>
                     );
                   })}

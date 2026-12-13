@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Briefcase, FileText, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { LeavesTopLeft } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BrushUnderline } from '@/components/ui/BrushUnderline';
 import { PageMeta } from '@/components/ui/PageMeta';
@@ -33,9 +34,9 @@ export const BlogPage: React.FC = () => {
 
   const chips: Array<{ id: CategoryFilter; label: string; icon?: React.ReactNode }> = [
     { id: 'tat-ca', label: t('blog.all') },
-    { id: 'viet-cv', label: t('blog.writeCv'), icon: <FileText className="h-4 w-4" /> },
-    { id: 'ung-tuyen', label: t('blog.apply'), icon: <Send className="h-4 w-4" /> },
-    { id: 'chuyen-nghe', label: t('blog.career'), icon: <Briefcase className="h-4 w-4" /> },
+    { id: 'viet-cv', label: t('blog.writeCv'), icon: <FileText className="h-[24px] w-[24px]" strokeWidth={1.7} /> },
+    { id: 'ung-tuyen', label: t('blog.apply'), icon: <Send className="h-[24px] w-[24px]" strokeWidth={1.7} /> },
+    { id: 'chuyen-nghe', label: t('blog.career'), icon: <Briefcase className="h-[24px] w-[24px]" strokeWidth={1.7} /> },
   ];
 
   return (
@@ -45,13 +46,14 @@ export const BlogPage: React.FC = () => {
         description="Kinh nghiệm viết CV, trình bày dự án, ứng tuyển và phát triển nghề nghiệp trên CareerID."
       />
 
-      <div className="relative min-h-[70vh] pb-14">
+      <div className="relative min-h-[968px] pb-14">
         <HeroBand variant="thin" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[35px]">
+          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[130px]" />
 
           {/* Header Row + Category Filter Chips matching PC/14 */}
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-[20px] lg:pl-[46px]">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-start justify-between gap-4 pt-[20px] lg:pl-[46px] pc:pt-[36px]">
             <div>
               <div className="inline-block">
                 <h1 className="text-[42px] sm:text-[54px] pc:text-[64px] font-extrabold leading-none tracking-[-1.2px] text-ink-deep">
@@ -59,10 +61,10 @@ export const BlogPage: React.FC = () => {
                 </h1>
                 <BrushUnderline color="orange" className="mt-1 w-[260px] sm:w-[445px]" />
               </div>
-              <p className="mt-2 text-[19px] sm:text-[22px] text-ink-body">{t('blog.subtitle')}</p>
+              <p className="mt-[6px] text-[19px] text-ink-body sm:text-[21px]">{t('blog.subtitle')}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pb-1">
+            <div className="flex flex-wrap items-center gap-[12px] pb-1 pc:mt-[28px]">
               {chips.map((ch) => {
                 const active = activeCategory === ch.id;
                 return (
@@ -70,7 +72,7 @@ export const BlogPage: React.FC = () => {
                     key={ch.id}
                     type="button"
                     onClick={() => setCategory(ch.id)}
-                    className={`inline-flex h-[48px] items-center gap-2 rounded-[13px] px-5 text-[18px] sm:text-[20px] transition ${
+                    className={`inline-flex h-[52px] items-center gap-[12px] rounded-[10px] px-[24px] text-[18px] sm:text-[20.5px] transition ${
                       active
                         ? 'bg-brand-orange font-bold text-white shadow-btn'
                         : 'bg-[#E2F2EC] font-medium text-ink hover:bg-mint-active'
@@ -86,29 +88,29 @@ export const BlogPage: React.FC = () => {
 
           {/* Featured Hero Blog Card matching PC/14 */}
           {featuredPost && (
-            <section className="relative z-10 mt-4 overflow-hidden rounded-[24px] border border-paper-border bg-[#C8F5E7] shadow-card">
-              <div className="grid grid-cols-1 lg:grid-cols-[1.92fr_1fr]">
-                <Link to={`/blog/${featuredPost.slug}`} className="block overflow-hidden bg-white">
+            <section className="relative z-10 mt-4 overflow-hidden rounded-[20px] pc:mt-[16px] border border-paper-border bg-[#C8F5E7] shadow-card">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.92fr_1fr] pc:grid-cols-[996px_minmax(0,1fr)]">
+                <Link to={`/blog/${featuredPost.slug}`} className="block h-full overflow-hidden bg-white">
                   <img
                     src={featuredPost.cardImage}
                     alt={featuredPost.title}
-                    className="h-[260px] sm:h-[340px] lg:h-[420px] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                    className="h-[260px] w-full object-cover sm:h-[340px] lg:h-full lg:min-h-[420px] pc:min-h-[462px] transition-transform duration-300 hover:scale-[1.02]"
                   />
                 </Link>
 
-                <div className="flex flex-col justify-between p-5 sm:p-7">
+                <div className="flex flex-col justify-between p-5 sm:p-7 pc:px-[30px] pc:pb-[50px] pc:pt-[20px]">
                   <div>
                     <span className="inline-block rounded-full bg-brand-peach px-4 py-1 text-[16px] font-bold text-brand-orange">
                       {featuredPost.categoryLabel}
                     </span>
 
                     <Link to={`/blog/${featuredPost.slug}`} className="block mt-3">
-                      <h2 className="text-[32px] sm:text-[42px] font-extrabold leading-[1.12] tracking-tight text-ink-deep hover:text-brand-orange transition-colors">
+                      <h2 className="text-[32px] font-extrabold leading-[1.12] tracking-[-1px] sm:text-[45px] text-ink-deep hover:text-brand-orange transition-colors">
                         {featuredPost.title}
                       </h2>
                     </Link>
 
-                    <p className="mt-3.5 text-[17.5px] leading-[1.52] text-ink-body">
+                    <p className="mt-[16px] text-[15.5px] leading-[1.36] tracking-[-0.1px] text-ink-body">
                       {featuredPost.excerpt}
                     </p>
 
@@ -132,7 +134,7 @@ export const BlogPage: React.FC = () => {
 
                   <Link
                     to={`/blog/${featuredPost.slug}`}
-                    className="btn-primary mt-6 h-[56px] w-full rounded-[13px] text-[22px] font-bold"
+                    className="btn-primary mt-6 h-[52px] w-full rounded-[9px] text-[23px] font-bold"
                   >
                     <span>{t('blog.readPost')}</span>
                     <ArrowRight className="h-6 w-6" />
@@ -151,7 +153,7 @@ export const BlogPage: React.FC = () => {
                   to={`/blog/${post.slug}`}
                   className="group flex flex-col overflow-hidden rounded-[20px] border border-paper-border bg-paper-card shadow-card-sm transition hover:-translate-y-1.5 hover:shadow-card"
                 >
-                  <div className="h-[192px] w-full overflow-hidden bg-white">
+                  <div className="h-[214px] w-full overflow-hidden bg-white">
                     <img
                       src={post.cardImage}
                       alt={post.title}
@@ -159,17 +161,17 @@ export const BlogPage: React.FC = () => {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-4">
+                  <div className="flex flex-1 flex-col justify-between px-4 pb-3 pt-2">
                     <div>
                       <span className="inline-block rounded-full bg-brand-peach px-3.5 py-0.5 text-[15px] font-bold text-brand-orange">
                         {post.categoryLabel}
                       </span>
-                      <h3 className="mt-2.5 text-[24px] pc:text-[26px] font-extrabold leading-snug text-ink-deep group-hover:text-brand-orange transition-colors">
+                      <h3 className="mt-[6px] text-[22px] tracking-[-0.4px] pc:text-[25px] font-extrabold leading-snug text-ink-deep group-hover:text-brand-orange transition-colors">
                         {post.title}
                       </h3>
                     </div>
                     <div className="mt-2 flex items-end justify-between gap-3">
-                      <p className="text-[16px] leading-snug text-ink-body line-clamp-2">
+                      <p className="text-[14.5px] leading-snug text-ink-body line-clamp-2">
                         {post.excerpt}
                       </p>
                       <ArrowRight className="h-6 w-6 shrink-0 text-brand-orange transition-transform group-hover:translate-x-1" />

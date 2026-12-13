@@ -8,6 +8,19 @@ import App from './App';
 import './i18n';
 import './index.css';
 
+// iPhone/iPad tự phóng to khi chạm vào ô nhập có chữ nhỏ hơn 16px. Giao diện điện thoại dùng chữ nhỏ
+// đúng ảnh mẫu, nên chặn riêng việc tự phóng to này trên iOS (người dùng vẫn chụm ngón để phóng to được).
+(() => {
+  if (typeof navigator === 'undefined') return;
+  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!isIos) return;
+  const meta = document.querySelector('meta[name="viewport"]');
+  if (meta && !/maximum-scale/.test(meta.getAttribute('content') || '')) {
+    meta.setAttribute('content', `${meta.getAttribute('content')}, maximum-scale=1`);
+  }
+})();
+
 // Normalize legacy hash routes (e.g. #/p/<slug>, #/xac-nhan/<token>, ?reset=1) into BrowserRouter paths
 (() => {
   if (typeof window === 'undefined') return;

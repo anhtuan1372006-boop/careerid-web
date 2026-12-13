@@ -34,6 +34,9 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium">
+          <Link to="/dang-nhap" className="hover:text-brand-orange transition-colors">
+            {t('nav.login')}
+          </Link>
           <Link to="/mau-cv" className="hover:text-brand-orange transition-colors">
             {t('nav.templates')}
           </Link>

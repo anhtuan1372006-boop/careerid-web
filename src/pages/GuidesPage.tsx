@@ -49,14 +49,14 @@ export const GuidesPage: React.FC = () => {
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[135px]" />
 
           {/* Hero Mint Banner with thin orange border matching PC/12 */}
-          <section className="relative z-10 pt-[28px]">
+          <section className="relative z-10 pt-[28px] pc:pt-[58px]">
             <div className="relative flex flex-col lg:flex-row items-center justify-between overflow-visible rounded-[24px] border-[1.5px] border-brand-orange/55 bg-gradient-to-r from-[#CBF6E8] via-[#D8F8EE] to-[#E5FAF3] shadow-card-sm">
               {/* Left heading + search input */}
               <div className="relative z-10 w-full lg:w-[54%] px-6 py-7 sm:px-10 lg:py-8">
                 <div className="flex items-center gap-4">
-                  <BookIcon size={54} />
+                  <BookIcon size={84} />
                   <div className="inline-block">
-                    <h1 className="text-[34px] sm:text-[48px] pc:text-[60px] font-extrabold leading-none tracking-[-1px] text-ink-deep">
+                    <h1 className="text-[34px] sm:text-[48px] pc:text-[58px] font-extrabold leading-none tracking-[-1.2px] text-ink-deep">
                       {t('guides.title')}
                     </h1>
                     <BrushUnderline color="orange" className="mt-1.5 w-[260px] sm:w-[390px]" />
@@ -69,14 +69,14 @@ export const GuidesPage: React.FC = () => {
                   className="mt-6 max-w-[615px]"
                 >
                   <div className="relative flex items-center rounded-full border-[1.5px] border-brand-orange/60 bg-white p-1.5 pl-5 shadow-sm">
-                    <Search className="h-5 w-5 shrink-0 text-ink" />
+                    <Search className="h-[26px] w-[26px] shrink-0 text-ink" strokeWidth={2} />
                     <input
                       type="search"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder={t('guides.searchPlaceholder')}
                       aria-label={t('guides.searchPlaceholder')}
-                      className="w-full bg-transparent px-3 text-[18px] text-ink placeholder:text-ink-placeholder focus:outline-none"
+                      className="w-full bg-transparent px-[14px] text-[20.5px] text-ink placeholder:text-ink-placeholder focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -124,11 +124,11 @@ export const GuidesPage: React.FC = () => {
             <>
               {/* 4 Main Guide Cards matching PC/12 */}
               <section className="relative z-10 mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {topFour.map((guide) => (
+                {topFour.map((guide, gi) => (
                   <Link
                     key={guide.slug}
                     to={`/huong-dan/${guide.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-[20px] border border-paper-border bg-[#E4F7F0] shadow-card-sm transition hover:-translate-y-1.5 hover:shadow-card"
+                    className={`group flex flex-col overflow-hidden rounded-[14px] border border-paper-border shadow-card-sm ${gi % 2 === 1 ? 'bg-[#FBEFE3]' : 'bg-[#E4F7F0]'} transition hover:-translate-y-1.5 hover:shadow-card`}
                   >
                     <div className="h-[225px] pc:h-[246px] w-full overflow-hidden bg-white">
                       <img
@@ -178,7 +178,7 @@ export const GuidesPage: React.FC = () => {
                         to={`/huong-dan/${guide.slug}`}
                         className="group flex overflow-hidden rounded-[20px] border border-paper-border bg-[#E4F7F0] shadow-card-sm transition hover:-translate-y-1 hover:shadow-card"
                       >
-                        <div className="w-[54%] shrink-0 overflow-hidden bg-white">
+                        <div className="w-[59%] shrink-0 overflow-hidden bg-white">
                           <img
                             src={guide.image}
                             alt={guide.cardTitle}
@@ -187,7 +187,7 @@ export const GuidesPage: React.FC = () => {
                           />
                         </div>
                         <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-                          <h3 className="text-[19px] pc:text-[21px] font-extrabold leading-snug text-ink-deep">
+                          <h3 className="text-[18px] font-bold leading-[1.35] tracking-[-0.3px] text-ink-deep pc:text-[19.5px]">
                             {guide.cardTitle}
                           </h3>
                           <span className="mt-3 inline-flex items-center gap-1.5 text-[16.5px] font-semibold text-brand-orange underline underline-offset-4">

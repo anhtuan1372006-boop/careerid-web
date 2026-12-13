@@ -21,6 +21,11 @@ CROPS = {
     'similar-toi-gian': ('PC/03-Chi-tiet-mau-Hanh-trinh.png', (678, 590, 944, 990)),
     'similar-sang-tao': ('PC/03-Chi-tiet-mau-Hanh-trinh.png', (950, 590, 1216, 990)),
     'similar-phan-tich': ('PC/03-Chi-tiet-mau-Hanh-trinh.png', (1222, 590, 1508, 990)),
+    # PC/04 – Bắt đầu CV: lưới chọn mẫu
+    'pick-hanh-trinh': ('PC/04-Bat-dau-tao-CV.png', (726, 274, 1083, 634)),
+    'pick-toi-gian': ('PC/04-Bat-dau-tao-CV.png', (1110, 272, 1487, 634)),
+    'pick-sang-tao': ('PC/04-Bat-dau-tao-CV.png', (726, 660, 1083, 1004)),
+    'pick-phan-tich': ('PC/04-Bat-dau-tao-CV.png', (1110, 660, 1487, 1004)),
 }
 
 if __name__ == '__main__':

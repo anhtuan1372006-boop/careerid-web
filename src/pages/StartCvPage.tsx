@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ChevronDown, ChevronRight, FileText, RefreshCw, Search, Sparkles, Upload } from 'lucide-react';
+import { ChevronDown, ChevronRight, RefreshCw, Search, Sparkles, Upload } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
 import { BottomMapStripProp, RibbonSlogan } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { PageMeta } from '@/components/ui/PageMeta';
+import { refImg } from '@/assets/ref';
 import { getDefaultDataForTemplate } from '@/content/sample-cvs';
 import {
   getTemplateMeta,
@@ -90,8 +91,8 @@ export const StartCvPage: React.FC = () => {
           <RibbonSlogan className="hidden md:block absolute left-0 top-0 z-10 w-[340px] pc:w-[405px]" />
 
           {/* Header & Stepper matching PC/04 */}
-          <div className="relative z-10 pt-[8px] text-center">
-            <h1 className="text-[36px] sm:text-[48px] pc:text-[62px] font-extrabold leading-tight tracking-[-1.2px] text-ink-deep">
+          <div className="relative z-10 pt-[8px] text-center pc:pl-[30px]">
+            <h1 className="text-[36px] sm:text-[48px] pc:text-[58px] font-extrabold leading-tight tracking-[-1.2px] text-[#062E24]">
               {t('wizard.title')}
             </h1>
 
@@ -121,33 +122,15 @@ export const StartCvPage: React.FC = () => {
           </div>
 
           {/* 2-Column Main Content */}
-          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,630px)_1fr] gap-7 items-start">
+          <div className="relative z-10 mt-5 pc:mt-[32px] grid grid-cols-1 lg:grid-cols-[minmax(0,630px)_1fr] pc:grid-cols-[628px_minmax(0,1fr)] gap-7 pc:gap-[34px] items-start">
             {/* Left Setup Card */}
             <div className="relative">
-              <div className="career-card relative z-10 p-6 sm:p-9">
-                {/* 3-Path Shortcut Bar (Spec PC-04) */}
-                <div className="mb-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <Link
-                    to="/theo-vi-tri"
-                    className="flex items-center gap-2.5 rounded-[12px] border border-mint-line bg-[#EFFBF6] px-3.5 py-2.5 text-[14px] font-bold text-ink-forest hover:bg-mint-active transition-colors"
-                  >
-                    <Sparkles className="h-4 w-4 text-brand-orange shrink-0" />
-                    <span>Tổng hợp từ Hồ sơ số theo JD</span>
-                  </Link>
-                  <Link
-                    to="/nhap-cv"
-                    className="flex items-center gap-2.5 rounded-[12px] border border-lilac-divider bg-[#F5EEFD] px-3.5 py-2.5 text-[14px] font-bold text-lilac-deep hover:bg-lilac-pill transition-colors"
-                  >
-                    <Upload className="h-4 w-4 shrink-0" />
-                    <span>Nhập từ CV có sẵn (PDF/DOCX)</span>
-                  </Link>
-                </div>
-
+              <div className="career-card relative z-10 p-6 sm:p-9 pc:px-[55px] pc:pt-[34px] pc:pb-[26px]">
                 {/* Target Role Autocomplete */}
                 <div className="relative">
                   <label
                     htmlFor="target-role-input"
-                    className="block text-[22px] sm:text-[26px] font-extrabold text-ink"
+                    className="block text-[22px] sm:text-[26px] pc:text-[28px] font-bold text-[#062E24]"
                   >
                     {t('wizard.targetRole')}
                   </label>
@@ -164,7 +147,7 @@ export const StartCvPage: React.FC = () => {
                         setShowSuggestions(true);
                       }}
                       placeholder={t('wizard.targetRolePlaceholder')}
-                      className="career-input h-[52px] pl-12 text-[18px]"
+                      className="career-input h-[52px] pl-12 text-[18px] pc:h-[50px] pc:text-[19px]"
                       autoComplete="off"
                     />
                   </div>
@@ -200,7 +183,7 @@ export const StartCvPage: React.FC = () => {
                 <div className="mt-6">
                   <label
                     htmlFor="cv-lang-select"
-                    className="block text-[22px] sm:text-[26px] font-extrabold text-ink"
+                    className="block text-[22px] sm:text-[26px] pc:text-[28px] font-bold text-[#062E24]"
                   >
                     {t('wizard.cvLanguage')}
                   </label>
@@ -209,7 +192,7 @@ export const StartCvPage: React.FC = () => {
                       id="cv-lang-select"
                       value={cvLanguage}
                       onChange={(e) => setCvLanguage(e.target.value as CvLanguage)}
-                      className="career-input h-[52px] appearance-none pr-12 text-[18px] font-medium"
+                      className="career-input h-[52px] appearance-none pr-12 text-[18px] pc:h-[44px] pc:text-[19px] font-medium"
                     >
                       <option value="vi">Tiếng Việt</option>
                       <option value="en">English</option>
@@ -239,7 +222,7 @@ export const StartCvPage: React.FC = () => {
                       )}
                     </span>
 
-                    <div className="w-[82px] shrink-0 -rotate-2 overflow-hidden rounded-[8px] border border-paper-border bg-white shadow-sm">
+                    <div className="w-[100px] shrink-0 -rotate-[4deg] overflow-hidden rounded-[6px] border border-paper-border bg-white shadow-md">
                       <ScaledCvFrame
                         templateId={selectedTemplate}
                         colorTheme={selectedMeta.defaultTheme}
@@ -251,10 +234,10 @@ export const StartCvPage: React.FC = () => {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-[21px] font-extrabold text-ink">
+                      <div className="text-[21px] pc:text-[23px] font-bold text-[#062E24]">
                         {t('wizard.useTemplatePrefix')} {selectedMeta.name}
                       </div>
-                      <p className="mt-1 text-[15.5px] leading-snug text-ink-body">
+                      <p className="mt-1 text-[15.5px] pc:text-[16.5px] leading-snug text-ink-body">
                         {selectedMeta.wizardDescription}
                       </p>
                     </div>
@@ -280,15 +263,15 @@ export const StartCvPage: React.FC = () => {
                       )}
                     </span>
 
-                    <div className="flex h-[106px] w-[82px] shrink-0 items-center justify-center rounded-[8px] border border-paper-border bg-white text-ink-inputBorder shadow-sm">
-                      <FileText className="h-11 w-11 stroke-[1.4]" />
+                    <div className="flex h-[100px] w-[88px] shrink-0 flex-col items-center justify-center gap-[7px] rounded-[6px] border border-paper-border bg-[#FBFAF7] shadow-sm" aria-hidden="true">
+                      {[46, 46, 46, 30].map((w, i) => (<span key={i} className="block h-[2.5px] rounded bg-[#C9CCCB]" style={{ width: w }} />))}
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-[21px] font-extrabold text-ink">
+                      <div className="text-[21px] pc:text-[23px] font-bold text-[#062E24]">
                         {t('wizard.startBlankTitle')}
                       </div>
-                      <p className="mt-1 text-[15.5px] leading-snug text-ink-body">
+                      <p className="mt-1 text-[15.5px] pc:text-[16.5px] leading-snug text-ink-body">
                         {t('wizard.startBlankDesc')}
                       </p>
                     </div>
@@ -299,11 +282,22 @@ export const StartCvPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleContinue}
-                  className="btn-primary mt-7 h-[58px] w-full rounded-[12px] text-[24px] font-bold"
+                  className="btn-primary mt-7 h-[58px] pc:h-[56px] w-full rounded-[12px] text-[24px] pc:text-[28px] font-bold"
                 >
                   <span>{t('wizard.continue')}</span>
                   <ChevronRight className="h-6 w-6 stroke-[2.6]" />
                 </button>
+                {/* Lối tắt: tổng hợp từ Hồ sơ số / nhập CV có sẵn (giữ chức năng, đặt dưới nút chính để khớp PC/04) */}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14.5px] font-semibold">
+                  <Link to="/theo-vi-tri" className="inline-flex items-center gap-1.5 text-ink-forest hover:text-brand-orange">
+                    <Sparkles className="h-4 w-4 text-brand-orange shrink-0" />
+                    Tổng hợp từ Hồ sơ số theo JD
+                  </Link>
+                  <Link to="/nhap-cv" className="inline-flex items-center gap-1.5 text-lilac-deep hover:text-brand-orange">
+                    <Upload className="h-4 w-4 shrink-0" />
+                    Nhập từ CV có sẵn (PDF/DOCX)
+                  </Link>
+                </div>
               </div>
 
               {/* Bottom map + Chợ Lớn postcard decoration matching PC/04 */}
@@ -323,7 +317,7 @@ export const StartCvPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-[364fr_382fr] gap-5 pc:gap-x-[20px] pc:gap-y-[18px]">
                 {visibleTemplates.map((tpl) => {
                   const isChosen = mode === 'template' && selectedTemplate === tpl.id;
                   return (
@@ -342,14 +336,23 @@ export const StartCvPage: React.FC = () => {
                       aria-pressed={isChosen}
                       title={`Chọn mẫu ${tpl.name}`}
                     >
-                      <ScaledCvFrame
-                        templateId={tpl.id}
-                        colorTheme={tpl.defaultTheme}
-                        language={cvLanguage}
-                        data={getDefaultDataForTemplate(tpl.id)}
-                        baseWidth={794}
-                        baseHeight={760}
-                      />
+                      {refImg(`pick-${tpl.id}`) ? (
+                        <img
+                          src={refImg(`pick-${tpl.id}`)}
+                          alt={`Mẫu CV ${tpl.name}`}
+                          className="block aspect-[357/350] w-full object-cover object-top"
+                          draggable={false}
+                        />
+                      ) : (
+                        <ScaledCvFrame
+                          templateId={tpl.id}
+                          colorTheme={tpl.defaultTheme}
+                          language={cvLanguage}
+                          data={getDefaultDataForTemplate(tpl.id)}
+                          baseWidth={794}
+                          baseHeight={760}
+                        />
+                      )}
                     </button>
                   );
                 })}

@@ -197,9 +197,9 @@ export const MyCvsPage: React.FC = () => {
           <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[135px]" />
 
           {/* Top Workspace: Left Sidebar + Main CV Grid */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-6 pt-[26px]">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-6 pt-[26px] pc:pt-[48px]">
             {/* Left Account Sidebar matching PC/07 */}
-            <aside className="flex flex-col gap-5 pt-2">
+            <aside className="flex flex-col gap-5 pt-2 lg:pt-[50px]">
               <div className="flex items-center gap-3 px-2">
                 <img
                   src={user?.avatar || ASSETS.ngaHoAvatar}
@@ -289,7 +289,7 @@ export const MyCvsPage: React.FC = () => {
                             data={cv.data}
                             variant={resolveCardVariant(cv)}
                             baseWidth={794}
-                            baseHeight={1095}
+                            baseHeight={1130}
                           />
                         </Link>
 
@@ -298,24 +298,7 @@ export const MyCvsPage: React.FC = () => {
                         </h2>
 
                         {/* Application Tracking & Portfolio Sync (Spec Section 4.7 Step 8) */}
-                        <div className="mt-2 px-1 space-y-1.5">
-                          <select
-                            aria-label="Trạng thái ứng tuyển"
-                            value={cv.applicationStatus || 'none'}
-                            onChange={(e) => {
-                              updateCv(cv.id, {
-                                applicationStatus: e.target.value as ApplicationStatus,
-                              });
-                              toast.success('Đã cập nhật trạng thái ứng tuyển');
-                            }}
-                            className="w-full rounded-[8px] border border-paper-border bg-paper-input px-2.5 py-1 text-[12.5px] font-semibold text-ink"
-                          >
-                            <option value="none">Chưa gửi ứng tuyển</option>
-                            <option value="sent">Đã gửi CV</option>
-                            <option value="interview">Đang phỏng vấn</option>
-                            <option value="offer">Nhận đề nghị (Offer)</option>
-                            <option value="rejected">Chưa phù hợp</option>
-                          </select>
+                        <div className="px-1 space-y-1.5 empty:hidden">
 
                           {hasSourceUpdate(cv) && (
                             <button
@@ -362,8 +345,28 @@ export const MyCvsPage: React.FC = () => {
                             {menuOpen && (
                               <div
                                 role="menu"
-                                className="absolute right-0 bottom-10 z-30 w-52 rounded-[14px] border border-paper-border bg-white p-1.5 shadow-card-lg"
+                                className="absolute right-0 bottom-10 z-30 w-60 rounded-[14px] border border-paper-border bg-white p-1.5 shadow-card-lg"
                               >
+                                <label className="block px-3 pb-2 pt-1.5 text-[12px] font-bold uppercase tracking-wide text-ink-muted">
+                                  Trạng thái ứng tuyển
+                                <select
+                                  aria-label="Trạng thái ứng tuyển"
+                                  value={cv.applicationStatus || 'none'}
+                                  onChange={(e) => {
+                                    updateCv(cv.id, {
+                                      applicationStatus: e.target.value as ApplicationStatus,
+                                    });
+                                    toast.success('Đã cập nhật trạng thái ứng tuyển');
+                                  }}
+                                  className="mt-1 w-full rounded-[8px] border border-paper-border bg-paper-input px-2.5 py-1.5 text-[13.5px] font-semibold text-ink"
+                                >
+                                  <option value="none">Chưa gửi ứng tuyển</option>
+                                  <option value="sent">Đã gửi CV</option>
+                                  <option value="interview">Đang phỏng vấn</option>
+                                  <option value="offer">Nhận đề nghị (Offer)</option>
+                                  <option value="rejected">Chưa phù hợp</option>
+                                </select>
+                                </label>
                                 <button
                                   type="button"
                                   role="menuitem"

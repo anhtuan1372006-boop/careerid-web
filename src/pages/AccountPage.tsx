@@ -202,46 +202,46 @@ export const AccountPage: React.FC = () => {
           </div>
 
           {/* 3-Column Account Workspace matching PC/11 */}
-          <div className="relative z-10 mt-6 grid grid-cols-1 lg:grid-cols-[260px_minmax(0,468px)_1fr] gap-5 items-start">
+          <div className="relative z-10 mt-6 grid grid-cols-1 items-start gap-5 lg:grid-cols-[260px_minmax(0,468px)_1fr] pc:mt-[56px] pc:grid-cols-[262px_458px_minmax(0,1fr)] pc:gap-x-[20px]">
             {/* Left Sidebar Card */}
-            <aside className="career-card p-3.5 space-y-2">
+            <aside className="career-card space-y-2 p-3.5 lg:min-h-[690px] lg:pt-[28px]">
               <button
                 type="button"
                 onClick={() => setTab('ho-so')}
-                className={`flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-[20px] transition-all text-left ${
+                className={`flex w-full items-center gap-[18px] whitespace-nowrap rounded-[10px] px-[18px] py-[12px] text-[21px] transition-all text-left ${
                   activeTab === 'ho-so'
-                    ? 'border-[1.5px] border-brand-border bg-brand-peachSoft font-bold text-brand-orange shadow-sm'
+                    ? 'border-[1.5px] border-brand-border bg-brand-peachSoft font-medium text-brand-orange shadow-sm'
                     : 'font-medium text-ink hover:bg-paper-deep/70'
                 }`}
               >
-                <UserIcon className="h-5 w-5" />
+                <UserIcon className="h-[28px] w-[28px]" strokeWidth={1.7} />
                 <span>{t('account.profileTab')}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setTab('bao-mat')}
-                className={`flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-[20px] transition-all text-left ${
+                className={`flex w-full items-center gap-[18px] whitespace-nowrap rounded-[10px] px-[18px] py-[12px] text-[21px] transition-all text-left ${
                   activeTab === 'bao-mat'
-                    ? 'border-[1.5px] border-brand-border bg-brand-peachSoft font-bold text-brand-orange shadow-sm'
+                    ? 'border-[1.5px] border-brand-border bg-brand-peachSoft font-medium text-brand-orange shadow-sm'
                     : 'font-medium text-ink hover:bg-paper-deep/70'
                 }`}
               >
-                <Lock className="h-5 w-5" />
+                <Lock className="h-[28px] w-[28px]" strokeWidth={1.7} />
                 <span>{t('account.securityTab')}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setTab('du-lieu')}
-                className={`flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-[20px] transition-all text-left ${
+                className={`flex w-full items-center gap-[18px] whitespace-nowrap rounded-[10px] px-[18px] py-[12px] text-[21px] transition-all text-left ${
                   activeTab === 'du-lieu'
-                    ? 'border-[1.5px] border-brand-border bg-brand-peachSoft font-bold text-brand-orange shadow-sm'
+                    ? 'border-[1.5px] border-brand-border bg-brand-peachSoft font-medium text-brand-orange shadow-sm'
                     : 'font-medium text-ink hover:bg-paper-deep/70'
                 }`}
               >
-                <Database className="h-5 w-5" />
-                <span>Quyền dữ liệu & ZIP</span>
+                <Database className="h-[26px] w-[26px]" strokeWidth={1.7} />
+                <span className="text-[19px]">Dữ liệu & ZIP</span>
               </button>
             </aside>
 
@@ -277,9 +277,9 @@ export const AccountPage: React.FC = () => {
                     </label>
                   </div>
 
-                  <form onSubmit={handleProfileSave} className="mt-6 space-y-5">
+                  <form onSubmit={handleProfileSave} className="mt-[34px] space-y-[22px]">
                     <div>
-                      <label htmlFor="acc-name" className="mb-2 block text-[19px] font-bold text-ink">
+                      <label htmlFor="acc-name" className="mb-[12px] block text-[20.5px] font-semibold text-ink">
                         {t('auth.fullName')}
                       </label>
                       <input
@@ -287,12 +287,12 @@ export const AccountPage: React.FC = () => {
                         type="text"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        className="career-input h-[54px] text-[19px]"
+                        className="career-input h-[54px] rounded-[8px] !border-[1.5px] !border-[#9AA1AE] text-[20px]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="acc-email" className="mb-2 block text-[19px] font-bold text-ink">
+                      <label htmlFor="acc-email" className="mb-[12px] block text-[20.5px] font-semibold text-ink">
                         {t('auth.email')}
                       </label>
                       <input
@@ -301,12 +301,12 @@ export const AccountPage: React.FC = () => {
                         value={email}
                         disabled={authMode === 'cloud'}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="career-input h-[54px] text-[19px] disabled:opacity-70"
+                        className="career-input h-[54px] rounded-[8px] !border-[1.5px] !border-[#9AA1AE] text-[20px] disabled:opacity-70"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="acc-secondary" className="mb-1.5 block text-[17px] font-bold text-ink">
+                      <label htmlFor="acc-secondary" className="mb-[10px] block text-[17px] font-semibold text-ink">
                         Email cá nhân dự phòng
                       </label>
                       <input
@@ -315,12 +315,12 @@ export const AccountPage: React.FC = () => {
                         value={secondaryEmail}
                         onChange={(e) => setSecondaryEmail(e.target.value)}
                         placeholder="Tránh mất hồ sơ khi email .edu.vn hết hạn"
-                        className="career-input h-[48px] text-[16px]"
+                        className="career-input h-[46px] rounded-[8px] !border-[1.5px] !border-[#9AA1AE] text-[16px]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="acc-lang" className="mb-2 block text-[19px] font-bold text-ink">
+                      <label htmlFor="acc-lang" className="mb-[12px] block text-[20.5px] font-semibold text-ink">
                         {t('account.uiLanguage')}
                       </label>
                       <div className="relative">
@@ -328,7 +328,7 @@ export const AccountPage: React.FC = () => {
                           id="acc-lang"
                           value={uiLang}
                           onChange={(e) => handleLanguageImmediate(e.target.value as UiLanguage)}
-                          className="career-input h-[54px] appearance-none pr-12 text-[19px]"
+                          className="career-input h-[52px] rounded-[8px] !border-[1.5px] !border-[#9AA1AE] appearance-none pr-12 text-[20px]"
                         >
                           <option value="vi">Tiếng Việt</option>
                           <option value="en">English</option>
@@ -340,7 +340,7 @@ export const AccountPage: React.FC = () => {
                     <button
                       type="submit"
                       disabled={savingProfile}
-                      className="btn-primary mt-2 h-[56px] w-full rounded-[12px] text-[22px] font-bold"
+                      className="btn-primary !mt-[44px] h-[57px] w-full rounded-[8px] text-[26px] font-semibold"
                     >
                       {savingProfile ? 'Đang lưu…' : t('account.saveChanges')}
                     </button>

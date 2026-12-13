@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { ASSETS } from '@/assets';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import { BottomMapStripProp, RibbonSlogan } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { AvatarCropModal } from '@/components/ui/AvatarCropModal';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
@@ -174,10 +175,11 @@ export const AccountPage: React.FC = () => {
     <>
       <PageMeta title="Tài khoản – CareerID" />
 
-      <div className="relative min-h-[70vh] pb-14">
+      <div className="relative min-h-[968px] pb-14">
         <HeroBand variant="tall" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[24px]">
+          <RibbonSlogan className="hidden md:block absolute left-0 top-0 z-10 w-[355px] pc:w-[410px]" />
 
           {/* Header & Sub-tabs matching PC/11 */}
           <div className="relative z-10 pt-[10px] text-center">
@@ -597,6 +599,7 @@ export const AccountPage: React.FC = () => {
             </aside>
           </div>
 
+          <BottomMapStripProp className="hidden lg:block -mt-8 ml-4 w-[620px] relative z-0" />
         </div>
       </div>
 

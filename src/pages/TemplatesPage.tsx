@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import { CameraProp, LeavesTopLeft } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getDefaultDataForTemplate } from '@/content/sample-cvs';
@@ -24,6 +25,10 @@ export const TemplatesPage: React.FC = () => {
   };
 
   const filtered = useMemo(() => filterTemplates(TEMPLATES_META, query, group), [query, group]);
+  const topRow = filtered.filter((tpl) =>
+    ['hanh-trinh', 'toi-gian', 'sang-tao', 'phan-tich'].includes(tpl.id),
+  );
+  const bottomRow = filtered.filter((tpl) => ['nghien-cuu', 'ky-thuat'].includes(tpl.id));
 
   const tabs: Array<{ id: FilterGroup; label: string }> = [
     { id: 'tat-ca', label: t('templates.filterAll') },
@@ -39,19 +44,21 @@ export const TemplatesPage: React.FC = () => {
         description="Khám phá bộ sưu tập mẫu CV tiếng Việt chuyên nghiệp: Hành trình, Tối giản, Sáng tạo, Phân tích, Nghiên cứu, Kỹ thuật."
       />
 
-      <div className="relative min-h-[70vh] pb-12">
+      <div className="relative min-h-[968px] pb-12">
         <HeroBand variant="tall" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[44px]">
+          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[235px]" />
+          <CameraProp className="hidden lg:block absolute left-0 top-[102px] z-10 w-[132px] drop-shadow-md" />
 
           {/* Header & Search */}
-          <div className="relative z-10 pt-8 text-center">
+          <div className="relative z-10 pt-[6px] text-center">
             <h1 className="text-[36px] sm:text-[48px] lg:text-[62px] font-extrabold leading-tight tracking-[-1.2px] text-ink-deep">
               {t('templates.title')}
             </h1>
 
             {/* Search bar (~770px wide x 42px tall matching PC/02) */}
-            <div className="mx-auto mt-5 max-w-[710px]">
+            <div className="mx-auto mt-2.5 max-w-[770px]">
               <div className="relative flex items-center">
                 <Search className="pointer-events-none absolute left-5 h-5 w-5 text-ink-body" />
                 <input
@@ -69,7 +76,7 @@ export const TemplatesPage: React.FC = () => {
             <div
               role="tablist"
               aria-label="Nhóm mẫu CV"
-              className="mx-auto mt-5 grid grid-cols-2 sm:flex items-center justify-center gap-1.5 sm:gap-3"
+              className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-7"
             >
               {tabs.map((tab) => {
                 const active = group === tab.id;
@@ -80,10 +87,10 @@ export const TemplatesPage: React.FC = () => {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(query, tab.id)}
-                    className={`rounded-full px-2 sm:px-5 min-h-[44px] text-[15px] sm:text-[17px] transition-all ${
+                    className={`rounded-full px-6 py-1.5 text-[18px] sm:text-[20px] transition-all ${
                       active
                         ? 'bg-brand-orange font-bold text-white shadow-btn'
-                        : 'bg-white/70 font-medium text-ink hover:text-brand-orange'
+                        : 'bg-transparent font-medium text-ink hover:text-brand-orange'
                     }`}
                   >
                     {tab.label}
@@ -110,16 +117,18 @@ export const TemplatesPage: React.FC = () => {
               </button>
             </div>
           ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-7 gap-y-10 mt-8">
-                  {filtered.map((tpl) => (
+            <div className="relative z-10 mt-4 space-y-5">
+              {/* Top 4-column grid matching PC/02 */}
+              {topRow.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pc:gap-[20px]">
+                  {topRow.map((tpl) => (
                     <article
                       key={tpl.id}
-                      className="group flex min-w-0 flex-col"
+                      className="group flex flex-col"
                     >
                       <Link
                         to={`/mau-cv/${tpl.slug}`}
-                        aria-label={'Xem mẫu ' + tpl.name}
-                        className="block overflow-hidden rounded-2xl border border-paper-border bg-white p-3 shadow-card transition-shadow hover:shadow-card-lg"
+                        className="block overflow-hidden rounded-[12px] border border-paper-border bg-white shadow-cv transition-transform duration-200 group-hover:-translate-y-1.5"
                       >
                         <ScaledCvFrame
                           templateId={tpl.id}
@@ -128,7 +137,7 @@ export const TemplatesPage: React.FC = () => {
                           data={getDefaultDataForTemplate(tpl.id)}
                           variant="standard"
                           baseWidth={794}
-                          baseHeight={1123}
+                          baseHeight={1060}
                         />
                       </Link>
                       <div className="mt-3 flex items-center justify-between gap-2 px-1">
@@ -136,13 +145,13 @@ export const TemplatesPage: React.FC = () => {
                           <h2 className="text-[22px] pc:text-[24px] font-extrabold leading-snug text-ink">
                             {tpl.name}
                           </h2>
-                          <p className="text-[15px] leading-snug text-ink-muted">
+                          <p className="truncate text-[14.5px] text-ink-muted">
                             {tpl.description}
                           </p>
                         </div>
                         <Link
                           to={`/mau-cv/${tpl.slug}`}
-                          className="btn-primary min-h-[44px] shrink-0 rounded-[9px] px-4 text-[16px] font-semibold"
+                          className="btn-primary h-[38px] shrink-0 rounded-[9px] px-4 text-[16px] font-semibold"
                         >
                           {t('templates.viewTemplate')}
                         </Link>
@@ -150,6 +159,44 @@ export const TemplatesPage: React.FC = () => {
                     </article>
                   ))}
                 </div>
+              )}
+
+              {/* Bottom 2 wide horizontal cards (Thao Vu & Hoang Vo matching PC/02!) */}
+              {bottomRow.length > 0 && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
+                  {bottomRow.map((tpl) => (
+                    <article key={tpl.id} className="group flex flex-col">
+                      <Link
+                        to={`/mau-cv/${tpl.slug}`}
+                        className="block overflow-hidden rounded-[14px] border border-paper-border bg-white shadow-cv transition-transform duration-200 group-hover:-translate-y-1"
+                      >
+                        <ScaledCvFrame
+                          templateId={tpl.id}
+                          colorTheme={tpl.defaultTheme}
+                          language="vi"
+                          data={getDefaultDataForTemplate(tpl.id)}
+                          variant="wide-banner"
+                          baseWidth={794}
+                          baseHeight={235}
+                        />
+                      </Link>
+                      <div className="mt-3 flex items-center justify-between gap-3 px-1">
+                        <div>
+                          <h2 className="text-[22px] font-extrabold text-ink">{tpl.name}</h2>
+                          <p className="text-[14.5px] text-ink-muted">{tpl.description}</p>
+                        </div>
+                        <Link
+                          to={`/mau-cv/${tpl.slug}`}
+                          className="btn-primary h-[38px] shrink-0 rounded-[9px] px-5 text-[16px] font-semibold"
+                        >
+                          {t('templates.viewTemplate')}
+                        </Link>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>

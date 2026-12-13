@@ -47,6 +47,7 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { CvRenderer } from '@/components/cv/CvRenderer';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import { CameraProp, LeavesTopLeft, RibbonSlogan } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { AvatarCropModal } from '@/components/ui/AvatarCropModal';
 import { BookIcon } from '@/components/ui/BookIcon';
@@ -537,7 +538,7 @@ export const CvEditorPage: React.FC = () => {
                               </div>
 
                               {/* Nơi làm việc * (+ Thời gian side-by-side on mobile matching Dien-thoai/02!) */}
-                              <div className={isMobile ? 'grid grid-cols-1 min-[375px]:grid-cols-[1.1fr_1fr] gap-2.5' : 'space-y-3.5'}>
+                              <div className={isMobile ? 'grid grid-cols-[1.25fr_0.9fr] gap-2.5' : 'space-y-3.5'}>
                                 <div>
                                   <label className="mb-1.5 block text-[15px] font-semibold text-ink">
                                     Nơi làm việc <span className="text-brand-orange">*</span>
@@ -680,7 +681,7 @@ export const CvEditorPage: React.FC = () => {
                                         className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${bulletDotClass}`}
                                       />
                                       <textarea
-                                        rows={Math.max(1, Math.ceil(b.length / (isMobile ? 23 : 34)))}
+                                        rows={Math.max(1, Math.ceil(b.length / (isMobile ? 58 : 48)))}
                                         value={b}
                                         aria-label={`Mô tả dòng ${bIdx + 1}`}
                                         onChange={(e) => {
@@ -733,7 +734,7 @@ export const CvEditorPage: React.FC = () => {
                                           }
                                         }}
                                         placeholder="Nhập kết quả hoặc thành tựu (Enter để thêm dòng)..."
-                                        className={`min-w-0 flex-1 resize-none [field-sizing:content] min-h-[1.5em] bg-transparent leading-[1.5] text-ink outline-none placeholder:text-ink-placeholder ${isMobile ? 'text-[14px]' : 'text-[15px]'}`}
+                                        className={`w-full resize-none bg-transparent leading-[1.38] text-ink outline-none placeholder:text-ink-placeholder ${isMobile ? 'text-[13px]' : 'text-[15px]'}`}
                                       />
                                       <button
                                         type="button"
@@ -1876,14 +1877,18 @@ export const CvEditorPage: React.FC = () => {
       </div>
 
       {/* ==================== DESKTOP / TABLET EDITOR (md+) ==================== */}
-      <div className="relative hidden lg:block min-h-[70vh] pb-12">
+      <div className="relative hidden md:block min-h-[968px] pb-12">
         <HeroBand variant="thin" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 lg:px-[36px] pc:px-[44px]">
-
+          <LeavesTopLeft className="absolute left-0 top-0 z-10 w-[135px]" />
+          <CameraProp
+            variant={2}
+            className="hidden xl:block absolute left-0 bottom-[26px] z-10 w-[205px] drop-shadow-lg"
+          />
 
           {/* Top Bar matching PC/05 */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-[16px] ">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-[16px] pl-6 lg:pl-[90px]">
             <div className="flex items-center gap-3.5">
               <BookIcon size={44} />
               {editingTitle ? (
@@ -1935,7 +1940,7 @@ export const CvEditorPage: React.FC = () => {
           </div>
 
           {/* 3-Column Editor Workspace */}
-          <div className="relative z-10 mt-4 grid grid-cols-1 lg:grid-cols-[182px_minmax(0,1.2fr)_minmax(0,1fr)] xl:grid-cols-[202px_minmax(0,1fr)_minmax(0,1fr)] gap-5 items-start">
+          <div className="relative z-10 mt-4 grid grid-cols-1 lg:grid-cols-[216px_552px_minmax(0,1fr)] gap-5 items-start">
             {/* Column 1: Section Navigation Sidebar */}
             <nav
               aria-label="Các mục trong CV"
@@ -1948,7 +1953,7 @@ export const CvEditorPage: React.FC = () => {
                     key={item.key}
                     type="button"
                     onClick={() => setActiveSection(item.key)}
-                    className={`relative flex shrink-0 items-center gap-2.5 rounded-[12px] px-3 py-3 text-[15px] xl:text-[16px] transition-all text-left ${
+                    className={`relative flex shrink-0 items-center gap-3.5 rounded-[12px] px-4 py-3 text-[17.5px] transition-all text-left ${
                       active
                         ? 'bg-mint-active font-bold text-ink shadow-sm'
                         : 'font-medium text-ink/90 hover:bg-paper-deep/70'
@@ -1963,7 +1968,7 @@ export const CvEditorPage: React.FC = () => {
                     <span className={active ? 'text-brand-orange' : 'text-ink-body'}>
                       {item.icon}
                     </span>
-                    <span>{item.label}</span>
+                    <span className="whitespace-nowrap">{item.label}</span>
                   </button>
                 );
               })}
@@ -2065,7 +2070,7 @@ export const CvEditorPage: React.FC = () => {
                           data={HOME_CARDS_DATA[tplId as 'hanh-trinh' | 'toi-gian' | 'sang-tao' | 'phan-tich']}
                           variant={tplId === 'hanh-trinh' ? 'standard' : 'home-card'}
                           baseWidth={794}
-                          baseHeight={1123}
+                          baseHeight={940}
                         />
                       </button>
                     );
@@ -2106,7 +2111,7 @@ export const CvEditorPage: React.FC = () => {
                     qrLabel={cv.qrLabel}
                     showTrustBadges={Boolean(cv.showTrustBadges)}
                     baseWidth={794}
-                    baseHeight={1123}
+                    baseHeight={1095}
                   />
                 </div>
               </div>
@@ -2116,10 +2121,11 @@ export const CvEditorPage: React.FC = () => {
       </div>
 
       {/* ==================== MOBILE EDITOR (≤ 767px, Dien-thoai/02) ==================== */}
-      <div className="relative block lg:hidden pb-24">
+      <div className="relative block md:hidden pb-24">
         <HeroBand variant="thin" className="h-[64px]" />
+        <RibbonSlogan className="pointer-events-none absolute left-0 top-0 z-10 w-[165px]" />
 
-        <div className="relative z-10 px-3.5 pt-4">
+        <div className="relative z-10 px-3.5 pt-[36px]">
           {/* Back button + Title + Green Saved status */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -2307,7 +2313,7 @@ export const CvEditorPage: React.FC = () => {
                           data={HOME_CARDS_DATA[tplId as 'hanh-trinh' | 'toi-gian' | 'sang-tao']}
                           variant={tplId === 'hanh-trinh' ? 'preview-rich' : 'home-card'}
                           baseWidth={794}
-                          baseHeight={1123}
+                          baseHeight={940}
                         />
                       </button>
                     );

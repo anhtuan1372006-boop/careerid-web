@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Home, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import { PenProp, RibbonSlogan } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getGuideBySlug } from '@/content/guides';
@@ -48,7 +49,7 @@ export const GuideDetailPage: React.FC = () => {
     <>
       <PageMeta title={`${guide.title} – Hướng dẫn viết CV – CareerID`} description={guide.summary} />
 
-      <div className="relative min-h-[70vh] pb-16">
+      <div className="relative min-h-[968px] pb-16">
         <HeroBand variant="medium" />
 
         {/* Subtle bottom-left lilac corner + Pen matching PC/13 */}
@@ -58,6 +59,8 @@ export const GuideDetailPage: React.FC = () => {
         />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[36px]">
+          <RibbonSlogan className="hidden md:block absolute left-0 top-0 z-10 w-[355px] pc:w-[405px]" />
+          <PenProp className="hidden xl:block absolute left-[16px] bottom-[8px] z-20 w-[235px]" />
 
           {/* Main 2-area layout matching PC/13: Left+Center article & Right Applied CV Templates */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_412px] gap-8 pt-[54px] lg:pt-[62px]">

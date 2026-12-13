@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { Cloud, Eye, EyeOff, HardDrive, Lock, Mail, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { PhotoStack } from './PhotoStack';
+import { ASSETS } from '@/assets';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { authService, DEMO_ACCOUNT } from '@/services/auth';
 import { supabaseService } from '@/services/supabase';
@@ -112,7 +112,7 @@ export const LoginPage: React.FC = () => {
         description="Đăng nhập tài khoản CareerID để quản lý hồ sơ số 8 học kỳ, minh chứng và tạo CV PDF kèm mã QR."
       />
 
-      <div className="relative min-h-[calc(100vh-60px)]  overflow-hidden bg-paper">
+      <div className="relative min-h-[calc(100vh-60px)] lg:min-h-[920px] overflow-hidden bg-paper">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[250px] bg-gradient-to-r from-[#A6F3E3] via-[#BEF5E9] to-[#D1F7EC]"
           aria-hidden="true"
@@ -123,10 +123,16 @@ export const LoginPage: React.FC = () => {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-center lg:items-stretch min-h-[calc(100vh-60px)] ">
-          <PhotoStack mode="login" />
+        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-center lg:items-stretch min-h-[calc(100vh-60px)] lg:min-h-[920px]">
+          <div className="hidden lg:block relative lg:w-[50%] xl:w-[58%] pc:w-[62%] shrink-0 overflow-hidden">
+            <img
+              src={ASSETS.loginCollage}
+              alt="Minh họa mẫu CV CareerID"
+              className="h-full w-full object-cover object-left-top"
+            />
+          </div>
 
-          <div className="relative z-10 flex w-full flex-1 items-start justify-center px-4 py-10 lg:px-6 lg:pt-12 lg:pb-[60px]">
+          <div className="relative z-10 flex w-full flex-1 items-start justify-center px-4 py-10 lg:px-6 lg:pt-[86px] lg:pb-[60px]">
             <div className="w-full max-w-[500px] rounded-[24px] border border-paper-border bg-paper-card p-7 sm:p-9 shadow-card-lg">
               <h1 className="text-[36px] sm:text-[46px] font-extrabold leading-tight tracking-tight text-ink-deep">
                 {t('auth.loginTitle')}

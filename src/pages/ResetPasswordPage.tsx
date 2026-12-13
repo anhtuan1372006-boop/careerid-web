@@ -6,7 +6,8 @@ import { z } from 'zod';
 import { Eye, EyeOff, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { PhotoStack } from './PhotoStack';
+import { ASSETS } from '@/assets';
+import { RibbonSlogan } from '@/components/decorations/Decorations';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { authService } from '@/services/auth';
 import { supabaseService, translateSupabaseError } from '@/services/supabase';
@@ -72,15 +73,16 @@ export const ResetPasswordPage: React.FC = () => {
     <>
       <PageMeta title="Đặt lại mật khẩu – CareerID" />
 
-      <div className="relative min-h-[calc(100vh-56px)]  overflow-hidden bg-paper">
+      <div className="relative min-h-[calc(100vh-56px)] lg:min-h-[968px] overflow-hidden bg-paper">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-gradient-to-r from-paper via-[#C3F6EA] to-[#B0F3E4]"
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-stretch min-h-[calc(100vh-56px)] ">
+        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-stretch min-h-[calc(100vh-56px)] lg:min-h-[968px]">
+          <RibbonSlogan className="hidden md:block absolute left-0 top-[24px] z-20 w-[410px]" />
 
-          <div className="relative z-20 flex w-full lg:w-[48%] shrink-0 flex-col justify-start px-5 pt-16 pb-12 sm:px-10 lg:pl-[58px] lg:pr-4 lg:pt-32">
+          <div className="relative z-20 flex w-full lg:w-[590px] shrink-0 flex-col justify-start px-5 pt-16 pb-12 sm:px-10 lg:pl-[58px] lg:pr-4 lg:pt-[235px]">
             <h1 className="text-[38px] sm:text-[52px] font-extrabold leading-tight tracking-[-1px] text-ink-deep">
               {t('auth.resetTitle')}
             </h1>
@@ -167,7 +169,13 @@ export const ResetPasswordPage: React.FC = () => {
             </form>
           </div>
 
-          <PhotoStack mode="recover" />
+          <div className="hidden lg:block relative flex-1 overflow-visible">
+            <img
+              src={ASSETS.forgotCollage}
+              alt=""
+              className="pointer-events-none absolute -left-[185px] top-0 h-[962px] w-[1146px] max-w-none object-contain"
+            />
+          </div>
         </div>
       </div>
     </>

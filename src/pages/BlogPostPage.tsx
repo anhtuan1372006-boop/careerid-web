@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BarChart3, Sparkles, Target, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import { LeavesTopLeft } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BrushUnderline } from '@/components/ui/BrushUnderline';
 import { PageMeta } from '@/components/ui/PageMeta';
@@ -43,10 +44,11 @@ export const BlogPostPage: React.FC = () => {
     <>
       <PageMeta title={`${post.title} – Blog CareerID`} description={post.excerpt} />
 
-      <div className="relative min-h-[70vh] pb-16">
+      <div className="relative min-h-[968px] pb-16">
         <HeroBand variant="thin" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[45px]">
+          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[130px]" />
 
           {/* Main 2-Column Article + Sticky CV Examples matching PC/15 */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_520px] gap-8 pt-[18px] items-start">

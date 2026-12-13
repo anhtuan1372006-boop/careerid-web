@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ChevronDown, ChevronRight, FileText, RefreshCw, Search, Sparkles, Upload } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
+import { BottomMapStripProp, RibbonSlogan } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getDefaultDataForTemplate } from '@/content/sample-cvs';
@@ -82,34 +83,35 @@ export const StartCvPage: React.FC = () => {
         description="Chọn mẫu CV, nhập vị trí ứng tuyển và ngôn ngữ CV để bắt đầu tạo hồ sơ chuyên nghiệp."
       />
 
-      <div className="relative min-h-[70vh] pb-14">
+      <div className="relative min-h-[968px] pb-14">
         <HeroBand variant="tall" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-8 lg:px-[56px] pc:px-[60px]">
+          <RibbonSlogan className="hidden md:block absolute left-0 top-0 z-10 w-[340px] pc:w-[405px]" />
 
           {/* Header & Stepper matching PC/04 */}
-          <div className="relative z-10 pt-8 text-center">
+          <div className="relative z-10 pt-[8px] text-center">
             <h1 className="text-[36px] sm:text-[48px] pc:text-[62px] font-extrabold leading-tight tracking-[-1.2px] text-ink-deep">
               {t('wizard.title')}
             </h1>
 
             {/* 3-Step Indicator */}
-            <div className="mt-5 grid grid-cols-3 sm:flex items-start sm:items-center justify-center gap-1 sm:gap-3 text-[13px] sm:text-[17px]">
-              <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2.5 sm:rounded-full sm:border-[1.5px] border-brand-border sm:bg-white sm:px-4 sm:py-1.5 font-bold text-brand-orange sm:shadow-sm">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-orange text-[15px] font-bold text-white">
+            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[16px] sm:text-[20px]">
+              <div className="inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-brand-border bg-white px-4 py-1.5 font-bold text-brand-orange shadow-sm">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-orange text-[15px] font-bold text-white">
                   1
                 </span>
                 <span>{t('wizard.step1')}</span>
               </div>
               <span className="hidden sm:inline-block h-[1.5px] w-12 bg-ink/35" />
-              <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2.5 text-ink">
+              <div className="inline-flex items-center gap-2.5 text-ink">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full border border-ink-muted/60 bg-white/80 text-[15px] font-semibold">
                   2
                 </span>
                 <span>{t('wizard.step2')}</span>
               </div>
               <span className="hidden sm:inline-block h-[1.5px] w-12 bg-ink/35" />
-              <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-2.5 text-ink">
+              <div className="inline-flex items-center gap-2.5 text-ink">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full border border-ink-muted/60 bg-white/80 text-[15px] font-semibold">
                   3
                 </span>
@@ -119,7 +121,7 @@ export const StartCvPage: React.FC = () => {
           </div>
 
           {/* 2-Column Main Content */}
-          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-7 items-start">
+          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,630px)_1fr] gap-7 items-start">
             {/* Left Setup Card */}
             <div className="relative">
               <div className="career-card relative z-10 p-6 sm:p-9">
@@ -161,8 +163,8 @@ export const StartCvPage: React.FC = () => {
                         setTargetRole(e.target.value);
                         setShowSuggestions(true);
                       }}
-                      placeholder="VD: Nhân viên kinh doanh"
-                      className="career-input h-[52px] pl-12 text-[16px]"
+                      placeholder={t('wizard.targetRolePlaceholder')}
+                      className="career-input h-[52px] pl-12 text-[18px]"
                       autoComplete="off"
                     />
                   </div>
@@ -237,19 +239,19 @@ export const StartCvPage: React.FC = () => {
                       )}
                     </span>
 
-                    <div className="hidden sm:block w-[82px] shrink-0 overflow-hidden rounded-[8px] border border-paper-border bg-white shadow-sm">
+                    <div className="w-[82px] shrink-0 -rotate-2 overflow-hidden rounded-[8px] border border-paper-border bg-white shadow-sm">
                       <ScaledCvFrame
                         templateId={selectedTemplate}
                         colorTheme={selectedMeta.defaultTheme}
                         language={cvLanguage}
                         data={getDefaultDataForTemplate(selectedTemplate)}
                         baseWidth={794}
-                        baseHeight={1123}
+                        baseHeight={1040}
                       />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-[18px] sm:text-[21px] font-extrabold text-ink">
+                      <div className="text-[21px] font-extrabold text-ink">
                         {t('wizard.useTemplatePrefix')} {selectedMeta.name}
                       </div>
                       <p className="mt-1 text-[15.5px] leading-snug text-ink-body">
@@ -278,12 +280,12 @@ export const StartCvPage: React.FC = () => {
                       )}
                     </span>
 
-                    <div className="hidden sm:flex h-[116px] w-[82px] shrink-0 items-center justify-center rounded-[8px] border border-paper-border bg-white text-ink-inputBorder shadow-sm">
+                    <div className="flex h-[106px] w-[82px] shrink-0 items-center justify-center rounded-[8px] border border-paper-border bg-white text-ink-inputBorder shadow-sm">
                       <FileText className="h-11 w-11 stroke-[1.4]" />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-[18px] sm:text-[21px] font-extrabold text-ink">
+                      <div className="text-[21px] font-extrabold text-ink">
                         {t('wizard.startBlankTitle')}
                       </div>
                       <p className="mt-1 text-[15.5px] leading-snug text-ink-body">
@@ -305,6 +307,7 @@ export const StartCvPage: React.FC = () => {
               </div>
 
               {/* Bottom map + Chợ Lớn postcard decoration matching PC/04 */}
+              <BottomMapStripProp className="hidden lg:block -mt-6 ml-2 w-[610px] relative z-0" />
             </div>
 
             {/* Right 2x2 Template Picker Grid */}
@@ -345,9 +348,8 @@ export const StartCvPage: React.FC = () => {
                         language={cvLanguage}
                         data={getDefaultDataForTemplate(tpl.id)}
                         baseWidth={794}
-                        baseHeight={1123}
+                        baseHeight={760}
                       />
-                      <span className="block p-3 text-center text-base font-bold text-ink">{tpl.name}</span>
                     </button>
                   );
                 })}

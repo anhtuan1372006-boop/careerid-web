@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Briefcase, FileText, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { LeavesTopLeft } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BrushUnderline } from '@/components/ui/BrushUnderline';
 import { PageMeta } from '@/components/ui/PageMeta';
@@ -45,10 +46,11 @@ export const BlogPage: React.FC = () => {
         description="Kinh nghiệm viết CV, trình bày dự án, ứng tuyển và phát triển nghề nghiệp trên CareerID."
       />
 
-      <div className="relative min-h-[70vh] pb-14">
+      <div className="relative min-h-[968px] pb-14">
         <HeroBand variant="thin" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[35px]">
+          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[130px]" />
 
           {/* Header Row + Category Filter Chips matching PC/14 */}
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-[20px] lg:pl-[46px]">

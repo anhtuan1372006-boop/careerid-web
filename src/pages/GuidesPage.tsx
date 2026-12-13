@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ASSETS } from '@/assets';
+import { LeavesTopLeft } from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BookIcon } from '@/components/ui/BookIcon';
 import { BrushUnderline } from '@/components/ui/BrushUnderline';
@@ -41,10 +42,11 @@ export const GuidesPage: React.FC = () => {
         description="Hướng dẫn viết phần kinh nghiệm, trình bày dự án, CV cho người mới và soát lỗi trước khi gửi nhà tuyển dụng."
       />
 
-      <div className="relative min-h-[70vh] pb-14">
+      <div className="relative min-h-[968px] pb-14">
         <HeroBand variant="thin" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[38px]">
+          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[135px]" />
 
           {/* Hero Mint Banner with thin orange border matching PC/12 */}
           <section className="relative z-10 pt-[28px]">
@@ -52,12 +54,12 @@ export const GuidesPage: React.FC = () => {
               {/* Left heading + search input */}
               <div className="relative z-10 w-full lg:w-[54%] px-6 py-7 sm:px-10 lg:py-8">
                 <div className="flex items-center gap-4">
-                  <BookIcon size={48} className="hidden sm:block" />
+                  <BookIcon size={54} />
                   <div className="inline-block">
-                    <h1 className="text-[28px] sm:text-[40px] pc:text-[48px] font-extrabold leading-tight tracking-[-1px] text-ink-deep">
+                    <h1 className="text-[34px] sm:text-[48px] pc:text-[60px] font-extrabold leading-none tracking-[-1px] text-ink-deep">
                       {t('guides.title')}
                     </h1>
-                    <BrushUnderline color="orange" className="mt-1.5 w-full max-w-[390px]" />
+                    <BrushUnderline color="orange" className="mt-1.5 w-[260px] sm:w-[390px]" />
                   </div>
                 </div>
 
@@ -72,9 +74,9 @@ export const GuidesPage: React.FC = () => {
                       type="search"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Tìm hướng dẫn"
+                      placeholder={t('guides.searchPlaceholder')}
                       aria-label={t('guides.searchPlaceholder')}
-                      className="min-w-0 w-full bg-transparent px-2 text-[15px] sm:text-[17px] text-ink placeholder:text-ink-placeholder focus:outline-none"
+                      className="w-full bg-transparent px-3 text-[18px] text-ink placeholder:text-ink-placeholder focus:outline-none"
                     />
                     <button
                       type="submit"
@@ -88,11 +90,11 @@ export const GuidesPage: React.FC = () => {
               </div>
 
               {/* Right photo (Nga Ho at café, sunglasses pop subtly above top border matching PC/12!) */}
-              <div className="relative w-full lg:w-[48%] lg:self-stretch overflow-hidden rounded-b-[22px] lg:rounded-bl-none lg:rounded-r-[22px]">
+              <div className="relative w-full lg:w-[48%] lg:-mt-[34px] self-end overflow-hidden rounded-b-[22px] lg:rounded-bl-none lg:rounded-r-[22px]">
                 <img
                   src={ASSETS.guideHero}
                   alt="Nga Ho lập kế hoạch dự án và viết CV tại quán cà phê"
-                  className="h-[220px] sm:h-[260px] lg:h-full w-full object-cover object-top"
+                  className="h-[220px] sm:h-[260px] lg:h-[282px] w-full object-cover object-top"
                 />
               </div>
             </div>

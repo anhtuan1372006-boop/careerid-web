@@ -18,11 +18,6 @@ import { useTranslation } from 'react-i18next';
 import { ASSETS } from '@/assets';
 import { CvRenderer, type CvRenderVariant } from '@/components/cv/CvRenderer';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
-import {
-  BooksRightProp,
-  CameraBottomLeftProp,
-  LeavesTopLeft,
-} from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BookIcon } from '@/components/ui/BookIcon';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
@@ -190,11 +185,10 @@ export const MyCvsPage: React.FC = () => {
         </div>
       )}
 
-      <div className="relative min-h-[968px]">
+      <div className="relative min-h-[70vh]">
         <HeroBand variant="thin" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-6 lg:px-[24px]">
-          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[135px]" />
 
           {/* Top Workspace: Left Sidebar + Main CV Grid */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[216px_1fr] gap-6 pt-[26px]">
@@ -436,8 +430,6 @@ export const MyCvsPage: React.FC = () => {
         {/* Bottom Lilac Wave Section: "Mẫu bạn có thể thử" matching PC/07 */}
         <section className="relative mt-5 overflow-hidden bg-gradient-to-b from-transparent via-[#EBE1FA]/85 to-[#E2D4F8] pt-5 pb-6">
           <div className="relative mx-auto max-w-[1536px] px-4 sm:px-8 lg:pl-[256px] lg:pr-[92px]">
-            <CameraBottomLeftProp className="hidden xl:block absolute left-0 bottom-0 z-20 w-[240px]" />
-            <BooksRightProp className="hidden xl:block absolute right-0 bottom-0 z-10 w-[105px]" />
 
             <div className="relative z-10 flex items-center gap-3">
               <BookIcon size={36} />

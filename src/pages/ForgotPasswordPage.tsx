@@ -6,8 +6,7 @@ import { z } from 'zod';
 import { ExternalLink, Mail, MailCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { ASSETS } from '@/assets';
-import { RibbonSlogan } from '@/components/decorations/Decorations';
+import { PhotoStack } from './PhotoStack';
 import { Modal } from '@/components/ui/Modal';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getAppBaseUrl } from '@/config/env';
@@ -69,7 +68,7 @@ export const ForgotPasswordPage: React.FC = () => {
         description="Nhập email của bạn để nhận liên kết đặt lại mật khẩu CareerID."
       />
 
-      <div className="relative min-h-[calc(100vh-56px)] lg:min-h-[968px] overflow-hidden bg-paper">
+      <div className="relative min-h-[calc(100vh-56px)]  overflow-hidden bg-paper">
         {/* Top mint band matching PC/10 */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[280px] bg-gradient-to-r from-paper via-[#C3F6EA] to-[#B0F3E4]"
@@ -80,12 +79,11 @@ export const ForgotPasswordPage: React.FC = () => {
           aria-hidden="true"
         />
 
-        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-stretch min-h-[calc(100vh-56px)] lg:min-h-[968px]">
-          <RibbonSlogan className="hidden md:block absolute left-0 top-[24px] z-20 w-[410px] pc:w-[465px]" />
+        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-stretch min-h-[calc(100vh-56px)] ">
 
           {/* Left Form Column matching PC/10 */}
-          <div className="relative z-20 flex w-full lg:w-[590px] shrink-0 flex-col justify-start px-5 pt-16 pb-12 sm:px-10 lg:pl-[58px] lg:pr-4 lg:pt-[235px]">
-            <h1 className="text-[40px] sm:text-[54px] font-extrabold leading-tight tracking-[-1px] text-ink-deep">
+          <div className="relative z-20 flex w-full lg:w-[48%] shrink-0 flex-col justify-start px-5 pt-16 pb-12 sm:px-10 lg:pl-[58px] lg:pr-4 lg:pt-32">
+            <h1 className="text-[34px] sm:text-[44px] font-extrabold leading-tight tracking-[-1px] text-ink-deep">
               {t('auth.forgotTitle')}
             </h1>
             <p className="mt-3 text-[19px] sm:text-[21px] text-ink-body">
@@ -141,13 +139,7 @@ export const ForgotPasswordPage: React.FC = () => {
           </div>
 
           {/* Right Collage (CVs + Wax-sealed envelope + Chợ Lớn postcard + pen) */}
-          <div className="hidden lg:block relative flex-1 overflow-visible">
-            <img
-              src={ASSETS.forgotCollage}
-              alt="Minh họa khôi phục mật khẩu CareerID"
-              className="pointer-events-none absolute -left-[185px] top-0 h-[962px] w-[1146px] max-w-none object-contain"
-            />
-          </div>
+          <PhotoStack mode="recover" />
         </div>
       </div>
 

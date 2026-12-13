@@ -1,19 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, Home } from 'lucide-react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowRight, Check, ChevronRight, Home, ZoomIn, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ScaledCvFrame } from '@/components/cv/ScaledCvFrame';
-import {
-  CameraProp,
-  LeavesTopLeft,
-  MapFoldedProp,
-  PolaroidPostcardProp,
-} from '@/components/decorations/Decorations';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BookIcon } from '@/components/ui/BookIcon';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { getDefaultDataForTemplate, SIMILAR_CARDS_DATA } from '@/content/sample-cvs';
-import { COLOR_THEMES, TEMPLATES_META } from '@/cv-templates/themes';
+import { COLOR_THEMES, STUDIO_THEME_IDS, TEMPLATES_META } from '@/cv-templates/themes';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import type { ColorTheme, TemplateId } from '@/types/cv';
@@ -28,13 +22,18 @@ export const TemplateDetailPage: React.FC = () => {
   const user = useAuthStore((s) => s.user);
   const createCv = useCvStore((s) => s.createCv);
 
+  const [search] = useSearchParams();
+  const style = search.get('kieu');
+  const displayStyle = style === 'doanh-nghiep' || style === 'sang-tao' || style === 'quoc-te' ? style : undefined;
+  const preview = React.useRef<HTMLDialogElement>(null);
   const meta = useMemo(() => TEMPLATES_META.find((m) => m.slug === slug), [slug]);
-  const [selectedColor, setSelectedColor] = useState<ColorTheme>(meta?.defaultTheme || 'mint');
+  const initialColor = displayStyle ? ({ 'doanh-nghiep': 'emerald', 'sang-tao': 'terracotta', 'quoc-te': 'navy' } as const)[displayStyle] : meta?.defaultTheme || 'mint';
+  const [selectedColor, setSelectedColor] = useState<ColorTheme>(initialColor);
 
   // Keep default theme synced if route slug changes
   React.useEffect(() => {
-    if (meta) setSelectedColor(meta.defaultTheme);
-  }, [meta]);
+    setSelectedColor(initialColor);
+  }, [meta, initialColor]);
 
   if (!meta) {
     return <NotFoundPage />;
@@ -48,6 +47,7 @@ export const TemplateDetailPage: React.FC = () => {
       ownerId: user?.id ?? null,
       templateId: meta.id,
       colorTheme: selectedColor,
+      displayStyle,
       language: 'vi',
       title: `CV ${meta.name}`,
     });
@@ -61,19 +61,15 @@ export const TemplateDetailPage: React.FC = () => {
         description={`${meta.detailSubtitle} Dùng ngay mẫu CV ${meta.name} trên CareerID.`}
       />
 
-      <div className="relative min-h-[968px] pb-12">
+      <div className="relative min-h-[70vh] pb-12">
         <HeroBand variant="thin" />
 
         <div className="relative mx-auto max-w-[1536px] px-4 sm:px-8 lg:px-[56px] pc:px-[62px]">
-          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-10 w-[145px]" />
-          <PolaroidPostcardProp className="hidden xl:block absolute right-[20px] top-[90px] z-10 w-[335px] drop-shadow-md" />
-          <CameraProp className="hidden xl:block absolute left-0 bottom-[26px] z-20 w-[135px] drop-shadow-lg" />
-          <MapFoldedProp className="hidden xl:block absolute left-0 bottom-0 z-10 w-[155px]" />
 
           {/* Breadcrumb matching PC/03 */}
           <nav
             aria-label="Breadcrumb"
-            className="relative z-10 flex items-center gap-2 pt-[18px] pl-2 sm:pl-[44px] text-[18px] text-ink-body"
+            className="relative z-10 flex items-center gap-2 pt-[18px] flex-wrap text-[16px] text-ink-body"
           >
             <Link to="/" className="hover:text-brand-orange" aria-label="Trang chủ">
               <Home className="h-[18px] w-[18px]" />
@@ -87,7 +83,7 @@ export const TemplateDetailPage: React.FC = () => {
           </nav>
 
           {/* 2-Column Hero Detail Layout */}
-          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,605px)_1fr] gap-8 pc:gap-[46px] items-start">
+          <div className="relative z-10 mt-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 pc:gap-[46px] items-start">
             {/* Left: Large Live CV inside Orange Hardcover Notebook Frame */}
             <div className="relative">
               <div
@@ -98,16 +94,32 @@ export const TemplateDetailPage: React.FC = () => {
               >
                 <div className="overflow-hidden rounded-[12px] border border-[#E5DDD4] bg-white shadow-inner">
                   <ScaledCvFrame
-                    templateId={meta.id}
+                    displayStyle={displayStyle} templateId={meta.id}
                     colorTheme={selectedColor}
                     language="vi"
                     data={sampleData}
                     variant="standard"
                     baseWidth={794}
-                    baseHeight={1098}
+                    baseHeight={1123}
                   />
                 </div>
               </div>
+              <button type="button" className="btn-outline-ink mx-auto mt-5 flex min-h-[46px] bg-white px-5" onClick={() => preview.current?.showModal()}>
+                <ZoomIn size={19}/> Phóng to CV
+              </button>
+              <dialog ref={preview} aria-label="Xem CV cỡ lớn" className="m-auto w-[840px] max-w-[96vw] overflow-hidden rounded-2xl bg-paper shadow-xl backdrop:bg-black/60">
+                <div className="flex items-center justify-between p-3 pl-5 font-bold text-ink">
+                  {meta.name}
+                  <button type="button" className="flex items-center gap-2 rounded-lg bg-white p-3" onClick={() => preview.current?.close()}>
+                    Đóng <X size={19}/>
+                  </button>
+                </div>
+                <div className="max-h-[75dvh] overflow-auto overscroll-contain" tabIndex={0}>
+                  <div className="mx-auto w-[794px]">
+                    <ScaledCvFrame displayStyle={displayStyle} templateId={meta.id} colorTheme={selectedColor} language="vi" data={sampleData} variant="standard" explicitWidth={794}/>
+                  </div>
+                </div>
+              </dialog>
             </div>
 
             {/* Right: Metadata, Color Swatches, CTA, and Similar Templates */}
@@ -115,7 +127,7 @@ export const TemplateDetailPage: React.FC = () => {
               <div className="max-w-[540px]">
                 <div className="flex items-center gap-3.5">
                   <BookIcon size={46} />
-                  <h1 className="text-[34px] sm:text-[42px] pc:text-[48px] font-extrabold leading-tight tracking-tight text-ink-deep">
+                  <h1 className="text-[27px] sm:text-[38px] pc:text-[44px] font-extrabold leading-tight tracking-tight text-ink-deep">
                     Mẫu CV {meta.name}
                   </h1>
                 </div>
@@ -126,11 +138,11 @@ export const TemplateDetailPage: React.FC = () => {
                 {/* Color Picker Swatches matching PC/03 */}
                 <div className="mt-7">
                   <h2 className="text-[22px] font-bold text-ink">{t('templates.chooseColor')}</h2>
-                  <div className="mt-3.5 flex flex-wrap items-center gap-4">
-                    {THEME_OPTIONS.map((themeKey) => {
+                  <div className="mt-3.5 grid grid-cols-3 gap-2 sm:gap-4">
+                    {(displayStyle ? STUDIO_THEME_IDS : THEME_OPTIONS).map((themeKey) => {
                       const pal = COLOR_THEMES[themeKey];
                       const active = selectedColor === themeKey;
-                      const label =
+                      const label = displayStyle ? pal.label :
                         themeKey === 'mint'
                           ? t('templates.colorMint')
                           : themeKey === 'lilac'
@@ -140,8 +152,9 @@ export const TemplateDetailPage: React.FC = () => {
                         <button
                           key={themeKey}
                           type="button"
-                          onClick={() => setSelectedColor(themeKey)}
-                          className={`relative flex w-[124px] flex-col items-center rounded-[16px] border-2 bg-paper-card p-1.5 pb-2.5 transition-all ${
+                          aria-pressed={active}
+                        onClick={() => setSelectedColor(themeKey)}
+                          className={`relative flex min-w-0 flex-col items-center rounded-[16px] border-2 bg-paper-card p-1.5 pb-2.5 transition-all ${
                             active
                               ? 'border-brand-border shadow-card-sm'
                               : 'border-paper-border hover:border-ink-inputBorder'
@@ -169,7 +182,7 @@ export const TemplateDetailPage: React.FC = () => {
                               />
                             </svg>
                           </div>
-                          <span className="mt-2 text-[15.5px] font-semibold text-ink">{label}</span>
+                          <span className="mt-2 text-[13px] sm:text-[15.5px] font-semibold text-ink">{label}</span>
                         </button>
                       );
                     })}
@@ -181,7 +194,7 @@ export const TemplateDetailPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleUseTemplate}
-                    className="btn-primary h-[52px] min-w-[260px] rounded-[12px] px-7 text-[21px] font-bold"
+                    className="btn-primary h-[52px] w-full sm:w-auto sm:min-w-[260px] rounded-[12px] px-7 text-[21px] font-bold"
                   >
                     <span>{t('templates.useTemplate')}</span>
                     <ArrowRight className="h-5 w-5" />
@@ -197,7 +210,7 @@ export const TemplateDetailPage: React.FC = () => {
                 <h2 className="text-[28px] pc:text-[31px] font-extrabold text-ink-deep">
                   {t('templates.similarStyle')}
                 </h2>
-                <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {similarTemplates.map((sim) => {
                     const simData =
                       sim.id === 'toi-gian' || sim.id === 'sang-tao' || sim.id === 'phan-tich'
@@ -221,8 +234,9 @@ export const TemplateDetailPage: React.FC = () => {
                               : 'standard'
                           }
                           baseWidth={794}
-                          baseHeight={935}
+                          baseHeight={1123}
                         />
+                        <span className="block p-2 text-center font-semibold text-ink">{sim.name}</span>
                       </Link>
                     );
                   })}

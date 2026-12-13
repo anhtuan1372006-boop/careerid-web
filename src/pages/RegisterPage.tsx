@@ -6,8 +6,7 @@ import { z } from 'zod';
 import { CheckCircle2, Cloud, Eye, EyeOff, HardDrive } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
-import { ASSETS } from '@/assets';
-import { CameraProp, LeavesTopLeft, MapFoldedProp } from '@/components/decorations/Decorations';
+import { PhotoStack } from './PhotoStack';
 import { HeroBand } from '@/components/layout/HeroBand';
 import { BookIcon } from '@/components/ui/BookIcon';
 import { PageMeta } from '@/components/ui/PageMeta';
@@ -120,16 +119,13 @@ export const RegisterPage: React.FC = () => {
         description="Đăng ký miễn phí tài khoản CareerID để xây dựng hồ sơ số 8 học kỳ và xuất CV PDF chuyên nghiệp."
       />
 
-      <div className="relative min-h-[calc(100vh-60px)] lg:min-h-[968px] overflow-hidden bg-paper">
+      <div className="relative min-h-[calc(100vh-60px)]  overflow-hidden bg-paper">
         <HeroBand variant="thin" />
 
-        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-stretch min-h-[calc(100vh-60px)] lg:min-h-[968px]">
-          <LeavesTopLeft className="hidden md:block absolute left-0 top-0 z-20 w-[135px]" />
-          <CameraProp className="hidden xl:block absolute left-[46px] bottom-[8px] z-20 w-[185px] drop-shadow-lg" />
-          <MapFoldedProp className="hidden xl:block absolute left-[185px] bottom-0 z-10 w-[170px]" />
+        <div className="relative mx-auto flex max-w-[1536px] flex-col lg:flex-row items-stretch min-h-[calc(100vh-60px)] ">
 
           {/* Left Form Column */}
-          <div className="relative z-10 flex w-full lg:w-[510px] shrink-0 flex-col justify-start px-5 pt-8 pb-12 sm:px-10 lg:pl-[46px] lg:pr-5 lg:pt-[56px]">
+          <div className="relative z-10 flex w-full lg:w-[48%] shrink-0 flex-col justify-start px-5 pt-8 pb-12 sm:px-10 lg:pl-[7%] lg:pr-9 lg:pt-[56px]">
             <div className="flex items-center gap-3.5 pl-1">
               <BookIcon size={44} />
               <h1 className="text-[32px] sm:text-[42px] font-extrabold leading-none text-ink-deep">
@@ -394,13 +390,7 @@ export const RegisterPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="hidden lg:block relative flex-1 overflow-hidden">
-            <img
-              src={ASSETS.registerCollage}
-              alt="Minh họa tạo CV cùng CareerID"
-              className="h-full w-full object-cover object-left"
-            />
-          </div>
+          <PhotoStack mode="register" />
         </div>
       </div>
     </>

@@ -26,6 +26,9 @@ CROPS = {
     'pick-toi-gian': ('PC/04-Bat-dau-tao-CV.png', (1110, 272, 1487, 634)),
     'pick-sang-tao': ('PC/04-Bat-dau-tao-CV.png', (726, 660, 1083, 1004)),
     'pick-phan-tich': ('PC/04-Bat-dau-tao-CV.png', (1110, 660, 1487, 1004)),
+    # PC/13 – Bài hướng dẫn: Mẫu CV áp dụng
+    'guide-hanh-trinh': ('PC/13-Bai-huong-dan.png', (1090, 229, 1498, 530)),
+    'guide-phan-tich': ('PC/13-Bai-huong-dan.png', (1092, 597, 1498, 903)),
     # PC/06 – Xem trước: Kiểu hiển thị
     'style-hanh-trinh': ('PC/06-Xem-truoc-va-tai-CV.png', (1042, 672, 1181, 858)),
     'style-hien-dai': ('PC/06-Xem-truoc-va-tai-CV.png', (1203, 671, 1338, 858)),

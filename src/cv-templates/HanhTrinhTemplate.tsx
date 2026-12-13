@@ -33,6 +33,7 @@ export type HanhTrinhVariant =
   | 'preview-rich'
   | 'home-book'
   | 'detail-page'
+  | 'preview-sheet'
   | 'home-card'
   | 'draft-lilac'
   | 'mobile-book'
@@ -117,6 +118,155 @@ export const HanhTrinhTemplate: React.FC<Props> = ({
     hobbies,
     gallery,
   } = data;
+
+  // PREVIEW SHEET (PC/06) — trang CV trong khung xem trước, đo từ ảnh mẫu, khung gốc 610×705px
+  if (variant === 'preview-sheet') {
+    const exp = experiences[0];
+    const ed = education[0];
+    const projs = projects.filter((p) => hasText(p.name)).slice(0, 2);
+    const sk = skills.filter((s) => hasText(s.name)).slice(0, 5);
+    const cert = certificates.find((c) => hasText(c.name));
+    const hob = hobbies.filter((h) => hasText(h.name)).slice(0, 3);
+    const mintFamily = colorTheme === 'mint' || colorTheme === 'emerald';
+    const green = mintFamily ? '#0B6E14' : theme.heading;
+    const topTint = mintFamily ? '#BFEBC0' : theme.waveBottom;
+    const Heading = ({ children, className, lineWidth }: { children: React.ReactNode; className: string; lineWidth?: string }) => (
+      <div className={`absolute ${className}`}>
+        <h3 className="text-[18.5px] font-extrabold uppercase leading-[24px] tracking-[-0.2px]" style={{ color: green }}>{children}</h3>
+        <div className="mt-[2px] h-[1.5px]" style={{ backgroundColor: mintFamily ? '#9FCFA3' : theme.line, width: lineWidth ?? '100%' }} />
+      </div>
+    );
+    return (
+      <div className="relative h-[705px] w-full overflow-hidden bg-white font-sans text-[#1F2A28]">
+        <svg className="absolute right-0 top-0 h-[125px] w-[420px]" viewBox="0 0 420 125" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 H420 V122 C360 112 300 70 230 50 C160 30 60 22 0 0 Z" fill={topTint} opacity="0.55" />
+          <path d="M120 0 H420 V96 C370 70 330 40 260 26 C200 14 160 8 120 0 Z" fill={topTint} opacity="0.55" />
+        </svg>
+        <svg className="absolute bottom-0 right-0 h-[40px] w-[110px]" viewBox="0 0 110 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 40 C30 20 70 6 110 0 V40 Z" fill="#D9BFF7" opacity="0.8" />
+        </svg>
+
+        {personal.avatar && (
+          <img src={personal.avatar} alt={personal.fullName} className="absolute left-[15px] top-[15px] h-[187px] w-[172px] rounded-[22px] object-cover" />
+        )}
+        <h2 className="absolute left-[203px] top-[38px] text-[45px] font-extrabold uppercase leading-[1.1] tracking-[-0.5px]" style={{ color: green }}>
+          {personal.fullName}
+        </h2>
+        <p className="absolute left-[204px] top-[92px] text-[20px] font-semibold leading-[26px]" style={{ color: theme.roleColor }}>
+          {personal.jobTitle}
+        </p>
+        <div className="absolute left-[211px] top-[136px] space-y-[11px] text-[14.2px] leading-[19px] text-[#1F2A28]">
+          {personal.email && (
+            <div className="flex items-center gap-[15px]"><Mail className="h-[18px] w-[18px] shrink-0" strokeWidth={1.6} /><span>{personal.email}</span></div>
+          )}
+          {personal.website && (
+            <div className="flex items-center gap-[15px]"><Globe className="h-[18px] w-[18px] shrink-0" strokeWidth={1.6} /><span>{personal.website}</span></div>
+          )}
+        </div>
+
+        {exp && (
+          <>
+            <Heading className="left-[30px] top-[220px] w-[310px]">{language === 'vi' ? 'Kinh nghiệm làm việc' : labels.experience}</Heading>
+            <div className="absolute left-[38.5px] top-[270px] h-[100px] w-[1.5px]" style={{ backgroundColor: '#1F2A28', opacity: 0.55 }} />
+            <span className="absolute left-[35px] top-[264px] h-[8px] w-[8px] rounded-full" style={{ backgroundColor: theme.dot }} />
+            <div className="absolute left-[67px] top-[257px] w-[290px]">
+              <div className="text-[14.2px] font-bold leading-[19px] text-[#14201E]">
+                {exp.company} <span className="mx-[3px]">·</span> {exp.startYear}–{exp.current ? labels.present : exp.endYear}
+              </div>
+              <div className="mt-[1px] text-[12.6px] leading-[17px] text-[#1F2A28]">{exp.position}</div>
+              <ul className="mt-[4px] text-[11px] leading-[16px] tracking-[-0.1px] text-[#1F2A28]">
+                {cleanBullets(exp.bullets).slice(0, 3).map((b, i) => (
+                  <li key={i} className="relative pl-[21px]">
+                    <span className="absolute left-[6px] top-[5.5px] h-[5.5px] w-[5.5px] rounded-full" style={{ backgroundColor: theme.dot }} />
+                    <span className="line-clamp-2">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        )}
+
+        {ed && (
+          <>
+            <Heading className="left-[30px] top-[399px] w-[310px]">{labels.education}</Heading>
+            <div className="absolute left-[38.5px] top-[440px] h-[42px] w-[1.5px]" style={{ backgroundColor: '#1F2A28', opacity: 0.55 }} />
+            <span className="absolute left-[35px] top-[440px] h-[8px] w-[8px] rounded-full" style={{ backgroundColor: '#1F2A28' }} />
+            <div className="absolute left-[67px] top-[434px] w-[300px]">
+              <div className="text-[13.4px] font-bold leading-[19px] text-[#14201E]">{ed.degree}</div>
+              <div className="mt-[1px] text-[11.2px] leading-[17px] text-[#1F2A28]">
+                {ed.school} <span className="mx-[3px]">·</span> {ed.startYear}–{ed.endYear}
+              </div>
+            </div>
+          </>
+        )}
+        <img src={ASSETS.lineArtBuilding} alt="" className="pointer-events-none absolute left-[262px] top-[468px] w-[100px] opacity-90" />
+
+        {gallery?.[0] && (
+          <div className="absolute left-[12px] top-[516px] h-[172px] w-[350px] bg-white p-[5px] shadow-[0_4px_14px_rgba(0,0,0,0.18)]">
+            <img src={gallery[0]} alt="" className="h-full w-full object-cover" />
+          </div>
+        )}
+        {projs[0]?.image && (
+          <div className="absolute left-[190px] top-[536px] h-[150px] w-[172px] -rotate-[3deg] bg-white p-[4px] shadow-[0_6px_16px_rgba(0,0,0,0.22)]">
+            <img src={projs[0].image} alt="" className="h-full w-full object-cover" />
+          </div>
+        )}
+
+        {sk.length > 0 && (
+          <>
+            <Heading className="left-[374px] top-[216px] w-[210px]">{labels.skills}</Heading>
+            <div className="absolute left-[374px] top-[251px] flex max-h-[78px] w-[228px] flex-wrap gap-x-[7px] gap-y-[6px] overflow-hidden">
+              {sk.map((s) => (
+                <span key={s.id} className="flex h-[22px] items-center rounded-[11px] border px-[9px] text-[10px] leading-none text-[#1F2A28]" style={{ borderColor: '#E3E0D8', backgroundColor: '#F7F5F0' }}>
+                  {s.name}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+
+        {projs.length > 0 && (
+          <>
+            <Heading className="left-[374px] top-[347px] w-[220px]">{language === 'vi' ? 'Dự án tiêu biểu' : labels.projects}</Heading>
+            {projs.map((p, i) => (
+              <div key={p.id} className="absolute left-[375px] w-[232px]" style={{ top: 382 + i * 70 }}>
+                {p.image && <img src={p.image} alt={p.name} className="absolute left-0 top-0 h-[60px] w-[90px] object-cover" />}
+                <div className="ml-[101px]">
+                  <div className="text-[11px] font-bold leading-[15px] text-[#14201E]">{p.name}</div>
+                  <p className="line-clamp-3 text-[10px] leading-[14px] text-[#1F2A28]">{p.description}</p>
+                </div>
+              </div>
+            ))}
+          </>
+        )}
+
+        {cert && (
+          <>
+            <Heading className="left-[375px] top-[524px] w-[220px]">{labels.certificates}</Heading>
+            <Award className="absolute left-[382px] top-[557px] h-[22px] w-[22px] text-[#1F2A28]" strokeWidth={1.4} />
+            <div className="absolute left-[418px] top-[554px] w-[185px]">
+              <div className="text-[11px] font-bold leading-[15px] text-[#14201E]">{cert.name}</div>
+              <div className="text-[10px] leading-[15px] text-[#1F2A28]">{[cert.issuer, cert.year].filter(Boolean).join(' · ')}</div>
+            </div>
+          </>
+        )}
+
+        {hob.length > 0 && (
+          <>
+            <Heading className="left-[375px] top-[592px] w-[220px]">{labels.hobbies}</Heading>
+            <div className="absolute left-[372px] top-[622px] grid w-[228px] grid-cols-3 text-center">
+              {hob.map((h) => (
+                <div key={h.id} className="flex flex-col items-center">
+                  <span className="scale-[0.8]"><HobbyIcon name={h.icon} /></span>
+                  <span className="mt-[1px] text-[10px] leading-[13px] text-[#1F2A28]">{h.name}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
 
   // 1. HOME CARD (PC/01 bottom card 1 — full left vertical photo!)
   if (variant === 'home-card') {

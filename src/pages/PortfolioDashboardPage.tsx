@@ -5,6 +5,7 @@ import {
   ArrowRight,
   CalendarRange,
   CheckCircle2,
+  FileArchive,
   FileText,
   Paperclip,
   Plus,
@@ -14,6 +15,8 @@ import {
 } from 'lucide-react';
 import { PortfolioShell } from '@/components/layout/PortfolioShell';
 import { PageMeta } from '@/components/ui/PageMeta';
+import { PlanPill } from '@/components/billing/BillingBits';
+import { useEntitlements } from '@/hooks/useEntitlements';
 import { TrustBadge } from '@/cv-templates/CvHelpers';
 import { hasEvidence, resolveEntryTrustLevel, splitNormalizedSkills } from '@/services/portfolioSeed';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -27,6 +30,7 @@ export const PortfolioDashboardPage: React.FC = () => {
   const entries = usePortfolioStore((s) => s.entries);
   const cvs = useCvStore((s) => s.cvs);
   const refreshCvs = useCvStore((s) => s.refresh);
+  const ent = useEntitlements();
 
   useEffect(() => {
     refreshCvs(user?.id ?? null);
@@ -142,6 +146,30 @@ export const PortfolioDashboardPage: React.FC = () => {
               </Link>
             </div>
           )}
+        </div>
+
+        {/* CV số hoàn chỉnh */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-[22px] border border-mint-line/60 bg-gradient-to-r from-[#062E24] via-[#0E3B30] to-[#1F5A49] p-5 text-white shadow-card-sm">
+          <div className="flex items-center gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-white/10 text-mint-hero">
+              <FileArchive className="h-6 w-6" />
+            </span>
+            <div>
+              <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wider text-mint-hero">
+                CV số hoàn chỉnh <PlanPill plus={ent.isPlus} />
+              </div>
+              <div className="text-[18px] font-extrabold leading-snug">Đóng gói toàn bộ hồ sơ, minh chứng và CV vào một tệp duy nhất</div>
+              <div className="text-[13.5px] text-white/75">Gửi nhà tuyển dụng qua email, mở được trên mọi thiết bị, tự kiểm tra toàn vẹn bằng SHA-256.</div>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Link to="/cv-so-mau" className="inline-flex h-[42px] items-center gap-1.5 rounded-[11px] border border-white/30 px-4 text-[14px] font-semibold text-white hover:bg-white/10">
+              Xem mẫu
+            </Link>
+            <Link to="/ho-so-so" className="btn-primary h-[42px] px-4 text-[14px]">
+              Tạo tệp Hồ sơ số <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
         {/* Metrics Row */}

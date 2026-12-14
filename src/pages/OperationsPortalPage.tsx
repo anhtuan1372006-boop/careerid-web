@@ -15,6 +15,14 @@ import { PageMeta } from '@/components/ui/PageMeta';
 import { supabaseService, type AuditLogRow, type StaffQueueResponse } from '@/services/supabase';
 import { useAuthStore } from '@/store/useAuthStore';
 import type { CredentialRow } from '@/types/portfolio';
+import {
+  AdminOrdersPanel,
+  AdminProgramsPanel,
+  PartnerProgramsPanel,
+  PaymentSettingsPanel,
+  ReviewQueuePanel,
+} from '@/components/billing/OpsBillingPanels';
+import { ProgramReportView } from '@/pages/ProgramPage';
 
 export const OperationsPortalPage: React.FC = () => {
   const user = useAuthStore((s) => s.user);
@@ -79,6 +87,7 @@ export const OperationsPortalPage: React.FC = () => {
         const list = await supabaseService.listPartnerCredentials(user.id);
         setIssuedList(list);
       } else if (member.role === 'admin' || member.role === 'moderator') {
+        // Chuyên gia (expert) chỉ dùng hàng đợi Hỗ trợ CV bên dưới.
         const q = (await supabaseService.runStaffAction('queue')) as StaffQueueResponse;
         setQueue(q);
       }
@@ -199,7 +208,7 @@ export const OperationsPortalPage: React.FC = () => {
               Để thử nghiệm quy trình Đối tác phát chứng nhận hàng loạt hoặc Kiểm duyệt báo cáo, quản
               trị cơ sở dữ liệu cần thêm <code>user_id</code> của tài khoản này vào bảng{' '}
               <code>public.staff</code> trên Supabase (vai trò <code>partner</code>,{' '}
-              <code>moderator</code> hoặc <code>admin</code>).
+              <code>moderator</code>, <code>expert</code> (chuyên gia Hỗ trợ CV) hoặc <code>admin</code>).
             </p>
           </div>
         ) : needsMfa ? (
@@ -297,7 +306,10 @@ export const OperationsPortalPage: React.FC = () => {
                 </div>
               ))}
             </div>
+            <PartnerProgramsPanel renderReport={(report) => <ProgramReportView report={report} />} />
           </div>
+        ) : staff.role === 'expert' ? (
+          <ReviewQueuePanel role="expert" staffName={user?.fullName || staff.organization} />
         ) : (
           <div className="space-y-6">
             {queue && (
@@ -368,6 +380,16 @@ export const OperationsPortalPage: React.FC = () => {
                 </div>
               ))}
             </section>
+
+            <ReviewQueuePanel role={staff.role} staffName={user?.fullName || staff.organization} />
+
+            {staff.role === 'admin' && (
+              <>
+                <AdminOrdersPanel />
+                <PaymentSettingsPanel />
+                <AdminProgramsPanel />
+              </>
+            )}
 
             {staff.role === 'admin' && (
               <section className="career-card p-6 space-y-4">

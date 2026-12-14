@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from "react";
+import { useEntitlements } from "@/hooks/useEntitlements";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -54,7 +55,7 @@ import type {
 } from "@/types/cv";
 import { NotFoundPage } from "./NotFoundPage";
 
-type StudioExportMode = "vector-pdf" | "png" | "raster-pdf";
+type StudioExportMode = "vector-pdf" | "png" | "raster-pdf" | "docx";
 
 const DISPLAY_STYLE_OPTIONS: Array<{
   id: DisplayStyle;
@@ -105,6 +106,7 @@ export const CvPreviewPage: React.FC = () => {
     );
   }, [id, cvs, getCv]);
 
+  const ent = useEntitlements();
   const [exportMode, setExportMode] = useState<StudioExportMode>("vector-pdf");
   const [paperSize, setPaperSize] = useState<PaperSize>("a4");
   const [displayStyle, setDisplayStyle] = useState<DisplayStyle>(
@@ -167,6 +169,10 @@ export const CvPreviewPage: React.FC = () => {
   const strength = evaluateCvStrength(cvFromStore.data, Boolean(activeQrUrl));
 
   const openPolishModal = () => {
+    if (!ent.canPolishWholeCv) {
+      ent.requirePlus("ai_polish");
+      return;
+    }
     if (!consents.aiAssist && user) {
       void updateConsents({ aiAssist: true });
     }
@@ -269,9 +275,17 @@ export const CvPreviewPage: React.FC = () => {
   };
 
   const handleExport = async () => {
+    if (exportMode === "docx" && !ent.canExportDocx) {
+      ent.requirePlus("docx");
+      return;
+    }
     setExporting(true);
     try {
-      if (exportMode === "vector-pdf") {
+      if (exportMode === "docx") {
+        const { exportCvDocx } = await import("@/services/docxExport");
+        const fileName = await exportCvDocx(cvFromStore);
+        toast.success(`Đã tải ${fileName} (Word).`);
+      } else if (exportMode === "vector-pdf") {
         const fileName = await exportVectorCvPdf({
           title: cvFromStore.title,
           templateId: cvFromStore.templateId,
@@ -613,6 +627,9 @@ export const CvPreviewPage: React.FC = () => {
                         <option value="vector-pdf">PDF</option>
                         <option value="png">PNG</option>
                         <option value="raster-pdf">PDF ảnh</option>
+                        <option value="docx">
+                          {ent.canExportDocx ? "Word (DOCX)" : "Word (DOCX) · Plus"}
+                        </option>
                       </select>
                       <ChevronDown
                         className="pointer-events-none absolute right-[16px] top-1/2 h-[20px] w-[20px] -translate-y-1/2 text-ink"
@@ -663,6 +680,8 @@ export const CvPreviewPage: React.FC = () => {
                       ? "Đang tạo tệp…"
                       : exportMode === "png"
                         ? "Tải PNG"
+                        : exportMode === "docx"
+                          ? "Tải Word"
                         : exportMode === "raster-pdf"
                           ? "Tải PDF ảnh"
                           : "Tải PDF"}

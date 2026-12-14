@@ -22,6 +22,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
 import type { ShareLinkRow } from '@/types/portfolio';
+import { useEntitlements } from '@/hooks/useEntitlements';
 
 export const ShareManagerPage: React.FC = () => {
   const user = useAuthStore((s) => s.user);
@@ -30,6 +31,7 @@ export const ShareManagerPage: React.FC = () => {
   const cvs = useCvStore((s) => s.cvs);
   const refreshCvs = useCvStore((s) => s.refresh);
   const updateCv = useCvStore((s) => s.updateCv);
+  const ent = useEntitlements();
 
   const shareableEntries = entries.filter((e) => !e.draft);
 
@@ -85,6 +87,10 @@ export const ShareManagerPage: React.FC = () => {
     const chosen = shareableEntries.filter((item) => selectedIds.includes(item.id));
     if (chosen.length === 0) {
       toast.error('Hãy chọn ít nhất 1 trải nghiệm hoàn chỉnh để chia sẻ.');
+      return;
+    }
+    if (!ent.canCreateShareLink(links.length)) {
+      ent.requirePlus('share_links');
       return;
     }
     if (pin.trim() && !/^\d{4,12}$/.test(pin.trim())) {
@@ -302,7 +308,14 @@ export const ShareManagerPage: React.FC = () => {
                     <div className="min-w-0 flex-1 space-y-2.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="inline-flex items-center gap-1 rounded-full bg-mint-active px-2.5 py-0.5 text-[12px] font-bold text-ink-forest">
-                          <Eye className="h-3.5 w-3.5" /> {linkRow.views} lượt xem
+                          <Eye className="h-3.5 w-3.5" />{' '}
+                          {ent.canSeeViewStats ? (
+                            `${linkRow.views} lượt xem`
+                          ) : (
+                            <button type="button" onClick={() => ent.requirePlus('view_stats')} className="underline">
+                              Lượt xem · Plus
+                            </button>
+                          )}
                         </span>
                         <span className="text-[12.5px] text-ink-muted">
                           Hết hạn: {new Date(linkRow.expires_at).toLocaleDateString('vi-VN')}

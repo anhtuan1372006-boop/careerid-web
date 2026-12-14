@@ -19,6 +19,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import type { ColorTheme, TemplateId } from '@/types/cv';
 import { NotFoundPage } from './NotFoundPage';
+import { useEntitlements } from '@/hooks/useEntitlements';
 
 const THEME_OPTIONS: ColorTheme[] = ['mint', 'lilac', 'cream'];
 
@@ -28,6 +29,7 @@ export const TemplateDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const createCv = useCvStore((s) => s.createCv);
+  const ent = useEntitlements();
 
   const meta = useMemo(() => TEMPLATES_META.find((m) => m.slug === slug), [slug]);
   const [search] = useSearchParams();
@@ -53,6 +55,14 @@ export const TemplateDetailPage: React.FC = () => {
   const similarTemplates = TEMPLATES_META.filter((m) => m.id !== meta.id).slice(0, 3);
 
   const handleUseTemplate = () => {
+    if (!ent.canCreateCv) {
+      ent.requirePlus('cv_versions');
+      return;
+    }
+    if (!ent.canUseTemplate(meta.id)) {
+      ent.requirePlus('template');
+      return;
+    }
     const created = createCv({
       ownerId: user?.id ?? null,
       templateId: meta.id,

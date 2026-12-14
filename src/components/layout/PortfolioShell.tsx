@@ -5,6 +5,9 @@ import {
   BarChart3,
   CalendarRange,
   Cloud,
+  Crown,
+  FileArchive,
+  MessageSquareText,
   FileText,
   HardDrive,
   LayoutDashboard,
@@ -43,7 +46,10 @@ export const PortfolioShell: React.FC<PortfolioShellProps> = ({
     { to: '/theo-vi-tri', label: 'CV theo vị trí', icon: Sparkles },
     { to: '/cv-cua-toi', label: 'CV của tôi', icon: FileText },
     { to: '/chia-se', label: 'Chia sẻ & QR', icon: Share2 },
+    { to: '/ho-so-so', label: 'Tệp Hồ sơ số', icon: FileArchive },
     { to: '/chung-nhan', label: 'Chứng nhận', icon: Award },
+    { to: '/ho-tro-cv', label: 'Hỗ trợ CV', icon: MessageSquareText },
+    { to: '/goi-cua-toi', label: 'Gói', icon: Crown },
     ...(authMode === 'cloud' ? [{ to: '/van-hanh', label: 'Vận hành', icon: Shield }] : []),
     { to: '/tai-khoan', label: 'Tài khoản', icon: UserIcon },
   ];
@@ -54,8 +60,8 @@ export const PortfolioShell: React.FC<PortfolioShellProps> = ({
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-10">
         {/* Top Workspace Navigation Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-paper-border bg-white/95 p-2 shadow-card-sm">
-          <nav aria-label="Điều hướng Hồ sơ số" className="no-scrollbar flex items-center gap-1 overflow-x-auto">
+        <div className="flex items-center justify-between gap-2 rounded-[18px] border border-paper-border bg-white/95 p-2 shadow-card-sm">
+          <nav aria-label="Điều hướng Hồ sơ số" className="no-scrollbar flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto">
             {navLinks.map((item) => {
               const Icon = item.icon;
               const active =
@@ -67,7 +73,7 @@ export const PortfolioShell: React.FC<PortfolioShellProps> = ({
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-[12px] px-3.5 py-2 text-[14px] font-bold transition-all ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-[12px] px-3 py-2 text-[13.5px] font-bold transition-all ${
                     active
                       ? 'bg-ink-forest text-white shadow-sm'
                       : 'text-ink-body hover:bg-mint-active/60 hover:text-ink-forest'
@@ -81,7 +87,7 @@ export const PortfolioShell: React.FC<PortfolioShellProps> = ({
           </nav>
 
           {/* Sync Status Pill */}
-          <div className="flex items-center gap-2 px-2">
+          <div className="hidden shrink-0 items-center gap-2 px-1 sm:flex">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold ${
                 syncStatus === 'error'

@@ -71,6 +71,8 @@ import { useCvStore } from '@/store/useCvStore';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
 import type { CV, CvData, CvLanguage, DisplayStyle, TemplateId } from '@/types/cv';
 import { NotFoundPage } from './NotFoundPage';
+import { useEntitlements } from '@/hooks/useEntitlements';
+import { PlusBadge } from '@/components/billing/UpgradeModal';
 
 type EditorSection = 'personal' | 'experience' | 'education' | 'skills' | 'projects' | 'extras' | 'template';
 
@@ -99,6 +101,7 @@ const SortableItem: React.FC<SortableWrapperProps> = ({ id, children }) => {
 };
 
 export const CvEditorPage: React.FC = () => {
+  const ent = useEntitlements();
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -1781,7 +1784,7 @@ export const CvEditorPage: React.FC = () => {
               <button
                 key={lang.id}
                 type="button"
-                onClick={() => scheduleSave({ ...cv, language: lang.id })}
+                onClick={() => (lang.id === 'en' && cv.language !== 'en' && !ent.canUseEnglish ? ent.requirePlus('english') : scheduleSave({ ...cv, language: lang.id }))}
                 className={`rounded-[12px] border-2 px-5 py-2 text-[15px] font-semibold ${
                   cv.language === lang.id
                     ? 'border-brand-border bg-brand-peachSoft text-brand-orange'
@@ -1789,6 +1792,7 @@ export const CvEditorPage: React.FC = () => {
                 }`}
               >
                 {lang.label}
+                {lang.id === 'en' && !ent.canUseEnglish && <PlusBadge className="ml-1.5" />}
               </button>
             ))}
           </div>
@@ -1803,14 +1807,17 @@ export const CvEditorPage: React.FC = () => {
                 <button
                   key={tpl.id}
                   type="button"
-                  onClick={() => scheduleSave({ ...cv, templateId: tpl.id })}
+                  onClick={() => (ent.canUseTemplate(tpl.id) || cv.templateId === tpl.id ? scheduleSave({ ...cv, templateId: tpl.id }) : ent.requirePlus('template'))}
                   className={`rounded-[12px] border-2 p-3 text-left transition ${
                     active
                       ? 'border-brand-border bg-brand-peachSoft'
                       : 'border-paper-border bg-white hover:border-ink-inputBorder'
                   }`}
                 >
-                  <div className="font-bold text-ink">{tpl.name}</div>
+                  <div className="flex items-center gap-1.5 font-bold text-ink">
+                    {tpl.name}
+                    {!ent.canUseTemplate(tpl.id) && <PlusBadge />}
+                  </div>
                   <div className="mt-0.5 text-[12.5px] text-ink-muted">{tpl.description}</div>
                 </button>
               );
@@ -2051,7 +2058,7 @@ export const CvEditorPage: React.FC = () => {
                       <button
                         key={tplId}
                         type="button"
-                        onClick={() => scheduleSave({ ...cv, templateId: tplId })}
+                        onClick={() => (ent.canUseTemplate(tplId) || cv.templateId === tplId ? scheduleSave({ ...cv, templateId: tplId }) : ent.requirePlus('template'))}
                         className={`relative overflow-hidden rounded-[12px] bg-white transition-all ${
                           active
                             ? 'ring-[2.5px] ring-brand-border shadow-card-sm'
@@ -2266,7 +2273,7 @@ export const CvEditorPage: React.FC = () => {
                       <button
                         key={tplId}
                         type="button"
-                        onClick={() => scheduleSave({ ...cv, templateId: tplId })}
+                        onClick={() => (ent.canUseTemplate(tplId) || cv.templateId === tplId ? scheduleSave({ ...cv, templateId: tplId }) : ent.requirePlus('template'))}
                         className={`relative w-[116px] shrink-0 overflow-hidden rounded-[6px] bg-white ${
                           active
                             ? 'ring-[2.5px] ring-leaf-mobile shadow-md'

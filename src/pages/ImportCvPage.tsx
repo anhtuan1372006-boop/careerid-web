@@ -12,6 +12,7 @@ import { extractTextFromFile, parseRawCvText, type ParsedCvDraft } from '@/servi
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import type { ColorTheme, CvData, DisplayStyle } from '@/types/cv';
+import { useEntitlements } from '@/hooks/useEntitlements';
 
 const EMPTY_DRAFT: ParsedCvDraft = {
   fullName: '',
@@ -34,6 +35,7 @@ export const ImportCvPage: React.FC = () => {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const createCv = useCvStore((s) => s.createCv);
+  const ent = useEntitlements();
 
   const [rawText, setRawText] = useState('');
   const [extracting, setExtracting] = useState(false);
@@ -158,6 +160,10 @@ export const ImportCvPage: React.FC = () => {
       gallery: [],
     };
 
+    if (!ent.canCreateCv) {
+      ent.requirePlus('cv_versions');
+      return;
+    }
     const created = createCv({
       ownerId: user?.id ?? null,
       templateId: 'hanh-trinh',

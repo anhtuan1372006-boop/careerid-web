@@ -13,6 +13,9 @@ import {
   Shield,
   Sparkles,
   User as UserIcon,
+  Crown,
+  FileArchive,
+  MessageSquareText,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ASSETS } from '@/assets';
@@ -211,6 +214,14 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
                     </Link>
                     <Link
                       role="menuitem"
+                      to="/ho-so-so"
+                      className="flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-[14.5px] font-medium text-ink hover:bg-brand-peachSoft hover:text-brand-orange"
+                    >
+                      <FileArchive className="h-4 w-4" />
+                      Tệp Hồ sơ số (CV số)
+                    </Link>
+                    <Link
+                      role="menuitem"
                       to="/chia-se"
                       className="flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-[14.5px] font-medium text-ink hover:bg-brand-peachSoft hover:text-brand-orange"
                     >
@@ -235,6 +246,22 @@ export const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
                         Cổng Đối tác / Kiểm duyệt
                       </Link>
                     )}
+                    <Link
+                      role="menuitem"
+                      to="/ho-tro-cv"
+                      className="flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-[14.5px] font-medium text-ink hover:bg-brand-peachSoft hover:text-brand-orange"
+                    >
+                      <MessageSquareText className="h-4 w-4" />
+                      Hỗ trợ CV 1-1
+                    </Link>
+                    <Link
+                      role="menuitem"
+                      to="/goi-cua-toi"
+                      className="flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-[14.5px] font-medium text-ink hover:bg-brand-peachSoft hover:text-brand-orange"
+                    >
+                      <Crown className="h-4 w-4" />
+                      Gói & thanh toán
+                    </Link>
                     <Link
                       role="menuitem"
                       to="/tai-khoan"

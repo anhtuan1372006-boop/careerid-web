@@ -176,6 +176,20 @@ export const usePortfolioStore = create<PortfolioStoreState>((set, get) => {
     });
   };
 
+  const maybeAttachDemoEvidence = async (userId: string) => {
+    if (userId !== DEMO_ACCOUNT.id) return;
+    try {
+      const { attachDemoEvidence } = await import('@/services/demoEvidence');
+      const next = await attachDemoEvidence(get().entries);
+      if (next && get().ownerId === userId) {
+        set({ entries: next.map(normalizeEntryForWire) });
+        await persistState(true);
+      }
+    } catch {
+      // Minh chứng mẫu chỉ để minh họa, lỗi tải không ảnh hưởng hồ sơ
+    }
+  };
+
   return {
     ownerId: null,
     authMode: 'local',
@@ -291,6 +305,7 @@ export const usePortfolioStore = create<PortfolioStoreState>((set, get) => {
           syncStatus: 'saved',
           syncError: null,
         });
+        void maybeAttachDemoEvidence(userId);
         return;
       }
 
@@ -313,6 +328,7 @@ export const usePortfolioStore = create<PortfolioStoreState>((set, get) => {
         syncStatus: 'saved',
         syncError: null,
       });
+      void maybeAttachDemoEvidence(userId);
     },
 
     clear: () => {

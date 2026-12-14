@@ -17,6 +17,7 @@ import { normalizeSearch } from '@/lib/vietnamese';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import type { CvLanguage, TemplateId } from '@/types/cv';
+import { useEntitlements } from '@/hooks/useEntitlements';
 
 export const StartCvPage: React.FC = () => {
   const { t } = useTranslation();
@@ -24,6 +25,7 @@ export const StartCvPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const user = useAuthStore((s) => s.user);
   const createCv = useCvStore((s) => s.createCv);
+  const ent = useEntitlements();
 
   const initialSlug = (searchParams.get('mau') as TemplateId) || 'hanh-trinh';
   const validInitial = TEMPLATES_META.some((m) => m.id === initialSlug)
@@ -65,6 +67,18 @@ export const StartCvPage: React.FC = () => {
   const handleContinue = () => {
     const chosenId: TemplateId = mode === 'blank' ? 'trang-trang' : selectedTemplate;
     const chosenMeta = getTemplateMeta(chosenId);
+    if (!ent.canCreateCv) {
+      ent.requirePlus('cv_versions');
+      return;
+    }
+    if (!ent.canUseTemplate(chosenId)) {
+      ent.requirePlus('template');
+      return;
+    }
+    if (cvLanguage === 'en' && !ent.canUseEnglish) {
+      ent.requirePlus('english');
+      return;
+    }
     const created = createCv({
       ownerId: user?.id ?? null,
       templateId: chosenId,

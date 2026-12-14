@@ -23,6 +23,8 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { useCvStore } from '@/store/useCvStore';
 import { usePortfolioStore } from '@/store/usePortfolioStore';
 import type { ActivityItem, CertificateItem, CvData, ExperienceItem, ProjectItem, TemplateId } from '@/types/cv';
+import { useEntitlements } from '@/hooks/useEntitlements';
+import { useBillingStore } from '@/store/useBillingStore';
 
 export const TailoredCvPage: React.FC = () => {
   const navigate = useNavigate();
@@ -30,6 +32,8 @@ export const TailoredCvPage: React.FC = () => {
   const profile = usePortfolioStore((s) => s.profile);
   const entries = usePortfolioStore((s) => s.entries);
   const createCv = useCvStore((s) => s.createCv);
+  const ent = useEntitlements();
+  const consumeJdAnalysis = useBillingStore((s) => s.consumeJdAnalysis);
 
   const [targetRole, setTargetRole] = useState(profile?.role || '');
   const [company, setCompany] = useState('');
@@ -57,6 +61,11 @@ export const TailoredCvPage: React.FC = () => {
       toast.error('Vui lòng nhập tên vị trí ứng tuyển.');
       return;
     }
+    if (ent.enforced && !ent.isPlus && ent.jdRemaining <= 0) {
+      ent.requirePlus('jd');
+      return;
+    }
+    if (ent.enforced) void consumeJdAnalysis().catch(() => {});
     const baseSkills = splitNormalizedSkills(profile?.skills);
     const analysis = analyzeJobDescription(targetRole, jd, entries, baseSkills);
     setRanked(analysis.rankedEntries);
@@ -94,6 +103,18 @@ export const TailoredCvPage: React.FC = () => {
     const chosen = (ranked || []).filter((r) => r.selected).map((r) => r.entry);
     if (chosen.length === 0) {
       toast.error('Hãy chọn ít nhất 1 mục trải nghiệm để đưa vào CV.');
+      return;
+    }
+    if (!ent.canCreateCv) {
+      ent.requirePlus('cv_versions');
+      return;
+    }
+    if (!ent.canUseTemplate(selectedTemplate)) {
+      ent.requirePlus('template');
+      return;
+    }
+    if (profile?.language === 'English' && !ent.canUseEnglish) {
+      ent.requirePlus('english');
       return;
     }
 

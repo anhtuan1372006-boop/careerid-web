@@ -36,6 +36,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { useCvStore } from "@/store/useCvStore";
 import { usePortfolioStore } from "@/store/usePortfolioStore";
 import type { ApplicationStatus, CV } from "@/types/cv";
+import { useEntitlements } from "@/hooks/useEntitlements";
 
 function resolveCardVariant(cv: CV): CvRenderVariant {
   if (
@@ -58,6 +59,7 @@ export const MyCvsPage: React.FC = () => {
   const refresh = useCvStore((s) => s.refresh);
   const updateCv = useCvStore((s) => s.updateCv);
   const duplicateCv = useCvStore((s) => s.duplicateCv);
+  const ent = useEntitlements();
   const deleteCv = useCvStore((s) => s.deleteCv);
   const portfolioEntries = usePortfolioStore((s) => s.entries);
 
@@ -124,6 +126,11 @@ export const MyCvsPage: React.FC = () => {
   };
 
   const handleDuplicate = (cv: CV) => {
+    if (!ent.canCreateCv) {
+      setOpenMenuId(null);
+      ent.requirePlus("cv_versions");
+      return;
+    }
     duplicateCv(cv.id, user?.id ?? null);
     toast.success("Đã nhân bản CV");
     setOpenMenuId(null);

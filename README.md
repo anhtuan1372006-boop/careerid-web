@@ -27,6 +27,31 @@
 - **Nhập CV có sẵn** (`/nhap-cv`): đọc trực tiếp tệp PDF (có lớp chữ), DOCX hoặc văn bản dán trên trình duyệt để dựng lại CV đẹp chỉ trong 1 phút.
 - **Quyền sở hữu dữ liệu đầy đủ** (`/tai-khoan`): quản lý đồng ý xử lý dữ liệu, xuất toàn bộ Hồ sơ số + CV + minh chứng thành tệp **ZIP** miễn phí bất kỳ lúc nào.
 
+### 3. CV số hoàn chỉnh: Tệp Hồ sơ số
+- **Tệp Hồ sơ số** (`/ho-so-so`): đóng gói toàn bộ hồ sơ (8+ học kỳ, mọi trải nghiệm, minh chứng gốc ảnh/PDF, bản đồ kỹ năng, các bản CV PDF, mã QR) vào **một tệp `.html` duy nhất**. Tệp mở được trên mọi máy tính và điện thoại, không cần mạng, không cần cài đặt.
+- **Kiểm tra toàn vẹn**: tệp mang mã SHA-256 của toàn bộ dữ liệu và của từng minh chứng; nhà tuyển dụng bấm "Kiểm tra toàn vẹn" để biết tệp có bị sửa hay không.
+- **Khóa mật khẩu AES-256-GCM** (Plus), chọn màu chủ đạo, in/lưu PDF, xem dữ liệu gốc. Tệp cũng dùng để **khôi phục** hồ sơ trở lại tài khoản.
+- **CV số mẫu công khai** (`/cv-so-mau`): xem trực tiếp một tệp Hồ sơ số hoàn chỉnh (bản máy tính và điện thoại) và tải về.
+
+### 4. Gói dịch vụ & thanh toán
+| Gói | Giá | Nội dung chính |
+| --- | --- | --- |
+| Basic | 0 đ | Hồ sơ số không giới hạn mục, minh chứng 500 MB, Tệp Hồ sơ số, 2 phiên bản CV, 3 mẫu cơ bản + Trang trắng, 1 link chia sẻ, 3 lượt chấm JD/tháng, xuất ZIP |
+| CareerID Plus | 99.000 đ/năm | Không giới hạn CV, toàn bộ mẫu, CV tiếng Anh, xuất Word (DOCX), AI cả CV, không giới hạn JD và link chia sẻ + thống kê lượt xem, khóa mật khẩu Tệp Hồ sơ số, 5 GB |
+| Hỗ trợ CV 1-1 | 249.000 đ/lượt | Chuyên gia rà soát theo vị trí, kiểm duyệt chất lượng, bàn giao ≤ 3 ngày làm việc, hỏi lại 1 lần, hoàn 100% nếu quá hạn |
+| Chương trình khoa | 7,9 triệu/lớp 30 SV | Plus cho cả lớp bằng mã lớp, báo cáo tổng hợp ẩn danh (ngưỡng 10 sinh viên) |
+
+- Trang: `/goi-dich-vu`, `/thanh-toan`, `/goi-cua-toi`, `/ho-tro-cv`, `/chuong-trinh-khoa`. Mã giảm giá: `NAMNHAT` (năm nhất, 3 tháng Plus miễn phí), `CLB20`, `DAISU30`, `HOTROCV10`.
+- **Thanh toán VietQR** (chuẩn EMVCo/NAPAS 247, tạo ngay trên trình duyệt): khách quét mã, quản trị đối soát sao kê trong Cổng vận hành rồi bấm "Đã nhận tiền" để kích hoạt gói. Hết hạn Plus **không khóa dữ liệu**.
+- **Cổng vận hành** (`/van-hanh`, vai trò trong bảng `staff`, bắt buộc 2FA): `admin` đối soát đơn, hoàn tiền, nhập tài khoản nhận tiền, tạo Chương trình khoa; `expert` nhận đơn Hỗ trợ CV và viết nhận xét; `moderator` duyệt chất lượng trước khi gửi học viên; `partner` xem báo cáo lớp.
+- Ở chế độ thử trên thiết bị, thanh toán và chuyên gia được **mô phỏng** (có ghi rõ trên giao diện); mã lớp thử: `NAU-CNTT-K64`.
+
+### Bật thanh toán thật trên Supabase
+1. Supabase → SQL Editor: chạy [`supabase/billing.sql`](./supabase/billing.sql) (sau `schema.sql`, chạy lại nhiều lần vẫn an toàn).
+2. Thêm tài khoản quản trị: `insert into public.staff(user_id, role, organization) values ('<user_id>', 'admin', 'CareerID');` (tương tự với `expert`, `moderator`, `partner`).
+3. Đăng nhập Cổng vận hành bằng tài khoản đó, bật 2FA, nhập ngân hàng / số tài khoản / tên chủ tài khoản ở mục "Tài khoản nhận tiền (VietQR)".
+   Có thể đặt sẵn qua biến môi trường lúc build: `VITE_PAY_BANK_BIN`, `VITE_PAY_ACCOUNT_NO`, `VITE_PAY_BANK_NAME`, `VITE_PAY_ACCOUNT_NAME`.
+
 ## Tài khoản dùng thử & Chế độ kết nối
 
 - **Chế độ Trực tuyến (Supabase Cloud)**: kết nối sẵn tới dự án Supabase (`zqgoqpzmtrhgrclcsbev`), hỗ trợ đăng ký/đăng nhập email, đồng bộ Hồ sơ số & CV, chia sẻ `/p/:slug`, xác nhận `/xac-nhan/:token`, chứng nhận đối tác và Cổng vận hành.
@@ -55,4 +80,4 @@ npm run test:e2e     # Chạy Playwright E2E tests
 
 - **Website trực tuyến (GitHub Pages):** https://anhtuan1372006-boop.github.io/careerid-web/
 - **Mã nguồn GitHub:** https://github.com/anhtuan1372006-boop/careerid-web
-- **Lược đồ cơ sở dữ liệu Supabase:** [`supabase/schema.sql`](./supabase/schema.sql)
+- **Lược đồ cơ sở dữ liệu Supabase:** [`supabase/schema.sql`](./supabase/schema.sql), gói & thanh toán: [`supabase/billing.sql`](./supabase/billing.sql)

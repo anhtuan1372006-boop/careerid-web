@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { PortfolioShell } from '@/components/layout/PortfolioShell';
 import { PageMeta } from '@/components/ui/PageMeta';
 import { generateId } from '@/lib/vietnamese';
+import { useEntitlements } from '@/hooks/useEntitlements';
 import { processEvidenceFile } from '@/services/evidence';
 import { resolveEntryTrustLevel } from '@/services/portfolioSeed';
 import { useAuthStore } from '@/store/useAuthStore';
@@ -29,6 +30,7 @@ export const PortfolioEntryFormPage: React.FC = () => {
   const authMode = useAuthStore((s) => s.authMode);
   const entries = usePortfolioStore((s) => s.entries);
   const upsertEntry = usePortfolioStore((s) => s.upsertEntry);
+  const ent = useEntitlements();
 
   const existing = useMemo(() => (id ? entries.find((e) => e.id === id) : undefined), [id, entries]);
 
@@ -96,8 +98,9 @@ export const PortfolioEntryFormPage: React.FC = () => {
         toast.error('Tổng dung lượng tệp trên bản thử nghiệm trực tuyến tối đa 9 MB. Hãy dùng liên kết HTTPS thay thế.');
         return;
       }
-      if (totalBytes > 500 * 1024 * 1024) {
-        toast.error('Tổng dung lượng gói Basic vượt quá 500 MB.');
+      if (totalBytes > ent.storageLimitBytes) {
+        if (ent.isPlus) toast.error('Đã đạt giới hạn 5 GB minh chứng của gói Plus.');
+        else ent.requirePlus('storage');
         return;
       }
 

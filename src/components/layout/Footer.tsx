@@ -43,6 +43,9 @@ export const Footer: React.FC = () => {
           <Link to="/quy-trinh" className="hover:text-brand-orange transition-colors">
             Hồ sơ số & Mức tin cậy
           </Link>
+          <Link to="/cv-so-mau" className="font-bold text-[#C2410C] hover:text-brand-orange transition-colors">
+            CV số mẫu
+          </Link>
           <Link to="/ho-so-mau" className="hover:text-brand-orange transition-colors">
             Hồ sơ mẫu QR
           </Link>
@@ -51,6 +54,9 @@ export const Footer: React.FC = () => {
           </Link>
           <Link to="/goi-dich-vu" className="hover:text-brand-orange transition-colors">
             Gói dịch vụ
+          </Link>
+          <Link to="/chuong-trinh-khoa" className="hover:text-brand-orange transition-colors">
+            Chương trình khoa
           </Link>
           <Link to="/huong-dan" className="hover:text-brand-orange transition-colors">
             {t('nav.guides')}

@@ -3,7 +3,9 @@ import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
 import { PageSkeleton } from '@/components/ui/PageSkeleton';
+import { UpgradeModal } from '@/components/billing/UpgradeModal';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useBillingStore } from '@/store/useBillingStore';
 
 const HomePage = lazy(() => import('@/pages/HomePage').then((m) => ({ default: m.HomePage })));
 const TemplatesPage = lazy(() =>
@@ -90,14 +92,30 @@ const CredentialLookupPage = lazy(() =>
 const ProcessTrustPage = lazy(() =>
   import('@/pages/PublicInfoPages').then((m) => ({ default: m.ProcessTrustPage })),
 );
-const PlansPage = lazy(() =>
-  import('@/pages/PublicInfoPages').then((m) => ({ default: m.PlansPage })),
-);
+const PlansPage = lazy(() => import('@/pages/PlansPage').then((m) => ({ default: m.PlansPage })));
 const LegalPage = lazy(() =>
   import('@/pages/PublicInfoPages').then((m) => ({ default: m.LegalPage })),
 );
 const OperationsPortalPage = lazy(() =>
   import('@/pages/OperationsPortalPage').then((m) => ({ default: m.OperationsPortalPage })),
+);
+const DigitalPassportPage = lazy(() =>
+  import('@/pages/DigitalPassportPage').then((m) => ({ default: m.DigitalPassportPage })),
+);
+const SamplePassportPage = lazy(() =>
+  import('@/pages/SamplePassportPage').then((m) => ({ default: m.SamplePassportPage })),
+);
+const MyPlanPage = lazy(() =>
+  import('@/pages/MyPlanPage').then((m) => ({ default: m.MyPlanPage })),
+);
+const CheckoutPage = lazy(() =>
+  import('@/pages/CheckoutPage').then((m) => ({ default: m.CheckoutPage })),
+);
+const CvReviewPage = lazy(() =>
+  import('@/pages/CvReviewPage').then((m) => ({ default: m.CvReviewPage })),
+);
+const ProgramPage = lazy(() =>
+  import('@/pages/ProgramPage').then((m) => ({ default: m.ProgramPage })),
 );
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
@@ -126,13 +144,23 @@ export default function App() {
   const init = useAuthStore((s) => s.init);
   const logout = useAuthStore((s) => s.logout);
 
+  const authMode = useAuthStore((s) => s.authMode);
+  const loadBilling = useBillingStore((s) => s.loadForUser);
+  const clearBilling = useBillingStore((s) => s.clear);
+
   useEffect(() => {
     void init();
   }, [init]);
 
+  useEffect(() => {
+    if (user?.id) void loadBilling(user.id, authMode);
+    else clearBilling();
+  }, [user?.id, authMode, loadBilling, clearBilling]);
+
   return (
     <AppLayout user={user} onLogout={logout}>
       <ScrollToTop />
+      <UpgradeModal />
       <Suspense fallback={<PageSkeleton />}>
         <Routes>
           {/* Public Marketing & CV Templates */}
@@ -144,6 +172,8 @@ export default function App() {
           <Route path="/tra-cuu" element={<CredentialLookupPage />} />
           <Route path="/goi-dich-vu" element={<PlansPage />} />
           <Route path="/dieu-khoan" element={<LegalPage />} />
+          <Route path="/chuong-trinh-khoa" element={<ProgramPage />} />
+          <Route path="/cv-so-mau" element={<SamplePassportPage />} />
           <Route path="/huong-dan" element={<GuidesPage />} />
           <Route path="/huong-dan/:slug" element={<GuideDetailPage />} />
           <Route path="/blog" element={<BlogPage />} />
@@ -251,6 +281,38 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <OperationsPortalPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ho-so-so"
+            element={
+              <ProtectedRoute>
+                <DigitalPassportPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/goi-cua-toi"
+            element={
+              <ProtectedRoute>
+                <MyPlanPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/thanh-toan"
+            element={
+              <ProtectedRoute>
+                <CheckoutPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ho-tro-cv"
+            element={
+              <ProtectedRoute>
+                <CvReviewPage />
               </ProtectedRoute>
             }
           />

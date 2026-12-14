@@ -10,6 +10,8 @@ import {
   LogOut,
   Trash2,
   User as UserIcon,
+  Crown,
+  FileArchive,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
@@ -243,6 +245,21 @@ export const AccountPage: React.FC = () => {
                 <Database className="h-[26px] w-[26px]" strokeWidth={1.7} />
                 <span className="text-[19px]">Dữ liệu & ZIP</span>
               </button>
+
+              <Link
+                to="/goi-cua-toi"
+                className="flex w-full items-center gap-[18px] whitespace-nowrap rounded-[10px] px-[18px] py-[12px] text-left text-[19px] font-medium text-ink transition-all hover:bg-paper-deep/70"
+              >
+                <Crown className="h-[26px] w-[26px]" strokeWidth={1.7} />
+                <span>Gói & thanh toán</span>
+              </Link>
+              <Link
+                to="/ho-so-so"
+                className="flex w-full items-center gap-[18px] whitespace-nowrap rounded-[10px] px-[18px] py-[12px] text-left text-[19px] font-medium text-ink transition-all hover:bg-paper-deep/70"
+              >
+                <FileArchive className="h-[26px] w-[26px]" strokeWidth={1.7} />
+                <span>Tệp Hồ sơ số</span>
+              </Link>
             </aside>
 
             {/* Center Profile / Security Form Card */}
